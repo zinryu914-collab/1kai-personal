@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>東京で1回だけのパーソナルトレーニング｜OneTimeTG</title>
+<title>はじめてのトレーニングを、プロが全力でサポート｜OneTimeTG</title>
 <meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのサービス紹介ページ（準備中・見本）。白地に特大の英字とライムの差し色。エリア・目的・予算でトレーナーをしぼりこみ、プロフィールで料金の総額・空き枠・口コミの欄を見て、LINEで予約・相談する流れを紹介する。ランディングページ、マッチングサービスの試作。">
-<meta name="description" content="東京のパーソナルトレーナーに、60分だけ教われます。コース契約も勧誘もなし。料金は場所代込みの総額で表示。予約はLINEで1通だけ。">
+<meta name="description" content="東京のパーソナルトレーナーに、60分だけ教われます。コース契約はいりません。料金は場所代込みの総額で表示。予約はLINEで1通だけ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Inter+Tight:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -258,7 +258,13 @@ ul,ol{list-style:none}
 }
 
 /* ---------- お客さん向けページだけの部品 ---------- */
-.trainers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trainers{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.trainers>.tr{scroll-snap-align:start}
+.tr-slide{position:relative}
+.slide-nav{display:flex;justify-content:flex-end;gap:8px;margin:-8px 0 16px}
+.slide-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);font-size:18px;font-weight:700;cursor:pointer;transition:.2s}
+.slide-nav button:hover{background:var(--accent)}
+.slide-nav button:disabled{opacity:.3;cursor:default;background:var(--bg)}
 .tr{display:flex;flex-direction:column}
 .tr .plate{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--bg-muted);display:grid;place-items:center}
 .tr .plate b{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:96px;color:#DCDCD8;line-height:1}
@@ -282,7 +288,8 @@ ul,ol{list-style:none}
 .sample-note::before{content:"準備中";background:var(--accent);display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
 .more{display:flex;justify-content:flex-end;margin-top:64px}
 .calc-row .op.plus{color:var(--ink-mute)}
-@media (max-width:1023px){.trainers{grid-template-columns:1fr 1fr}}
+@media (max-width:1023px){.trainers{grid-auto-columns:calc((100% - 24px)/2)}}
+@media (max-width:599px){.trainers{grid-auto-columns:78%}}
 
 /* ---------- しぼりこみ ---------- */
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
@@ -351,6 +358,36 @@ ul,ol{list-style:none}
 }
 .share-line{gap:10px}
 .share-line .ln{display:inline-grid;place-items:center;height:22px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--on-dark);font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.04em}
+
+/* ---------- 写真の場所（人のシルエット。写真が決まったら差し替え） ---------- */
+.person{position:absolute;left:50%;top:9%;width:62%;aspect-ratio:100/120;transform:translateX(-50%);background:var(--pc,#D2D2CC);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'><circle cx='50' cy='40' r='21'/><path d='M8 120C8 84 28 68 50 68S92 84 92 120Z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'><circle cx='50' cy='40' r='21'/><path d='M8 120C8 84 28 68 50 68S92 84 92 120Z'/></svg>") center/contain no-repeat;pointer-events:none}
+.fv-card .person{--pc:rgba(255,255,255,.16);top:6%;width:58%}
+.fv-card.alt .person{--pc:rgba(10,10,10,.14)}
+.person-tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:inherit;letter-spacing:.04em}
+.fv-card.alt .person-tag{background:rgba(10,10,10,.08)}
+.tr .plate .person,.prof .plate .person{top:auto;bottom:0;width:76%}
+.tr.sample{pointer-events:none}
+.tr.sample .bar{display:block;height:12px;border-radius:6px;background:var(--bg-muted);margin-top:12px}
+.tr.sample .bar.s{width:60%}
+.tr.sample h3{color:var(--ink-sub)}
+/* ---------- トレーナーの方へ（ページの下） ---------- */
+.for-tr{position:relative;background:var(--ink);color:var(--on-dark);padding:120px 0;overflow:hidden}
+.for-tr-bg{position:absolute;right:-.04em;bottom:-.14em;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(80px,14vw,240px);line-height:.85;letter-spacing:-.04em;color:rgba(255,255,255,.06);white-space:nowrap;pointer-events:none}
+.for-tr .label{color:rgba(255,255,255,.6)}
+.for-tr-in{position:relative;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.for-tr-lead{margin-top:24px;font-size:17px;font-weight:700;opacity:.85}
+.for-tr-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.for-tr .btn-line{background:transparent;border-color:var(--on-dark);color:var(--on-dark)}
+.for-tr-points{display:flex;flex-direction:column;gap:12px}
+.for-tr-points li{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.07)}
+.for-tr-points b{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.for-tr-points b small{font-family:"Noto Sans JP",sans-serif;font-size:16px;margin-left:2px}
+.for-tr-points span{font-weight:700;font-size:15px}
+@media (max-width:1023px){
+  .for-tr{padding:80px 0}
+  .for-tr-in{grid-template-columns:1fr}
+  .for-tr-points li{grid-template-columns:96px 1fr}
+}
 </style>
 </head>
 <body>
@@ -363,6 +400,7 @@ ul,ol{list-style:none}
       <a class="en" href="#trainers">Trainers</a>
       <a class="en" href="#price">Price</a>
       <a class="en" href="#faq">FAQ</a>
+      <a class="en" href="#for-trainers">For trainers</a>
       <a class="btn-sm" href="#" data-link="line">LINEで予約 <span>→</span></a>
     </nav>
   </div>
@@ -376,11 +414,11 @@ ul,ol{list-style:none}
     <div class="fv-grid">
       <div class="fv-text">
         <p class="label">Personal training, just once</p>
-        <h1 class="h1 jp-h">1回だけ、<br>プロに見てもらう。</h1>
-        <p class="lead">東京のパーソナルトレーナーに、60分だけ教われます。<br>コース契約も、勧誘もありません。</p>
+        <h1 class="h1 jp-h">はじめてのトレーニングを、<br>プロが全力でサポート。</h1>
+        <p class="lead">東京のパーソナルトレーナーに、60分だけ教われます。<br>コース契約はいりません。1回だけでも大丈夫です。</p>
         <ul class="fv-tags">
           <li class="tag-gray">1回から</li>
-          <li class="tag-gray">勧誘なし</li>
+          <li class="tag-gray">初心者歓迎</li>
           <li class="tag-gray">場所代込みの総額表示</li>
           <li class="tag-gray">東京</li>
         </ul>
@@ -390,9 +428,9 @@ ul,ol{list-style:none}
         </div>
       </div>
       <div class="fv-cards" id="fvCards">
-        <div class="fv-card ph" data-pos="0"><b>JUST<br>ONCE</b><i>コース契約なし。60分を1回だけ</i></div>
-        <div class="fv-card ph alt" data-pos="1"><b>FORM<br>CHECK</b><i>自己流のフォームを、プロが横から</i></div>
-        <div class="fv-card ph" data-pos="2"><b>NO<br>PUSH</b><i>勧誘なしの約束</i></div>
+        <div class="fv-card ph" data-pos="0"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>JUST<br>ONCE</b><i>コース契約なし。60分を1回だけ</i></div>
+        <div class="fv-card ph alt" data-pos="1"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>FORM<br>CHECK</b><i>自己流のフォームを、プロが横から</i></div>
+        <div class="fv-card ph" data-pos="2"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>FIRST<br>TIME</b><i>はじめてでも、プロが横で</i></div>
       </div>
     </div>
   </div>
@@ -414,7 +452,7 @@ ul,ol{list-style:none}
       <ul>
         <li class="rv"><span class="no">01</span>パーソナルは気になるけど、何十回分も契約するのはこわい</li>
         <li class="rv"><span class="no">02</span>自己流のフォームで合っているのか、ずっと不安</li>
-        <li class="rv"><span class="no">03</span>体験に行ったら、強く勧誘されそう</li>
+        <li class="rv"><span class="no">03</span>ジムに行っても、何から始めればいいかわからない</li>
       </ul>
       <p class="problem-close jp-h rv">それなら、<br><mark>「1回だけ」</mark>見てもらえばいい。</p>
     </div>
@@ -437,7 +475,7 @@ ul,ol{list-style:none}
         <li class="rv"><span class="n">02</span><h3 class="jp-h">LINEで相談・予約</h3><p>「トレーナーの名前・希望の日時・目的」を送るだけ。予約の前に聞きたいことも、運営がトレーナーに取りつぎます。</p></li>
         <li class="rv"><span class="n">03</span><h3 class="jp-h">確定の連絡が届く</h3><p>運営がトレーナーに確認して、場所・持ち物・料金をお知らせします。前日にはリマインドも届きます。</p></li>
         <li class="rv"><span class="n">04</span><h3 class="jp-h">60分、教わる</h3><p>料金は当日、トレーナーに直接お支払いください（現金・PayPayなど）。</p></li>
-        <li class="rv"><span class="n">05</span><h3 class="jp-h">口コミを書く</h3><p>終わった日の夜に、★と2つの質問（勧誘はなかった？ また受けたい？）が届きます。受けた人だけが書けます。</p></li>
+        <li class="rv"><span class="n">05</span><h3 class="jp-h">口コミを書く</h3><p>終わった日の夜に、★と「また受けたい？」「ひとこと」のお願いが届きます。受けた人だけが書けます。</p></li>
       </ol>
     </div>
   </div>
@@ -461,6 +499,7 @@ ul,ol{list-style:none}
       <button type="button" class="fav-toggle" id="fFav" aria-pressed="false">♥ お気に入りだけ</button>
       <p class="count" id="fCount"></p>
     </div>
+    <div class="slide-nav" aria-label="トレーナーを横に送る"><button type="button" id="trPrev" aria-label="前へ">←</button><button type="button" id="trNext" aria-label="次へ">→</button></div>
     <div class="trainers" id="trList"></div>
     <p class="empty" id="trEmpty" hidden>この条件のトレーナーはまだいません。<br>エリアや目的を変えてみてください。</p>
   </div>
@@ -477,10 +516,10 @@ ul,ol{list-style:none}
     </div>
     <div class="points">
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><b>NO<br>PUSH</b><i>しつこい勧誘は禁止</i></div></div>
+        <div class="ph-wrap"><div class="ph"><b>ONE<br>AT A TIME</b><i>続けるかは、受けてから決める</i></div></div>
         <span class="p-no">Promise 01</span>
-        <h3 class="jp-h">勧誘はしない約束です</h3>
-        <p>コースやサプリのしつこい勧誘は、トレーナーにもお客さんにも禁止しています。あったときは、運営のLINEに知らせてください。</p>
+        <h3 class="jp-h">1回ごとの予約です</h3>
+        <p>回数券やコース契約はありません。続けたくなったら、また同じトレーナーを1回ずつ予約できます。</p>
       </article>
       <article class="point rv">
         <div class="ph-wrap"><div class="ph alt"><b>MET<br>IN PERSON</b><i>面談して確かめた人だけ</i></div></div>
@@ -514,7 +553,6 @@ ul,ol{list-style:none}
           <p class="rev-dir"><b>お客さん</b><span>→</span><b>トレーナー</b></p>
           <ul>
             <li><span>満足度</span><span class="stars" aria-label="5段階">★★★★★</span></li>
-            <li><span>勧誘はなかった？</span><span class="yn">はい／いいえ</span></li>
             <li><span>また受けたい？</span><span class="yn">はい／いいえ</span></li>
             <li><span>ひとこと</span><span class="yn">自由に</span></li>
           </ul>
@@ -535,14 +573,14 @@ ul,ol{list-style:none}
 </section>
 
 <!-- 6. 流れる文字の帯 -->
-<div class="marquee" aria-label="1回から、勧誘なし、場所代込みの総額、LINEで予約、東京">
+<div class="marquee" aria-label="1回から、初心者歓迎、場所代込みの総額、LINEで予約、東京">
   <div class="marquee-track" aria-hidden="true">
-    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
-    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 初心者歓迎</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 初心者歓迎</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
   </div>
   <div class="marquee-track" aria-hidden="true">
-    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
-    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 初心者歓迎</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 初心者歓迎</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
   </div>
 </div>
 
@@ -603,7 +641,6 @@ ul,ol{list-style:none}
         <details><summary><span class="q">Q</span>本当に1回だけでもいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>はい。1回ごとの予約です。続けたくなったら、また同じトレーナーを予約できます。</p></div></details>
         <details><summary><span class="q">Q</span>予約の前に、トレーナーに質問できますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>できます。運営のLINEに送ってもらえれば、トレーナーに取りついでお返事します。</p></div></details>
         <details><summary><span class="q">Q</span>運動が久しぶりでも大丈夫ですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>大丈夫です。一覧の「初心者」のタグがついたトレーナーを選ぶと安心です。</p></div></details>
-        <details><summary><span class="q">Q</span>勧誘されたらどうすればいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>運営のLINEに知らせてください。勧誘は禁止していて、あった場合はそのトレーナーの掲載をやめてもらいます。</p></div></details>
         <details><summary><span class="q">Q</span>ケガや持病があるのですが。<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>予約のときに教えてください。初回は、運動してよいか（持病・ケガ・妊娠中か）をトレーナーが確認します。</p></div></details>
         <details><summary><span class="q">Q</span>女性のトレーナーを選べますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>選べます。一覧にトレーナーの性別と、教え方（やさしめ〜きびしめ）を書いています。</p></div></details>
         <details><summary><span class="q">Q</span>何を持っていけばいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>確定の連絡のときに、場所・持ち物をお知らせします。</p></div></details>
@@ -632,6 +669,29 @@ ul,ol{list-style:none}
   </div>
 </section>
 
+
+<!-- 10. トレーナーの方へ（ここから募集ページへ） -->
+<section class="for-tr" id="for-trainers">
+  <div class="for-tr-bg" aria-hidden="true">FOR TRAINERS</div>
+  <div class="wrap">
+    <div class="for-tr-in">
+      <div class="rv">
+        <p class="label">For trainers</p>
+        <h2 class="h2 jp-h">トレーナーの方へ。<br>空いた1時間を、<br>新しいお客さんに。</h2>
+        <p class="for-tr-lead">1回だけ教わりたい人と、あなたをつなぎます。予約の受付や確認の連絡は運営がやります。</p>
+        <div class="for-tr-cta">
+          <a class="btn" href="trainers.html">トレーナー募集のページを見る <span class="arw">→</span></a>
+          <a class="btn-line" href="#" data-link="form">無料でトレーナー登録</a>
+        </div>
+      </div>
+      <ul class="for-tr-points rv">
+        <li><b>¥0</b><span>掲載料は、ずっと無料</span></li>
+        <li><b>0<small>円</small></b><span>最初の3か月は、手数料も0円</span></li>
+        <li><b>FREE</b><span>値段・場所・空き枠は、自分で決める</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -666,9 +726,11 @@ ul,ol{list-style:none}
 <script>
 // ===== リンクの置き場所：URLができたら '' の中に入れるだけ =====
 const LINKS={
+  form:'', // トレーナー登録のGoogleフォーム
   line:'' // LINE公式アカウントの友だち追加URL
 };
 const SOON={
+  form:'登録フォームは準備中です（12/14公開予定）。先に話を聞きたい方は、DMに「登録したい」と返信してください。',
   line:'LINEは準備中です（12/14開始予定）。もうすぐ、ここから予約・質問ができるようになります。'
 };
 // ===== 数を数える：見た・ボタンを、台帳（Googleスプレッドシート）の「LPアクセス」に送る =====
@@ -690,7 +752,7 @@ const toastEl=document.getElementById('toast');let toastT;
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-link]');if(!a)return;
   e.preventDefault();
-  track('LINEボタン');
+  track(a.dataset.link==='form'?'登録ボタン':'LINEボタン');
   const u=LINKS[a.dataset.link];
   if(u){window.open(u,'_blank','noopener');return}
   toastEl.textContent=SOON[a.dataset.link];toastEl.classList.add('is-on');
@@ -719,7 +781,7 @@ fill('fGoal',['すべて',...new Set(T.flatMap(t=>t.tags))]);
 
 const card=(t,i)=>`<article class="tr">
   <button type="button" class="fav" data-fav="${i}" aria-pressed="${favs.includes(i)}" aria-label="${esc(t.n)}さんをお気に入りに">${favs.includes(i)?'♥':'♡'}</button>
-  <button type="button" class="plate" data-open="${i}" aria-label="${esc(t.n)}さんのプロフィールを見る"><span class="area">${esc(t.area)}</span><b>${esc(t.n[0])}</b><span class="ph-cap">トレーナーの顔写真（イラスト可）</span></button>
+  <button type="button" class="plate" data-open="${i}" aria-label="${esc(t.n)}さんのプロフィールを見る"><span class="area">${esc(t.area)}</span><span class="person" aria-hidden="true"></span><span class="ph-cap">トレーナーの写真（イラスト可）</span></button>
   <div class="tr-name"><h3>${esc(t.n)}</h3><span class="sex">${t.sex}・${STYLE[t.style]}</span></div>
   <p class="tr-where">${esc(t.where)}</p>
   <div class="chips">${t.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
@@ -741,8 +803,14 @@ function render(){
   // まだだれも載っていないとき：しぼりこみを隠して「準備中」を出す
   const none=T.length===0;
   document.querySelector('.filters').style.display=none?'none':'';
-  if(none)document.getElementById('trEmpty').innerHTML='オープン準備中です。<br>12月下旬から、面談をすませたトレーナーが載っていきます。';
+  if(none){document.getElementById('trList').innerHTML=['渋谷','新宿','池袋','品川','恵比寿','吉祥寺'].map(a=>`<article class="tr sample" aria-hidden="true"><div class="plate"><span class="area">${a}</span><span class="person"></span><span class="ph-cap">ここにトレーナーの写真が入ります（イメージ）</span></div><div class="tr-name"><h3>トレーナー名</h3></div><span class="bar"></span><span class="bar s"></span></article>`).join('');document.getElementById('trEmpty').hidden=false;document.getElementById('trEmpty').innerHTML='オープン準備中です。<br>12月下旬から、面談をすませたトレーナーが載っていきます。'}
 }
+const trList=document.getElementById("trList"),trPrev=document.getElementById("trPrev"),trNext=document.getElementById("trNext");
+function slideStep(){const c=trList.querySelector(".tr");return c?c.getBoundingClientRect().width+24:300}
+function slideBtns(){trPrev.disabled=trList.scrollLeft<4;trNext.disabled=trList.scrollLeft+trList.clientWidth>=trList.scrollWidth-4}
+trPrev.onclick=()=>trList.scrollBy({left:-slideStep()});trNext.onclick=()=>trList.scrollBy({left:slideStep()});
+trList.addEventListener("scroll",slideBtns,{passive:true});addEventListener("resize",slideBtns);
+render=(o=>()=>{o();trList.scrollLeft=0;slideBtns()})(render);setTimeout(slideBtns,0);
 document.getElementById('fArea').onchange=e=>{f.area=e.target.value;render()};
 document.getElementById('fGoal').onchange=e=>{f.goal=e.target.value;render()};
 document.getElementById('fBudget').onchange=e=>{f.budget=+e.target.value;render()};
@@ -755,12 +823,12 @@ function openProf(i){
   const t=T[i],days=[...new Set(t.s.map(s=>s[0]))];
   prof.innerHTML=`<button type="button" class="prof-close" aria-label="閉じる">×</button>
   <div class="prof-in">
-    <div><div class="plate"><b>${esc(t.n[0])}</b></div></div>
+    <div><div class="plate"><span class="person" aria-hidden="true"></span></div></div>
     <div>
       <p class="label">Trainer profile</p>
       <h3>${esc(t.n)}</h3>
       <p class="where">${esc(t.area)}｜${esc(t.where)}</p>
-      <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}<span>勧誘なしの約束</span></div>
+      <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
       <p class="bio">${esc(t.bio)}</p>
       <dl>
         <div><dt>料金（60分）</dt><dd><b>${yen(tot(t))}</b>（指導料 ${yen(t.price)}${t.room?'＋場所代 '+yen(t.room):'・場所代なし'}）</dd></div>
@@ -772,7 +840,7 @@ function openProf(i){
       <h4>OPEN SLOTS｜空いている枠</h4>
       <div class="slots">${t.s.map(s=>`<span>${day(s[0])} ${s[1]}</span>`).join('')}</div>
       <h4>REVIEW｜口コミ</h4>
-      <p class="no-rev">まだ口コミはありません。受けた人だけが、★と「勧誘はなかった？」「また受けたい？」に答えて書けます。</p>
+      <p class="no-rev">まだ口コミはありません。受けた人だけが、★と「また受けたい？」に答えて書けます。</p>
       <div class="prof-cta">
         <a class="btn" href="#" data-link="line">${esc(t.n)}さんをLINEで予約・相談 <span class="arw">→</span></a>
         <a class="report" href="#" data-link="line">気になることを運営に知らせる</a>
