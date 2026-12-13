@@ -95,8 +95,8 @@ ul,ol{list-style:none}
 /* ---------- セクション共通 ---------- */
 .sec{position:relative;padding:160px 0}
 .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:96px;position:relative}
-.sec-head .sec-label{grid-column:1 / span 4;font-family:"Inter",sans-serif;font-weight:700;font-size:16px;padding-top:12px}
-.sec-head .sec-label .num{display:block;font-family:"Inter Tight",sans-serif;font-size:13px;color:var(--ink-mute)}
+.sec-head .sec-label{grid-column:1 / span 4;font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.02em;padding-top:4px}
+.sec-head .sec-label .num{display:block;width:max-content;font-family:"Inter Tight",sans-serif;font-size:16px;font-weight:800;color:var(--ink);background:var(--accent);padding:2px 10px;border-radius:4px;margin-bottom:12px;letter-spacing:0}
 .sec-head .sec-title{grid-column:5 / span 8;position:relative}
 .h2{font-size:clamp(28px,4vw,64px);line-height:1.25;font-weight:900}
 .sec-head .ghost-num{position:absolute;left:-8px;top:-64px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:96px;line-height:1;color:#E5E5E5;z-index:-1;letter-spacing:-.04em}
