@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京で1回だけのパーソナルトレーニング｜1回パーソナル</title>
+<meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのサービス紹介ページ（準備中・見本）。白地に特大の英字とライムの差し色。エリア・目的・予算でトレーナーをしぼりこみ、プロフィールで料金の総額・空き枠・口コミの欄を見て、LINEで予約・相談する流れを紹介する。ランディングページ、マッチングサービスの試作。">
+<meta name="description" content="東京のパーソナルトレーナーに、60分だけ教われます。コース契約も勧誘もなし。料金は場所代込みの総額で表示。予約はLINEで1通だけ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Inter+Tight:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-sub:#F3F2EE; --bg-muted:#EDEDED; --ghost:#F0F0F0;
+  --ink:#0A0A0A; --ink-sub:#5C5C5C; --ink-mute:#9A9A9A; --on-dark:#FFFFFF;
+  --line:#0A0A0A; --line-soft:#E2E2E2;
+  --accent:#D8F53A;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:40px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.9;letter-spacing:.04em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.en{font-family:"Inter",sans-serif;font-weight:700;letter-spacing:.04em}
+.jp-h{font-feature-settings:"palt";letter-spacing:.02em;word-break:auto-phrase}
+
+/* ---------- ヘッダー ---------- */
+.header{position:fixed;inset:0 0 auto;height:80px;z-index:50;transition:background .3s,backdrop-filter .3s}
+.header.is-scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(8px)}
+.header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo small{font-size:12px;font-weight:700;color:var(--ink-mute);margin-left:4px}
+.nav{display:flex;align-items:center;gap:64px}
+.nav a.en{font-size:13px;text-transform:uppercase}
+.nav a.en:hover{opacity:.5}
+.btn-sm{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--on-dark);font-weight:700;font-size:14px}
+
+/* ---------- ボタン ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 32px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;transition:transform .1s}
+.btn .arw{transition:transform .3s var(--ease)}
+.btn:hover .arw{transform:translateX(4px)}
+.btn:active{transform:scale(.96)}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:15px}
+.textlink{display:inline-flex;align-items:center;gap:16px;font-size:18px;font-weight:700;padding-bottom:8px;position:relative}
+.textlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left;transition:transform .5s var(--ease)}
+.textlink:hover::after{animation:redraw .6s var(--ease)}
+@keyframes redraw{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.pill-arw{display:inline-grid;place-items:center;width:44px;height:28px;border-radius:999px;background:var(--ink);color:var(--on-dark);font-size:14px}
+
+/* ---------- タグ ---------- */
+.tag-gray{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--bg-muted);font-weight:700;font-size:14px}
+.tag-hash{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:1.5px solid var(--line);border-radius:4px;font-weight:700;font-size:18px;white-space:nowrap;background:var(--bg)}
+
+/* ---------- 仮の写真 ---------- */
+.ph{position:relative;background:var(--bg-muted);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.ph::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 38%, #DCDCD8 0 18%, transparent 18.5%),
+  radial-gradient(ellipse at 50% 92%, #DCDCD8 0 34%, transparent 34.5%)}
+.ph span{position:relative;font-size:12px;line-height:1.6;color:var(--ink-sub);letter-spacing:.02em}
+.ph code{position:relative;display:block;font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-mute);margin-top:4px}
+
+/* ---------- 1. ファーストビュー ---------- */
+.fv{position:relative;min-height:100svh;padding-top:80px;overflow:hidden}
+.fv-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;padding-top:64px}
+.fv-text{grid-column:1 / span 7;position:relative;z-index:2}
+.label{font-family:"Inter",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--ink-mute);display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);outline:1px solid var(--ink)}
+.h1{font-size:clamp(40px,6vw,96px);line-height:1.15;font-weight:900}
+.lead{margin-top:32px;font-size:18px;font-weight:700}
+.fv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.fv-cta{display:flex;align-items:center;gap:32px;margin-top:48px}
+.fv-cards{grid-column:8 / span 5;position:relative;height:560px}
+.fv-card{position:absolute;width:300px;aspect-ratio:3/4;box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform .6s var(--ease),z-index 0s .3s;background:#E7E7E3}
+.fv-card[data-pos="0"]{z-index:3;transform:translate(110px,40px) rotate(2deg)}
+.fv-card[data-pos="1"]{z-index:2;transform:translate(10px,80px) rotate(-7deg)}
+.fv-card[data-pos="2"]{z-index:1;transform:translate(200px,110px) rotate(8deg)}
+.fv-card:nth-child(2){background:#E1E1DC}
+.fv-card:nth-child(3){background:#EBEBE7}
+.fv-giant{position:relative;margin-top:16px;white-space:nowrap;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(80px,18vw,320px);line-height:.85;letter-spacing:-.04em;margin-left:-.04em;pointer-events:none}
+.fv-giant .ghost{position:absolute;left:24px;top:24px;color:var(--ghost);z-index:-1}
+.fv-meta{position:absolute;right:var(--pad);bottom:24px;font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute);text-align:right;z-index:2}
+
+/* ---------- セクション共通 ---------- */
+.sec{position:relative;padding:160px 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:96px;position:relative}
+.sec-head .sec-label{grid-column:1 / span 4;font-family:"Inter",sans-serif;font-weight:700;font-size:16px;padding-top:12px}
+.sec-head .sec-label .num{display:block;font-family:"Inter Tight",sans-serif;font-size:13px;color:var(--ink-mute)}
+.sec-head .sec-title{grid-column:5 / span 8;position:relative}
+.h2{font-size:clamp(28px,4vw,64px);line-height:1.25;font-weight:900}
+.sec-head .ghost-num{position:absolute;left:-8px;top:-64px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:96px;line-height:1;color:#E5E5E5;z-index:-1;letter-spacing:-.04em}
+.sec-body{margin-top:24px;color:var(--ink-sub);max-width:40em}
+
+/* ---------- 2. 悩み ---------- */
+.problem{background:var(--bg-sub);overflow:hidden}
+.problem-bg{position:absolute;right:-.06em;top:48px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(80px,18vw,320px);line-height:.85;letter-spacing:-.04em;color:#EAE9E4;pointer-events:none;white-space:nowrap}
+.problem-list{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.problem-list ul{grid-column:5 / span 8;display:flex;flex-direction:column;gap:16px}
+.problem-list li{display:flex;align-items:center;gap:16px;min-height:72px;padding:16px 32px;border-radius:999px;background:var(--bg);font-weight:700;font-size:20px}
+.problem-list li .no{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
+.problem-close{grid-column:5 / span 8;margin-top:64px;font-size:clamp(20px,2vw,28px);font-weight:900;line-height:1.6}
+.problem-close mark{background:linear-gradient(transparent 60%,var(--accent) 60%);color:inherit}
+
+/* ---------- 3. しくみ ---------- */
+.steps{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.steps ol{grid-column:5 / span 8;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:160px 1fr 1.4fr;gap:24px;align-items:baseline;padding:40px 0;border-bottom:1px solid var(--line)}
+.steps .n{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
+.steps h3{font-size:clamp(20px,2vw,28px);line-height:1.4;font-weight:900}
+.steps p{color:var(--ink-sub)}
+.steps li:hover .n{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+/* ---------- 4. 選ばれる理由 ---------- */
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.point .ph{aspect-ratio:4/3}
+.point .ph-wrap{overflow:hidden;border-radius:12px}
+.point .ph{transition:transform .6s var(--ease)}
+.point:hover .ph{transform:scale(1.04)}
+.point .p-no{display:block;margin-top:24px;font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
+.point h3{margin-top:8px;font-size:clamp(20px,2vw,28px);line-height:1.4;font-weight:900}
+.point p{margin-top:16px;color:var(--ink-sub)}
+
+/* ---------- 5. マーキー ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:120px;display:flex;align-items:center;overflow:hidden;background:var(--accent)}
+.marquee-track{display:flex;gap:16px;padding-right:16px;animation:flow 40s linear infinite;flex-shrink:0}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes flow{to{transform:translateX(-100%)}}
+
+/* ---------- 浮かぶボタン ---------- */
+.float{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;gap:8px;transition:opacity .3s,transform .3s}
+.float.is-hidden{opacity:0;transform:translateY(16px);pointer-events:none}
+
+/* ---------- 右側に寄せる中身（5〜12列） ---------- */
+.body-r{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.body-r > *{grid-column:5 / span 8}
+
+/* ---------- 6. 料金 ---------- */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.num-card{background:#F7F7F5;border-radius:12px;padding:32px;display:flex;flex-direction:column;min-height:320px}
+.num-card .nc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.num-card .nc-label{font-weight:700;font-size:20px;line-height:1.4}
+.num-card .nc-en{font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute);white-space:nowrap}
+.num-card .nc-num{margin-top:auto;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.02em;font-feature-settings:"tnum"}
+.num-card .nc-num small{font-family:"Noto Sans JP",sans-serif;font-size:.5em;font-weight:700;margin-left:4px}
+.num-card .nc-note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:14px;color:var(--ink-sub)}
+.num-card .nc-note b{color:var(--ink)}
+.calc{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.calc .calc-label{font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
+.calc-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;font-weight:700}
+.calc-row .v{font-family:"Inter Tight",sans-serif;font-size:40px;line-height:1;letter-spacing:-.02em}
+.calc-row .v small{font-family:"Noto Sans JP",sans-serif;font-size:16px;margin-left:2px}
+.calc-row .op{font-family:"Inter Tight",sans-serif;font-size:28px;color:var(--ink-mute)}
+.calc-row .cap{display:block;font-size:12px;color:var(--ink-mute);font-weight:700;margin-bottom:4px}
+.calc-row .res{background:var(--accent);padding:8px 16px;border-radius:8px}
+.note{margin-top:24px;font-size:13px;line-height:1.8;color:var(--ink-sub)}
+.note li{padding-left:1em;text-indent:-1em}
+.note li::before{content:"※"}
+
+/* ---------- 7. 条件とルール ---------- */
+.rules{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.rule-col{padding:40px 40px 40px 0}
+.rule-col + .rule-col{border-left:1px solid var(--line);padding:40px 0 40px 40px}
+.rule-col h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(20px,2vw,28px);line-height:1.4;font-weight:900;margin-bottom:24px}
+.rule-col h3 .en{font-size:13px;color:var(--ink-mute)}
+.rule-col li{position:relative;padding:16px 0 16px 28px;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:1.8}
+.rule-col li::before{content:"";position:absolute;left:0;top:25px;width:12px;height:12px;border-radius:50%;background:var(--accent);outline:1px solid var(--ink)}
+.rule-col.mutual li::before{background:var(--bg)}
+
+/* ---------- 8. 登録の流れ ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.flow li{border-top:1px solid var(--line);padding-top:24px;position:relative}
+.flow .step{font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
+.flow .n{display:block;margin-top:8px;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.04em}
+.flow h3{margin-top:24px;font-size:clamp(20px,1.7vw,24px);line-height:1.4;font-weight:900}
+.flow p{margin-top:12px;color:var(--ink-sub);font-size:15px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:0;top:24px;font-family:"Inter",sans-serif;font-weight:700;color:var(--ink-mute)}
+.prepare{margin-top:64px;padding:32px;background:var(--bg-sub);border-radius:12px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.prepare .p-title{font-weight:900;font-size:18px;margin-right:8px}
+.prepare ul{display:flex;flex-wrap:wrap;gap:8px}
+.prepare .tag-gray{background:var(--bg)}
+
+/* ---------- 9. FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:16px;min-height:88px;padding:16px 0;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .q,.faq .a-mark{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:28px;line-height:1}
+.faq .pm{justify-self:end;width:40px;height:40px;border-radius:50%;background:var(--ink);position:relative;transition:transform .3s var(--ease)}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--on-dark);transform:translate(-50%,-50%)}
+.faq .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.faq details[open] .pm{background:var(--accent);outline:1px solid var(--ink)}
+.faq details[open] .pm::before,.faq details[open] .pm::after{background:var(--ink)}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .answer{display:grid;grid-template-columns:48px 1fr 48px;gap:16px;padding:0 0 32px}
+.faq .a-mark{color:var(--ink-mute)}
+.faq .answer p{color:var(--ink-sub)}
+.faq summary:hover{opacity:.6}
+
+/* ---------- 10. 最後のひと押し ---------- */
+.join{position:relative;background:var(--accent);border-radius:40px 40px 0 0;padding:160px 0;overflow:hidden}
+.join-bg{position:absolute;left:-.04em;bottom:-.12em;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(80px,18vw,320px);line-height:.85;letter-spacing:-.04em;color:rgba(10,10,10,.06);white-space:nowrap;pointer-events:none}
+.join .label{color:var(--ink)}
+.join .label::before{background:var(--ink)}
+.join .h1{font-size:clamp(40px,6vw,96px)}
+.join p.join-body{margin-top:32px;font-size:18px;font-weight:700}
+.join-cta{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+.join .btn{background:var(--ink);color:var(--on-dark)}
+.join .btn-line{background:transparent}
+
+/* ---------- フッター ---------- */
+.footer{padding:96px 0 32px;overflow:hidden}
+.footer-giant{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(80px,13vw,240px);line-height:.85;letter-spacing:-.04em;white-space:nowrap;margin-left:-.04em}
+.footer-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.footer-about{grid-column:1 / span 5}
+.footer-about .logo{display:block;margin-bottom:16px}
+.footer-about p{color:var(--ink-sub);font-size:15px}
+.footer-links{grid-column:7 / span 6;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.footer-links a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line-soft);font-weight:700;font-size:15px}
+.footer-links a span{font-family:"Inter",sans-serif;color:var(--ink-mute)}
+.footer-links a:hover{opacity:.6}
+.footer-bottom{display:flex;justify-content:space-between;margin-top:64px;font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
+
+/* ---------- スクロールで出る ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.is-in{opacity:1;transform:none}
+
+/* ---------- スマホ（後で作り込む。最低限） ---------- */
+@media (max-width:1023px){
+  :root{--pad:20px}
+  .nav a.en{display:none}
+  .fv-grid,.sec-head,.problem-list,.steps{grid-template-columns:1fr}
+  .fv-text,.fv-cards,.sec-head .sec-label,.sec-head .sec-title,.problem-list ul,.problem-close,.steps ol{grid-column:1/-1}
+  .fv-cards{height:420px}
+  .fv-card{width:220px}
+  .steps li{grid-template-columns:72px 1fr}
+  .steps li p{grid-column:2}
+  .points,.nums,.rules,.flow,.body-r{grid-template-columns:1fr}
+  .body-r > *,.footer-about,.footer-links{grid-column:1/-1}
+  .rule-col,.rule-col + .rule-col{padding:32px 0;border-left:0}
+  .footer-grid{grid-template-columns:1fr}
+  .sec{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .fv-card{transition:none}
+}
+
+/* ---------- お客さん向けページだけの部品 ---------- */
+.trainers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tr{display:flex;flex-direction:column}
+.tr .plate{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--bg-muted);display:grid;place-items:center}
+.tr .plate b{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:96px;color:#DCDCD8;line-height:1}
+.tr .plate .ph-cap{position:absolute;left:16px;right:16px;bottom:16px;font-size:12px;line-height:1.6;color:var(--ink-sub)}
+.tr .area{position:absolute;left:12px;top:12px;height:28px;padding:0 12px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center}
+.tr .plate{transition:transform .6s var(--ease)}
+.tr:hover .plate{transform:scale(1.02)}
+.tr-name{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tr-name h3{font-size:22px;font-weight:900;line-height:1.4}
+.tr-name .sex{font-size:13px;color:var(--ink-mute);font-weight:700}
+.tr-where{font-size:13px;color:var(--ink-sub);line-height:1.6;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;background:var(--ink);color:var(--on-dark);font-size:12px;font-weight:700}
+.chip.soft{background:var(--bg-muted);color:var(--ink)}
+.tr-price{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.tr-price .cap{font-size:12px;color:var(--ink-mute);font-weight:700}
+.tr-price .v{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em}
+.tr-price .v small{font-family:"Noto Sans JP",sans-serif;font-size:13px;margin-left:2px}
+.tr-break{font-size:12px;color:var(--ink-mute);margin-top:2px;text-align:right}
+.sample-note{display:inline-flex;align-items:center;gap:8px;margin-bottom:32px;font-size:13px;color:var(--ink-sub);font-weight:700}
+.sample-note::before{content:"見本";display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
+.more{display:flex;justify-content:flex-end;margin-top:64px}
+.calc-row .op.plus{color:var(--ink-mute)}
+@media (max-width:1023px){.trainers{grid-template-columns:1fr 1fr}}
+
+/* ---------- しぼりこみ ---------- */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.sel{position:relative;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 44px 0 20px;border-radius:999px;background:var(--bg-muted);font-size:14px;font-weight:700;cursor:pointer}
+.sel span{font-size:12px;color:var(--ink-sub)}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;outline:none}
+.sel:focus-within{outline:2px solid var(--ink)}
+.fav-toggle{height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fav-toggle[aria-pressed="true"]{background:var(--ink);color:var(--on-dark)}
+.count{margin-left:auto;font-size:13px;color:var(--ink-sub);font-weight:700}
+.count b{font-family:"Inter Tight",sans-serif;font-size:28px;color:var(--ink);margin-right:2px}
+.empty{padding:64px 0;text-align:center;color:var(--ink-sub);font-weight:700}
+
+/* ---------- カードの追加部品 ---------- */
+.tr{position:relative}
+.tr .plate{width:100%;border:0;cursor:pointer;font:inherit}
+.tr .fav{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:18px;cursor:pointer;line-height:1}
+.tr .fav[aria-pressed="true"]{background:var(--ink);color:var(--accent)}
+.trust{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:12px;font-weight:700}
+.trust span::before{content:"✓";margin-right:4px;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent);outline:1px solid var(--ink);font-size:10px}
+.tr-rev{margin-top:8px;font-size:12px;color:var(--ink-mute);font-weight:700}
+.tr-rev .st{color:#D0D0D0;letter-spacing:1px;margin-right:6px}
+.tr-next{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--bg-sub);font-size:13px;font-weight:700}
+.tr-next span{font-family:"Inter Tight",sans-serif}
+.tr-open{margin-top:16px;display:flex;justify-content:space-between;align-items:center;width:100%;height:48px;padding:0 4px 0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tr-open .pill-arw{width:40px;height:40px}
+.tr-open:hover .pill-arw{background:var(--accent);color:var(--ink)}
+
+/* ---------- プロフィール（開く画面） ---------- */
+.prof{border:0;padding:0;margin:auto;width:min(960px,calc(100% - 40px));max-height:calc(100svh - 64px);border-radius:12px;background:var(--bg);color:var(--ink)}
+.prof::backdrop{background:rgba(10,10,10,.55);backdrop-filter:blur(4px)}
+.prof-in{display:grid;grid-template-columns:5fr 7fr;gap:40px;padding:40px}
+.prof .plate{position:sticky;top:0;aspect-ratio:3/4;border-radius:12px;background:var(--bg-muted);display:grid;place-items:center}
+.prof .plate b{font-weight:900;font-size:120px;color:#DCDCD8}
+.prof-close{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--on-dark);font-size:20px;cursor:pointer;z-index:2}
+.prof h3{font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1.2}
+.prof .where{margin-top:8px;color:var(--ink-sub);font-size:14px}
+.prof .bio{margin-top:24px;font-size:16px;font-weight:700;line-height:1.8}
+.prof dl{margin-top:24px;border-top:1px solid var(--line)}
+.prof dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+.prof dt{color:var(--ink-mute);font-weight:700}
+.prof dd b{font-family:"Inter Tight",sans-serif;font-size:20px}
+.prof h4{margin-top:32px;font-size:13px;font-family:"Inter",sans-serif;letter-spacing:.04em;color:var(--ink-mute)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slots span{height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700}
+.prof .no-rev{margin-top:12px;padding:20px;border-radius:12px;background:var(--bg-sub);font-size:14px;color:var(--ink-sub)}
+.prof-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.report{font-size:13px;color:var(--ink-sub);text-decoration:underline}
+
+/* ---------- 口コミ ---------- */
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.rev-col{background:#F7F7F5;border-radius:12px;padding:32px}
+.rev-dir{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;margin-bottom:16px}
+.rev-dir span{display:inline-grid;place-items:center;width:44px;height:28px;border-radius:999px;background:var(--ink);color:var(--on-dark);font-size:14px}
+.rev-col li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:15px;font-weight:700}
+.rev-col .stars{letter-spacing:2px}
+.rev-col .yn{color:var(--ink-mute);font-size:13px}
+.rev-foot{margin-top:16px;font-size:13px;color:var(--ink-sub)}
+
+@media (max-width:1023px){
+  .prof-in{grid-template-columns:1fr;padding:24px}
+  .prof .plate{position:static;aspect-ratio:4/3}
+  .rev-grid{grid-template-columns:1fr}
+  .count{margin-left:0;width:100%}
+}
+.share-line{gap:10px}
+.share-line .ln{display:inline-grid;place-items:center;height:22px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--on-dark);font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#top" class="logo">1回パーソナル<small>（仮）</small></a>
+    <nav class="nav">
+      <a class="en" href="#how">How it works</a>
+      <a class="en" href="#trainers">Trainers</a>
+      <a class="en" href="#price">Price</a>
+      <a class="en" href="#faq">FAQ</a>
+      <a class="btn-sm" href="◯◯">LINEで予約 <span>→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. ファーストビュー -->
+<section class="fv" id="top">
+  <div class="wrap">
+    <div class="fv-grid">
+      <div class="fv-text">
+        <p class="label">Personal training, just once</p>
+        <h1 class="h1 jp-h">1回だけ、<br>プロに見てもらう。</h1>
+        <p class="lead">東京のパーソナルトレーナーに、60分だけ教われます。<br>コース契約も、勧誘もありません。</p>
+        <ul class="fv-tags">
+          <li class="tag-gray">1回から</li>
+          <li class="tag-gray">勧誘なし</li>
+          <li class="tag-gray">場所代込みの総額表示</li>
+          <li class="tag-gray">東京</li>
+        </ul>
+        <div class="fv-cta">
+          <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
+          <a class="textlink" href="#how">しくみを見る <span class="pill-arw">↓</span></a>
+        </div>
+      </div>
+      <div class="fv-cards" id="fvCards">
+        <div class="fv-card ph" data-pos="0"><span>トレーナーが、初めての人のスクワットを横から見て声をかけている</span><code>personal trainer beginner squat</code></div>
+        <div class="fv-card ph" data-pos="1"><span>個室ジムで、ダンベルの持ち方を教わっている女性</span><code>woman personal training dumbbell</code></div>
+        <div class="fv-card ph" data-pos="2"><span>朝の公園で、トレーナーと一緒にストレッチ</span><code>outdoor personal training stretch</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="fv-giant" aria-hidden="true"><span class="ghost">JUST ONCE</span>JUST ONCE</div>
+  <p class="fv-meta">© 2026<br>Tokyo <span id="clock">--:--</span></p>
+</section>
+
+<!-- 2. 悩み -->
+<section class="sec problem" id="problem">
+  <div class="problem-bg" aria-hidden="true">Problem</div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">01 /</span>Problem</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">こんなこと、<br>ありませんか？</h2>
+      </div>
+    </div>
+    <div class="problem-list">
+      <ul>
+        <li class="rv"><span class="no">01</span>パーソナルは気になるけど、何十回分も契約するのはこわい</li>
+        <li class="rv"><span class="no">02</span>自己流のフォームで合っているのか、ずっと不安</li>
+        <li class="rv"><span class="no">03</span>体験に行ったら、強く勧誘されそう</li>
+      </ul>
+      <p class="problem-close jp-h rv">それなら、<br><mark>「1回だけ」</mark>見てもらえばいい。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. しくみ -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">02 /</span>How it works</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">予約は、LINEで1通だけ。</h2>
+        <p class="sec-body">アプリの登録も、会員登録もいりません。</p>
+      </div>
+    </div>
+    <div class="steps">
+      <ol>
+        <li class="rv"><span class="n">01</span><h3 class="jp-h">トレーナーを選ぶ</h3><p>エリア・得意なこと・料金を見て、気になる人を選びます。</p></li>
+        <li class="rv"><span class="n">02</span><h3 class="jp-h">LINEで相談・予約</h3><p>「トレーナーの名前・希望の日時・目的」を送るだけ。予約の前に聞きたいことも、運営がトレーナーに取りつぎます。</p></li>
+        <li class="rv"><span class="n">03</span><h3 class="jp-h">確定の連絡が届く</h3><p>運営がトレーナーに確認して、場所・持ち物・料金をお知らせします。前日にはリマインドも届きます。</p></li>
+        <li class="rv"><span class="n">04</span><h3 class="jp-h">60分、教わる</h3><p>料金は当日、トレーナーに直接お支払いください（現金・PayPayなど）。</p></li>
+        <li class="rv"><span class="n">05</span><h3 class="jp-h">口コミを書く</h3><p>終わった日の夜に、★と2つの質問（勧誘はなかった？ また受けたい？）が届きます。受けた人だけが書けます。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. トレーナー一覧（見本） -->
+<section class="sec" id="trainers" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">03 /</span>Trainers</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">東京のトレーナー</h2>
+        <p class="sec-body">エリア・目的・予算でしぼりこめます。料金は、指導料と場所代を足した総額です。</p>
+      </div>
+    </div>
+    <p class="sample-note rv">いまは見本のデータです。登録したトレーナーに差し替えます。</p>
+    <div class="filters rv" role="group" aria-label="トレーナーをしぼりこむ">
+      <label class="sel"><span>エリア</span><select id="fArea"></select></label>
+      <label class="sel"><span>目的</span><select id="fGoal"></select></label>
+      <label class="sel"><span>予算（総額）</span><select id="fBudget"><option value="0">こだわらない</option><option value="6000">6,000円まで</option><option value="9000">9,000円まで</option></select></label>
+      <button type="button" class="fav-toggle" id="fFav" aria-pressed="false">♥ お気に入りだけ</button>
+      <p class="count" id="fCount"></p>
+    </div>
+    <div class="trainers" id="trList"></div>
+    <p class="empty" id="trEmpty" hidden>この条件のトレーナーはまだいません。<br>エリアや目的を変えてみてください。</p>
+    <div class="more rv">
+      <a class="textlink" href="app.html">日付で探す・おまかせで選ぶ <span class="pill-arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 安心のための約束 -->
+<section class="sec" id="point" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">04 /</span>Promise</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">安心して、1回だけ。</h2>
+      </div>
+    </div>
+    <div class="points">
+      <article class="point rv">
+        <div class="ph-wrap"><div class="ph"><span>指導のあと、笑顔で話すトレーナーとお客さん</span></div></div>
+        <span class="p-no">Promise 01</span>
+        <h3 class="jp-h">勧誘はしない約束です</h3>
+        <p>コースやサプリのしつこい勧誘は、トレーナーにもお客さんにも禁止しています。あったときは、運営のLINEに知らせてください。</p>
+      </article>
+      <article class="point rv">
+        <div class="ph-wrap"><div class="ph"><span>オンライン面談をしている運営とトレーナー</span></div></div>
+        <span class="p-no">Promise 02</span>
+        <h3 class="jp-h">会って確かめた人だけ</h3>
+        <p>載せているのは、指導歴1年以上か資格があり、本人確認と15分の面談をすませたトレーナーです。</p>
+      </article>
+      <article class="point rv">
+        <div class="ph-wrap"><div class="ph"><span>レンタルジムの明るい個室</span></div></div>
+        <span class="p-no">Promise 03</span>
+        <h3 class="jp-h">あとから足される料金なし</h3>
+        <p>一覧の料金は、場所代込みの総額です。当日になって「場所代は別です」とは言われません。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 口コミ -->
+<section class="sec" id="review" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">05 /</span>Review</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">口コミは、<br>受けた人だけが書けます。</h2>
+        <p class="sec-body">終わった日の夜に、LINEで「口コミを書いて」とお願いが届きます。トレーナーからも、お客さんへひとこと返します。</p>
+      </div>
+    </div>
+    <div class="body-r">
+      <div class="rev-grid rv">
+        <div class="rev-col">
+          <p class="rev-dir"><b>お客さん</b><span>→</span><b>トレーナー</b></p>
+          <ul>
+            <li><span>満足度</span><span class="stars" aria-label="5段階">★★★★★</span></li>
+            <li><span>勧誘はなかった？</span><span class="yn">はい／いいえ</span></li>
+            <li><span>また受けたい？</span><span class="yn">はい／いいえ</span></li>
+            <li><span>ひとこと</span><span class="yn">自由に</span></li>
+          </ul>
+          <p class="rev-foot">一覧とプロフィールに出ます。次の人の選ぶ材料になります。</p>
+        </div>
+        <div class="rev-col">
+          <p class="rev-dir"><b>トレーナー</b><span>→</span><b>お客さん</b></p>
+          <ul>
+            <li><span>時間どおりだった？</span><span class="yn">はい／いいえ</span></li>
+            <li><span>ひとこと</span><span class="yn">次に向けたアドバイス</span></li>
+          </ul>
+          <p class="rev-foot">お客さんにお届けします。次の1回で何をやるかの目安になります。</p>
+        </div>
+      </div>
+      <p class="note rv" style="margin-top:16px">※ 上は口コミで聞くことの見本です。実際の口コミは、受けた人が書いたものだけを載せます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 流れる文字の帯 -->
+<div class="marquee" aria-label="1回から、勧誘なし、場所代込みの総額、LINEで予約、東京">
+  <div class="marquee-track" aria-hidden="true">
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+  </div>
+  <div class="marquee-track" aria-hidden="true">
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+    <span class="tag-hash"># 1回から</span><span class="tag-hash"># 勧誘なし</span><span class="tag-hash"># 場所代込みの総額</span><span class="tag-hash"># LINEで予約</span><span class="tag-hash"># 東京</span>
+  </div>
+</div>
+
+<!-- 7. 料金 -->
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">06 /</span>Price</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">料金は、トレーナーごと。</h2>
+        <p class="sec-body">値段はトレーナーが決めています。予約の手数料はかかりません。</p>
+      </div>
+    </div>
+    <div class="body-r">
+      <div>
+        <div class="calc rv" style="margin-top:0">
+          <p class="calc-label">Example</p>
+          <div class="calc-row">
+            <div><span class="cap">指導料（60分）</span><span class="v">6,000<small>円</small></span></div>
+            <span class="op">＋</span>
+            <div><span class="cap">場所代（個室ジム）</span><span class="v">2,500<small>円</small></span></div>
+            <span class="op">=</span>
+            <div class="res"><span class="cap" style="color:var(--ink)">お支払いの総額</span><span class="v">8,500<small>円</small></span></div>
+          </div>
+        </div>
+        <div class="nums rv" style="margin-top:24px">
+          <div class="num-card">
+            <div class="nc-top"><p class="nc-label">前日まで</p><p class="nc-en">Cancel</p></div>
+            <p class="nc-num">0<small>円</small></p>
+            <p class="nc-note"><b>キャンセル無料</b></p>
+          </div>
+          <div class="num-card">
+            <div class="nc-top"><p class="nc-label">当日のキャンセル</p><p class="nc-en">Same day</p></div>
+            <p class="nc-num">50<small>%</small></p>
+            <p class="nc-note">料金の50%。<b>トレーナーによって違うときは、一覧に書いてあります。</b></p>
+          </div>
+        </div>
+        <ul class="note rv">
+          <li>お支払いは当日、トレーナーに直接どうぞ（現金・PayPayなど。使える方法はトレーナーごとに一覧に書きます）。</li>
+          <li>公園や出張のトレーナーは、場所代がかかりません。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. よくある質問 -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">07 /</span>FAQ</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">よくある質問</h2>
+      </div>
+    </div>
+    <div class="body-r">
+      <div class="faq rv">
+        <details><summary><span class="q">Q</span>本当に1回だけでもいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>はい。1回ごとの予約です。続けたくなったら、また同じトレーナーを予約できます。</p></div></details>
+        <details><summary><span class="q">Q</span>予約の前に、トレーナーに質問できますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>できます。運営のLINEに送ってもらえれば、トレーナーに取りついでお返事します。</p></div></details>
+        <details><summary><span class="q">Q</span>運動が久しぶりでも大丈夫ですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>大丈夫です。一覧の「初心者」のタグがついたトレーナーを選ぶと安心です。</p></div></details>
+        <details><summary><span class="q">Q</span>勧誘されたらどうすればいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>運営のLINEに知らせてください。勧誘は禁止していて、あった場合はそのトレーナーの掲載をやめてもらいます。</p></div></details>
+        <details><summary><span class="q">Q</span>ケガや持病があるのですが。<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>予約のときに教えてください。初回は、運動してよいか（持病・ケガ・妊娠中か）をトレーナーが確認します。</p></div></details>
+        <details><summary><span class="q">Q</span>女性のトレーナーを選べますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>選べます。一覧にトレーナーの性別と、教え方（やさしめ〜きびしめ）を書いています。</p></div></details>
+        <details><summary><span class="q">Q</span>何を持っていけばいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>確定の連絡のときに、場所・持ち物をお知らせします。</p></div></details>
+        <details><summary><span class="q">Q</span>指導の内容でトラブルがあったら？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>運営はお客さんとトレーナーをつなぐ役で、指導の契約はお客さんとトレーナーの間で結びます。困ったときは、運営のLINEにいつでも連絡してください。</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. 最後のひと押し -->
+<section class="join" id="join">
+  <div class="join-bg" aria-hidden="true">JUST ONCE</div>
+  <div class="wrap">
+    <div class="body-r">
+      <div class="rv">
+        <p class="label">Let's start</p>
+        <h2 class="h1 jp-h">まずは、1回。</h2>
+        <p class="join-body">気になるトレーナーがいたら、LINEで送ってください。<br>質問だけでも大丈夫です。</p>
+        <div class="join-cta">
+          <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
+          <a class="btn-line" href="◯◯">LINEで予約・質問</a>
+          <a class="btn-line share-line" href="https://line.me/R/share?text=1%E5%9B%9E%E3%81%A0%E3%81%91%E3%80%81%E3%83%97%E3%83%AD%E3%81%AB%E8%A6%8B%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E3%80%82%E6%9D%B1%E4%BA%AC%E3%81%A760%E5%88%86%E3%81%A0%E3%81%91%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%92%E5%8F%97%E3%81%91%E3%82%89%E3%82%8C%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A7%E3%81%99%EF%BC%88%E6%BA%96%E5%82%99%E4%B8%AD%EF%BC%89%0Ahttps%3A%2F%2Fzinryu914-collab.github.io%2F1kai-personal%2F"><span class="ln">LINE</span>友だちに送る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-giant" aria-hidden="true">1KAI PERSONAL</p>
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#top" class="logo">1回パーソナル<small>（仮）</small></a>
+        <p>1回だけ教わりたい人と、空き時間のあるトレーナーをつなぎます。</p>
+      </div>
+      <nav class="footer-links">
+        <a href="app.html">トレーナー一覧<span>→</span></a>
+        <a href="trainers.html">トレーナーの方へ<span>→</span></a>
+        <a href="◯◯">LINEで問い合わせ<span>→</span></a>
+        <a href="https://line.me/R/share?text=1%E5%9B%9E%E3%81%A0%E3%81%91%E3%80%81%E3%83%97%E3%83%AD%E3%81%AB%E8%A6%8B%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E3%80%82%E6%9D%B1%E4%BA%AC%E3%81%A760%E5%88%86%E3%81%A0%E3%81%91%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%92%E5%8F%97%E3%81%91%E3%82%89%E3%82%8C%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A7%E3%81%99%EF%BC%88%E6%BA%96%E5%82%99%E4%B8%AD%EF%BC%89%0Ahttps%3A%2F%2Fzinryu914-collab.github.io%2F1kai-personal%2F">このページをLINEで送る<span>→</span></a>
+        <a href="◯◯">プライバシーポリシー<span>→</span></a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 1回パーソナル（仮）</span><span>Tokyo</span></div>
+  </div>
+</footer>
+
+<div class="float" id="float">
+  <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
+  <a class="btn-line" href="◯◯">LINEで予約</a>
+</div>
+
+<dialog class="prof" id="prof" aria-label="トレーナーのプロフィール"></dialog>
+
+<script>
+// ---- トレーナー一覧（見本のデータ。登録したトレーナーに差し替える） ----
+// s: [今日から何日後, 時刻]  style: 0やさしめ / 1ふつう / 2きびしめ
+const T=[
+{n:'さき',sex:'女性',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,bio:'女性トレーナーです。ジムが初めての方の最初の1回におすすめ。',s:[[1,'19:00'],[4,'11:00'],[6,'10:00']]},
+{n:'あや',sex:'女性',area:'品川・田町',where:'田町駅 徒歩3分の個室ジム',tags:['ダイエット','姿勢'],exp:'指導歴5年・NESTA-PFT',ins:true,price:6000,room:2500,style:1,bio:'仕事帰りの1時間で、家でも続けられるメニューを一緒に作ります。',s:[[1,'20:00'],[2,'20:00'],[5,'10:00']]},
+{n:'りょう',sex:'男性',area:'東京・日本橋',where:'新日本橋駅 徒歩5分の個室ジム',tags:['フォーム','初心者'],exp:'指導歴7年・NSCA-CSCS',ins:true,price:7500,room:2500,style:1,bio:'朝7時から。出社前にフォームだけ見てほしい人に。',s:[[1,'7:00'],[2,'7:00'],[3,'7:00']]},
+{n:'みく',sex:'女性',area:'渋谷・恵比寿',where:'代々木公園',tags:['初心者','ダイエット'],exp:'指導歴3年・NESTA-PFT',ins:true,price:4500,room:0,style:0,bio:'外で気持ちよく。運動が久しぶりの方、大歓迎です。',s:[[2,'9:00'],[6,'9:00']]},
+{n:'ケンタ',sex:'男性',area:'渋谷・恵比寿',where:'恵比寿駅 徒歩4分の個室ジム',tags:['ボディメイク','フォーム'],exp:'指導歴6年・NESTA-PFT',ins:true,price:7000,room:2500,style:2,bio:'大会に出ていました。BIG3のフォームを1回でしっかり直します。',s:[[0,'20:00'],[2,'10:00'],[5,'20:00']]},
+{n:'まい',sex:'女性',area:'中目黒・学芸大学',where:'ご自宅・マンションのジムへ出張',tags:['姿勢','産後'],exp:'指導歴8年・JATI-ATI',ins:true,price:8500,room:0,style:0,bio:'デスクワークの肩こり・猫背が得意。学芸大学から30分まで行きます（交通費込み）。',s:[[1,'14:00'],[3,'10:00']]},
+{n:'たける',sex:'男性',area:'池袋・目白',where:'池袋駅 徒歩6分の個室ジム',tags:['ボディメイク','停滞期'],exp:'指導歴3年・NSCA-CPT',ins:true,price:6500,room:2000,style:2,bio:'今のメニューで伸び悩んでいる人に、組み直しを提案します。',s:[[0,'21:00'],[4,'21:00']]},
+{n:'ゆうと',sex:'男性',area:'吉祥寺・三鷹',where:'井の頭公園',tags:['初心者','ダイエット'],exp:'指導歴2年・NESTA-PFT',ins:false,price:4000,room:0,style:1,bio:'器具なしの自重トレ。まず体を動かしたい人向け。雨の日は中止です。',s:[[2,'8:00'],[3,'8:00']]}
+];
+const STYLE=['やさしめ','ふつう','きびしめ'];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const yen=v=>v.toLocaleString('ja-JP')+'円';
+const tot=t=>t.price+t.room;
+const WD='日月火水木金土';
+const day=d=>{const x=new Date();x.setDate(x.getDate()+d);return d===0?'今日':d===1?'明日':`${x.getMonth()+1}/${x.getDate()}(${WD[x.getDay()]})`};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
+let favs=LS('ip-fav')||[];
+const f={area:'すべて',goal:'すべて',budget:0,fav:false};
+
+const fill=(id,list)=>{document.getElementById(id).innerHTML=list.map(v=>`<option>${esc(v)}</option>`).join('')};
+fill('fArea',['すべて',...new Set(T.map(t=>t.area))]);
+fill('fGoal',['すべて',...new Set(T.flatMap(t=>t.tags))]);
+
+const card=(t,i)=>`<article class="tr">
+  <button type="button" class="fav" data-fav="${i}" aria-pressed="${favs.includes(i)}" aria-label="${esc(t.n)}さんをお気に入りに">${favs.includes(i)?'♥':'♡'}</button>
+  <button type="button" class="plate" data-open="${i}" aria-label="${esc(t.n)}さんのプロフィールを見る"><span class="area">${esc(t.area)}</span><b>${esc(t.n[0])}</b><span class="ph-cap">トレーナーの顔写真（イラスト可）</span></button>
+  <div class="tr-name"><h3>${esc(t.n)}</h3><span class="sex">${t.sex}・${STYLE[t.style]}</span></div>
+  <p class="tr-where">${esc(t.where)}</p>
+  <div class="chips">${t.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+  <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
+  <p class="tr-rev"><span class="st">★★★★★</span>口コミはまだありません</p>
+  <p class="tr-next">いちばん早い空き：<span>${day(t.s[0][0])} ${t.s[0][1]}</span></p>
+  <div class="tr-price"><span class="cap">60分・総額</span><span class="v">${tot(t).toLocaleString('ja-JP')}<small>円</small></span></div>
+  <p class="tr-break">指導料 ${yen(t.price)}${t.room?'＋場所代 '+yen(t.room):'・場所代なし'}</p>
+  <button type="button" class="tr-open" data-open="${i}">プロフィールを見る <span class="pill-arw">→</span></button>
+</article>`;
+
+function render(){
+  const rows=T.map((t,i)=>({t,i})).filter(({t,i})=>
+    (f.area==='すべて'||t.area===f.area)&&(f.goal==='すべて'||t.tags.includes(f.goal))&&
+    (!f.budget||tot(t)<=f.budget)&&(!f.fav||favs.includes(i)));
+  document.getElementById('trList').innerHTML=rows.map(({t,i})=>card(t,i)).join('');
+  document.getElementById('trEmpty').hidden=rows.length>0;
+  document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人（見本）`;
+}
+document.getElementById('fArea').onchange=e=>{f.area=e.target.value;render()};
+document.getElementById('fGoal').onchange=e=>{f.goal=e.target.value;render()};
+document.getElementById('fBudget').onchange=e=>{f.budget=+e.target.value;render()};
+const favBtn=document.getElementById('fFav');
+favBtn.onclick=()=>{f.fav=!f.fav;favBtn.setAttribute('aria-pressed',f.fav);render()};
+
+// ---- プロフィール ----
+const prof=document.getElementById('prof');
+function openProf(i){
+  const t=T[i],days=[...new Set(t.s.map(s=>s[0]))];
+  prof.innerHTML=`<button type="button" class="prof-close" aria-label="閉じる">×</button>
+  <div class="prof-in">
+    <div><div class="plate"><b>${esc(t.n[0])}</b></div></div>
+    <div>
+      <p class="label">Trainer profile</p>
+      <h3>${esc(t.n)}</h3>
+      <p class="where">${esc(t.area)}｜${esc(t.where)}</p>
+      <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}<span>勧誘なしの約束</span></div>
+      <p class="bio">${esc(t.bio)}</p>
+      <dl>
+        <div><dt>料金（60分）</dt><dd><b>${yen(tot(t))}</b>（指導料 ${yen(t.price)}${t.room?'＋場所代 '+yen(t.room):'・場所代なし'}）</dd></div>
+        <div><dt>教え方</dt><dd>${STYLE[t.style]}・${t.sex}トレーナー</dd></div>
+        <div><dt>得意なこと</dt><dd>${t.tags.map(esc).join('・')}</dd></div>
+        <div><dt>経験・資格</dt><dd>${esc(t.exp)}</dd></div>
+        <div><dt>キャンセル</dt><dd>前日まで無料・当日は料金の50%</dd></div>
+      </dl>
+      <h4>OPEN SLOTS｜空いている枠</h4>
+      <div class="slots">${t.s.map(s=>`<span>${day(s[0])} ${s[1]}</span>`).join('')}</div>
+      <h4>REVIEW｜口コミ</h4>
+      <p class="no-rev">まだ口コミはありません。受けた人だけが、★と「勧誘はなかった？」「また受けたい？」に答えて書けます。</p>
+      <div class="prof-cta">
+        <a class="btn" href="◯◯">${esc(t.n)}さんをLINEで予約・相談 <span class="arw">→</span></a>
+        <a class="report" href="◯◯">気になることを運営に知らせる</a>
+      </div>
+    </div>
+  </div>`;
+  prof.showModal();
+}
+prof.addEventListener('click',e=>{if(e.target===prof||e.target.closest('.prof-close'))prof.close()});
+
+document.getElementById('trList').addEventListener('click',e=>{
+  const fv=e.target.closest('[data-fav]'),op=e.target.closest('[data-open]');
+  if(fv){const i=+fv.dataset.fav;favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];LS('ip-fav',favs);render()}
+  else if(op)openProf(+op.dataset.open);
+});
+render();
+</script>
+<script>
+// ヘッダー：スクロールしたら白く
+const header=document.getElementById('header');
+const floatBtn=document.getElementById('float');
+const onScroll=()=>{
+  header.classList.toggle('is-scrolled',scrollY>24);
+  const joinTop=document.getElementById('join').getBoundingClientRect().top;
+  floatBtn.classList.toggle('is-hidden',scrollY<innerHeight*.6||joinTop<innerHeight);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// 東京の時刻
+const clock=document.getElementById('clock');
+const tick=()=>{clock.textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'}).format(new Date())};
+tick();setInterval(tick,30000);
+
+// スクロールで出る
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%5)*0.08)+'s';io.observe(el)});
+
+// 重ねた写真カード：数秒ごとに一番上が下へ
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cards=[...document.querySelectorAll('.fv-card')];
+  setInterval(()=>{cards.forEach(c=>{c.dataset.pos=(+c.dataset.pos+2)%3})},4000);
+}
+</script>
+</body>
+</html>

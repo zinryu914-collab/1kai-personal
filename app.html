@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1回パーソナル 見本</title>
+<meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのスマホアプリの見本画面。エリアと日付で空き枠を探し、総額・指導のタイプ・勧誘なしの約束を見てリクエストし、事前払いとキャンセル規定を確認できる。3問のおまかせ診断で合うトレーナー3人を出す。トレーナー向けには手取り計算と掲載条件がある。マッチングアプリ、予約アプリの試作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 気さくで手早い。本物の予約アプリのように押して進める
+   IDEA: オリンピックプレートの色分け（赤・青・黄・緑）でトレーナーを見分ける
+   PICTURE: スマホのアプリ画面そのもの（探す→詳しく→予約→完了、診断、予約一覧、トレーナー向け）
+   COLOUR and TYPE: 白い画面＋プレートの赤が主役、青が支え。M PLUS 1 800 と Zen Kaku Gothic New
+   LAYOUT: 幅480pxのアプリ列を中央に。上にアプリバー、下にタブ4つ */
+:root{color-scheme:light dark;--out:light-dark(#e9e6df,#08090b);--bg:light-dark(#fff,#15171c);--soft:light-dark(#f4f2ed,#1f2229);--ink:light-dark(#16181d,#eceae4);--mut:light-dark(#62656d,#a2a5ad);--line:light-dark(#e6e3dc,#2d3139);--red:#d4362a;--blue:light-dark(#1f5cbc,#6f9ff2);--grn:light-dark(#2f8a4c,#5cc27d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--out);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS 1",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+button,select,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px}
+@media(min-width:600px){.app{margin:24px auto;min-height:calc(100vh - 48px);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.bar h1{font-size:20px;flex:1}
+.logo{width:30px;height:30px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 5px rgba(255,255,255,.3)}
+.back{width:44px;height:44px;border:0;background:var(--soft);border-radius:50%;font-size:22px;cursor:pointer}
+.pad{padding:16px}
+.note{font-size:13px;color:var(--mut);margin:0}
+select,textarea,input[type=number]{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:16px}
+.areasel{min-height:38px;padding:4px 10px;font-size:14px;border-radius:19px;max-width:48%}
+.hs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);cursor:pointer;white-space:nowrap;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{flex:none;width:58px;min-height:62px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.2}
+.day small{display:block;font-size:12px;color:var(--mut)}.day b{font:800 20px "M PLUS 1",sans-serif}
+.day[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.day[aria-pressed=true] small{color:#fff}
+.omk{display:flex;gap:12px;align-items:center;margin:12px 16px 0;padding:14px;border-radius:16px;background:var(--blue);color:#fff;border:0;width:calc(100% - 32px);text-align:left;cursor:pointer}
+.omk b{display:block;font:800 17px "M PLUS 1",sans-serif}.omk span{font-size:13px;opacity:.92}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 0;font-size:13px;color:var(--mut)}
+.tools select{min-height:38px;padding:4px 8px;font-size:14px}
+.item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.item:hover{background:var(--soft)}
+.plate{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 22px "M PLUS 1",sans-serif;box-shadow:inset 0 0 0 6px rgba(255,255,255,.22),inset 0 0 0 17px rgba(0,0,0,.08)}
+.plate.big{width:84px;height:84px;font-size:34px}.plate.y{color:#16181d}
+.info{flex:1}
+.nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm b{font:800 18px "M PLUS 1",sans-serif}
+.pr{font-weight:700;white-space:nowrap}
+.sub{font-size:13px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:12px;padding:1px 9px;border-radius:10px;background:var(--soft);white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn);font-weight:700}
+.next{font-size:13px;color:var(--blue);margin-top:5px;font-weight:700}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--mut)}
+.heart[aria-pressed=true]{color:var(--red)}
+.item .nm{padding-right:34px}
+.empty{padding:40px 24px;text-align:center;color:var(--mut)}
+.hero{display:flex;gap:16px;align-items:center}
+.hero h2{font-size:28px}
+.rows{margin:14px 0 0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dt{color:var(--mut);flex:none}.rows dd{margin:0;text-align:right}
+.rows .tot{font-weight:700}
+h3{font-size:17px;margin:22px 0 10px}
+.meter{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.track{height:8px;border-radius:4px;background:var(--soft);position:relative;margin-top:4px}
+.track i{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;white-space:nowrap;font-size:15px}
+.slot[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg));font-weight:700}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.foot{position:sticky;bottom:72px;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:4}
+.foot .t{flex:1}.foot .t b{font:800 20px "M PLUS 1",sans-serif;white-space:nowrap}
+.btn{min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:disabled{opacity:.4;cursor:default}.btn.w{width:100%}.btn.g{background:var(--soft);color:var(--ink)}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--red)}
+.done{text-align:center;padding:40px 24px}
+.ok{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:40px}
+@media(prefers-reduced-motion:no-preference){.ok{animation:pop .4s ease both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+.q{margin-bottom:18px}.q p{font-weight:700;margin:0 0 8px}.q .hs{padding:0;flex-wrap:wrap}
+.why{font-size:13px;color:var(--grn);font-weight:700;margin-top:4px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue);white-space:nowrap}
+.big{font:800 38px "M PLUS 1",sans-serif;color:var(--red);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ul{padding-left:1.2em;margin:6px 0 0}li{margin:5px 0}
+.ben{display:grid;gap:10px}.ben div{padding:12px 14px;border-radius:14px;background:var(--soft)}.ben b{display:block}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);z-index:6}
+@media(min-width:600px){.tabs{bottom:24px;border-radius:0 0 28px 28px}}
+.tabs a{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--mut);font-size:12px}
+.tabs a[aria-current=page]{color:var(--red);font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body>
+<div class="app">
+<div id="view"></div>
+<nav class="tabs" aria-label="タブ">
+<a href="#sagasu" data-t="sagasu"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>さがす</a>
+<a href="#omakase" data-t="omakase"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>おまかせ</a>
+<a href="#yoyaku" data-t="yoyaku"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>予約</a>
+<a href="#trainer" data-t="trainer"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M6 8v8M18 8v8M8 12h8"/></svg>トレーナー</a>
+</nav>
+</div>
+
+<script>{
+const C={r:'#d4362a',b:'#1f5cbc',y:'#f2c230',g:'#2f8a4c'};
+const AREAS=['東京すべて','渋谷・恵比寿','新宿・代々木','池袋・目白','東京・日本橋','品川・田町','中目黒・学芸大学','吉祥寺・三鷹'];
+const STYLE=['やさしめ','ふつう','きびしめ'];
+// s:{d:今日から何日後, t:時刻}  style:0やさしめ〜2きびしめ
+const T=[
+{n:'ケンタ',sex:'男性',c:'r',area:'渋谷・恵比寿',where:'恵比寿駅 徒歩4分の個室ジム',place:'レンタルジム',tags:['ボディメイク','フォーム'],exp:'指導歴6年・NESTA-PFT',ins:true,price:7000,room:2500,style:2,first:false,bio:'大会に出ていました。BIG3のフォームを1回でしっかり直します。',s:[[0,'20:00'],[2,'10:00'],[3,'15:00'],[5,'20:00']]},
+{n:'さき',sex:'女性',c:'b',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',place:'レンタルジム',tags:['ダイエット','初心者'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,first:true,bio:'女性トレーナーです。ジムが初めての方の最初の1回におすすめ。',s:[[1,'19:00'],[4,'11:00'],[6,'10:00']]},
+{n:'ゆうと',sex:'男性',c:'y',area:'吉祥寺・三鷹',where:'井の頭公園',place:'公園',tags:['初心者','ダイエット'],exp:'指導歴2年・NESTA-PFT',ins:false,price:4000,room:0,style:1,first:true,bio:'器具なしの自重トレ。まず体を動かしたい人向け。雨の日は中止です。',s:[[2,'8:00'],[3,'8:00'],[6,'8:00']]},
+{n:'まい',sex:'女性',c:'g',area:'中目黒・学芸大学',where:'ご自宅・マンションのジムへ出張',place:'出張',tags:['姿勢','産後'],exp:'指導歴8年・JATI-ATI',ins:true,price:8500,room:0,style:0,first:true,bio:'デスクワークの肩こり・猫背が得意。交通費込みで学芸大学から30分まで行きます。',s:[[1,'14:00'],[3,'10:00'],[4,'14:00']]},
+{n:'たける',sex:'男性',c:'r',area:'池袋・目白',where:'池袋駅 徒歩6分の個室ジム',place:'レンタルジム',tags:['ボディメイク','停滞期'],exp:'指導歴3年・NSCA-CPT',ins:true,price:6500,room:2000,style:2,first:false,bio:'今のメニューで伸び悩んでいる人に、組み直しを提案します。',s:[[0,'21:00'],[4,'21:00'],[5,'21:00']]},
+{n:'あや',sex:'女性',c:'b',area:'品川・田町',where:'田町駅 徒歩3分の個室ジム',place:'レンタルジム',tags:['ダイエット','姿勢'],exp:'指導歴5年・NESTA-PFT',ins:true,price:6000,room:2500,style:1,first:true,bio:'仕事帰りの1時間で、家でも続けられるメニューを一緒に作ります。',s:[[1,'20:00'],[2,'20:00'],[5,'10:00']]},
+{n:'りょう',sex:'男性',c:'g',area:'東京・日本橋',where:'新日本橋駅 徒歩5分の個室ジム',place:'レンタルジム',tags:['フォーム','初心者'],exp:'指導歴7年・NSCA-CSCS',ins:true,price:7500,room:2500,style:1,first:true,bio:'朝7時から。出社前にフォームだけ見てほしい人に。',s:[[1,'7:00'],[2,'7:00'],[3,'7:00'],[4,'7:00']]},
+{n:'みく',sex:'女性',c:'y',area:'渋谷・恵比寿',where:'代々木公園',place:'公園',tags:['初心者','ダイエット'],exp:'指導歴3年・NESTA-PFT',ins:true,price:4500,room:0,style:0,first:true,bio:'外で気持ちよく。運動が久しぶりの方、大歓迎です。',s:[[2,'9:00'],[6,'9:00']]}
+];
+const GOALS=['すべて','ダイエット','ボディメイク','初心者','フォーム','姿勢','停滞期','産後'];
+const st={area:'東京すべて',day:-1,g:'すべて',fav:false,sort:'おすすめ',d:null,slot:null,step:0,form:{},done:null,quiz:{goal:null,sex:null,style:null,budget:null},qres:null};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
+let book=LS('ip-yoyaku')||[],favs=LS('ip-fav')||[];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const yen=v=>v.toLocaleString('ja-JP')+'円';
+const tot=t=>t.price+t.room;
+const WD='日月火水木金土';
+const dt=d=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+d);return x};
+const dl=d=>{const x=dt(d);return `${x.getMonth()+1}/${x.getDate()}(${WD[x.getDay()]})`};
+const sl=s=>dl(s[0])+' '+s[1];
+const plate=(t,big)=>`<div class="plate${big?' big':''}${t.c==='y'?' y':''}" style="background:${C[t.c]}">${esc(t.n[0])}</div>`;
+const V=document.getElementById('view');
+const bar=(title,back,extra)=>`<div class="bar">${back?`<button class="back" data-act="${back}" aria-label="もどる">‹</button>`:'<div class="logo"></div>'}<h1>${title}</h1>${extra||''}</div>`;
+const badges=t=>`<span class="tag ok">勧誘なし</span><span class="tag ok">本人確認済み</span>${t.ins?'<span class="tag ok">保険加入</span>':''}`;
+const card=(t,i,why)=>`<div class="item" data-i="${i}" role="button" tabindex="0">${plate(t)}<div class="info">
+<div class="nm"><b>${esc(t.n)}</b><span class="pr">${yen(tot(t))}<span class="sub">／60分</span></span></div>
+<div class="sub">${esc(t.where)}・${t.sex}・${STYLE[t.style]}</div>
+<div class="tags">${t.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${t.first?'<span class="tag">初めての人歓迎</span>':''}</div>
+${why?`<div class="why">${why}</div>`:`<div class="next">いちばん早い空き：${esc(sl(t.s[0]))}</div>`}</div>
+<button class="heart" data-fav="${i}" aria-pressed="${favs.includes(i)}" aria-label="お気に入り">${favs.includes(i)?'♥':'♡'}</button></div>`;
+
+function sagasu(){
+let rows=T.map((t,i)=>({t,i})).filter(({t,i})=>(st.area==='東京すべて'||t.area===st.area)&&(st.g==='すべて'||t.tags.includes(st.g)||(st.g==='初心者'&&t.first))&&(st.day<0||t.s.some(s=>s[0]===st.day))&&(!st.fav||favs.includes(i)));
+if(st.sort==='安い順')rows.sort((a,b)=>tot(a.t)-tot(b.t));
+if(st.sort==='早く空いている順')rows.sort((a,b)=>a.t.s[0][0]-b.t.s[0][0]||parseInt(a.t.s[0][1])-parseInt(b.t.s[0][1]));
+const days=[...Array(7)].map((_,d)=>`<button class="day" data-day="${d}" aria-pressed="${st.day===d}"><small>${d===0?'今日':d===1?'明日':WD[dt(d).getDay()]}</small><b>${dt(d).getDate()}</b></button>`).join('');
+return bar('1回パーソナル',null,`<select class="areasel" id="area" aria-label="エリア">${AREAS.map(a=>`<option${a===st.area?' selected':''}>${a}</option>`).join('')}</select>`)+
+`<button class="omk" data-act="omk"><div style="flex:1"><b>だれを選べばいいかわからない？</b><span>3つ答えるだけで、合う人を3人えらびます</span></div><span style="font-size:22px">›</span></button>
+<div class="hs" role="group" aria-label="日付"><button class="day" data-day="-1" aria-pressed="${st.day<0}"><small>日付</small><b style="font-size:14px">すべて</b></button>${days}</div>
+<div class="hs" role="group" aria-label="目的">${GOALS.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===st.g}">${x}</button>`).join('')}<button class="chip" data-act="favf" aria-pressed="${st.fav}">♥ お気に入り</button></div>
+<div class="tools"><span>${rows.length}人（見本のデータ）・料金は場所代込みの総額</span><select id="sort" aria-label="並べ方">${['おすすめ','安い順','早く空いている順'].map(x=>`<option${x===st.sort?' selected':''}>${x}</option>`).join('')}</select></div>
+${rows.length?rows.map(({t,i})=>card(t,i)).join(''):'<div class="empty">この条件のトレーナーはまだいません。<br>エリアや日付を変えてみてください。</div>'}`;
+}
+
+function detail(){
+const t=T[st.d];
+const byDay=[...new Set(t.s.map(s=>s[0]))];
+return bar(esc(t.n)+'さん','back')+`<div class="pad">
+<div class="hero">${plate(t,true)}<div><h2>${esc(t.n)}</h2><div class="sub">${esc(t.where)}</div><div class="tags">${badges(t)}</div></div></div>
+<p style="margin:14px 0 0">${esc(t.bio)}</p>
+<div class="box"><div class="sub">指導のタイプ</div><div class="track"><i style="left:${8+t.style*42}%"></i></div><div class="meter"><span>やさしめ</span><span>ふつう</span><span>きびしめ</span></div></div>
+<dl class="rows"><div><dt>指導料（60分）</dt><dd>${yen(t.price)}</dd></div><div><dt>場所代</dt><dd>${t.room?yen(t.room):'なし'}</dd></div><div class="tot"><dt>合計</dt><dd>${yen(tot(t))}</dd></div>
+<div><dt>経験・資格</dt><dd>${esc(t.exp)}</dd></div><div><dt>トレーナー</dt><dd>${t.sex}</dd></div><div><dt>得意</dt><dd>${t.tags.map(esc).join('・')}</dd></div><div><dt>キャンセル</dt><dd>前日まで無料・当日は50%</dd></div></dl>
+<h3>空いている枠</h3>
+${byDay.map(d=>`<div class="sub" style="margin:10px 0 6px">${dl(d)}</div><div class="slots">${t.s.map((s,j)=>s[0]===d?`<button class="slot" data-s="${j}" aria-pressed="${st.slot===j}">${s[1]}</button>`:'').join('')}</div>`).join('')}
+<h3>口コミ</h3>
+<div class="box"><b>まだ口コミはありません</b><p class="note" style="margin-top:4px">受けた人だけが書けます。★の数と「勧誘はなかった？」「また受けたい？」の2つの質問が並びます。</p></div>
+</div>
+<div class="foot"><div class="t"><div class="sub">${st.slot!=null?esc(sl(t.s[st.slot])):'枠を選んでください'}</div><b>${yen(tot(t))}</b></div><button class="btn" data-act="go" ${st.slot!=null?'':'disabled'}>予約へ進む</button></div>`;
+}
+
+function flow(){
+const t=T[st.d],f=st.form,s=sl(t.s[st.slot]);
+const bars=`<div class="steps"><i class="on"></i><i class="${st.step>1?'on':''}"></i></div>`;
+if(st.step===1)return bar('予約 1/2：事前のしつもん','toDetail')+`<div class="pad">${bars}
+<p class="note">トレーナーが当日までに読みます。初めての日の聞き取りが短くなり、そのぶん長く動けます。</p>
+<label>いちばんの目的<select id="fGoal">${['ダイエット','ボディメイク','フォームを直したい','何からやればいいか知りたい','姿勢・肩こり','停滞期をぬけたい'].map(x=>`<option${f.goal===x?' selected':''}>${x}</option>`).join('')}</select></label>
+<label>運動の経験<select id="fExp">${['ほぼなし','ジムに通ったことがある','今も週1回以上やっている'].map(x=>`<option${f.exp===x?' selected':''}>${x}</option>`).join('')}</select></label>
+<label>ケガ・持病・妊娠中など<textarea id="fMemo" rows="2" placeholder="例：右ひざを前に痛めた">${esc(f.memo||'')}</textarea></label>
+</div><div class="foot"><div class="t"><div class="sub">${esc(s)}</div><b>${yen(tot(t))}</b></div><button class="btn" data-act="next">確認へ</button></div>`;
+return bar('予約 2/2：確認','toQ')+`<div class="pad">${bars}
+<div class="box" style="margin-top:0"><div class="line">${plate(t)}<div style="flex:1"><b>${esc(t.n)}さん</b><div class="sub">${esc(s)}<br>${esc(t.where)}</div></div></div></div>
+<dl class="rows"><div><dt>指導料</dt><dd>${yen(t.price)}</dd></div><div><dt>場所代</dt><dd>${t.room?yen(t.room):'なし'}</dd></div><div class="tot"><dt>合計</dt><dd>${yen(tot(t))}</dd></div><div><dt>目的</dt><dd>${esc(f.goal)}</dd></div></dl>
+<div class="box"><b>お支払いは事前にカードで</b><p class="note" style="margin-top:4px">予約が確定した時点でお支払い。当日トレーナーとお金のやりとりはありません。（カード登録は準備中）</p></div>
+<div class="box"><b>キャンセルの決まり</b><ul class="note"><li>前日の23:59まで：無料</li><li>当日：料金の50%</li><li>連絡なしで来なかった：100%</li></ul></div>
+<p class="note" style="margin-top:12px">前日の夜にリマインドが届きます。トレーナーからの勧誘やしつこい連絡があれば、運営に通報できます。</p>
+</div><div class="foot"><div class="t"><b>${yen(tot(t))}</b></div><button class="btn" data-act="send">予約をリクエスト</button></div>`;
+}
+
+function done(){
+const b=st.done;
+return bar('リクエスト完了')+`<div class="done"><div class="ok">✓</div><h2>リクエストしました</h2>
+<p>${esc(b.n)}さん・${esc(b.slot)}<br>トレーナーが確認して、2時間以内にお知らせします。</p>
+<p class="note">見本なので、実際には送られず、お金もかかりません。</p>
+<p style="margin-top:22px"><a class="btn" href="#yoyaku">予約を見る</a></p></div>`;
+}
+
+const QS=[['goal','いちばんの目的は？',['ダイエット','ボディメイク','フォーム','姿勢','初心者']],['sex','トレーナーの性別は？',['女性がいい','男性がいい','どちらでも']],['style','どんな教え方がいい？',['やさしめ','ふつう','きびしめ']],['budget','1回の予算は？（場所代込み）',['6,000円まで','9,000円まで','いくらでも']]];
+function omakase(){
+const q=st.quiz,all=QS.every(([k])=>q[k]);
+if(st.qres)return bar('おまかせの結果','qback')+`<div class="pad" style="padding-bottom:4px"><p class="note">あなたの答えに合う順に3人です（見本のデータ）。</p></div>${st.qres.map(r=>card(T[r.i],r.i,r.why)).join('')}<div class="pad"><button class="btn g w" data-act="qreset">もう一度こたえる</button></div>`;
+return bar('おまかせで選ぶ')+`<div class="pad"><p style="margin:0 0 16px">3〜4つ答えるだけ。合うトレーナーを3人えらびます。</p>
+${QS.map(([k,l,o])=>`<div class="q"><p>${l}</p><div class="hs">${o.map(x=>`<button class="chip" data-q="${k}" data-v="${x}" aria-pressed="${q[k]===x}">${x}</button>`).join('')}</div></div>`).join('')}
+<button class="btn w" data-act="qgo" ${all?'':'disabled'}>合う人をさがす</button></div>`;
+}
+function match(){
+const q=st.quiz,cap=q.budget==='6,000円まで'?6000:q.budget==='9,000円まで'?9000:1e9;
+return T.map((t,i)=>{let sc=0,w=[];
+if(t.tags.includes(q.goal)||(q.goal==='初心者'&&t.first)){sc+=3;w.push(q.goal+'が得意')}
+if(q.sex==='どちらでも'||q.sex.startsWith(t.sex.slice(0,1))){sc+=2;if(q.sex!=='どちらでも')w.push(t.sex+'トレーナー')}else sc-=5;
+const ds=Math.abs(STYLE.indexOf(q.style)-t.style);sc+=2-ds;if(!ds)w.push(q.style+'の教え方');
+if(tot(t)<=cap){sc+=1;w.push('予算内（'+yen(tot(t))+'）')}else sc-=3;
+return {i,sc,ok:q.sex==='どちらでも'||q.sex.startsWith(t.sex.slice(0,1)),why:'合う理由：'+(w.join('・')||'近い条件')}}).filter(r=>r.ok).sort((a,b)=>b.sc-a.sc).slice(0,3);
+}
+
+function yoyaku(){
+return bar('予約')+`<div class="pad">${book.length?book.map((b,k)=>`<div class="box" style="margin:0 0 12px"><div class="line"><b style="font:800 18px 'M PLUS 1',sans-serif">${esc(b.n)}さん</b><span class="st">確認中</span></div>
+<div class="sub" style="margin-top:4px">${esc(b.slot)}・${esc(b.where)}</div><div class="sub">${esc(b.price)}（事前払い）・目的：${esc(b.goal)}</div>
+<button class="chip" style="margin-top:10px" data-del="${k}">キャンセルする（前日まで無料）</button></div>`).join('')+'<p class="note">見本なので、この端末の中にだけ残ります。</p>':'<div class="empty">まだ予約はありません。<br>「さがす」か「おまかせ」から選んでみてください。</div>'}
+<h3>トレーニング記録</h3><div class="box" style="margin:0"><b>受けたあとに、ここに残ります</b><p class="note" style="margin-top:4px">トレーナーがその日のメニュー・重さ・次までの宿題を書きます。次に別のトレーナーを選んでも、記録を見せて続きから始められます。</p></div></div>`;
+}
+
+function trainer(){
+return bar('トレーナーの方へ')+`<div class="pad">
+<h2 style="font-size:24px">空いている1時間を、東京で埋める</h2>
+<p>コースが終わるたびに新しいお客さんを探すのは大変です。1回単位で、空き枠にお客さんをつなぎます。</p>
+<div class="grid2" style="margin-top:12px"><div class="box" style="margin:0"><div class="sub">最初の3か月</div><div class="big">0円</div><div class="sub">手数料なし</div></div><div class="box" style="margin:0"><div class="sub">4か月目から</div><div class="big">15%</div><div class="sub">1予約ごと・月額なし</div></div></div>
+<h3>手取りの計算</h3>
+<div class="box" style="margin:0"><div class="grid2"><label style="margin:0">1回の指導料<input type="number" id="cP" value="7000" step="500" min="0"></label><label style="margin:0">月の予約数<input type="number" id="cN" value="12" min="0"></label></div>
+<p id="cOut" style="margin:12px 0 0"></p></div>
+<h3>入れてうれしいこと</h3>
+<div class="ben">
+<div><b>お金は事前にカードで</b><span class="sub">未払い・取りっぱぐれがありません。売上は月末にまとめて振り込み。</span></div>
+<div><b>ドタキャンはキャンセル料が自動で入る</b><span class="sub">当日は50%、連絡なしは100%をお客さんから受け取ります。</span></div>
+<div><b>お客さんの目的・ケガが先にわかる</b><span class="sub">予約のときに事前のしつもんに答えてもらいます。</span></div>
+<div><b>空き枠は自分で出すだけ</b><span class="sub">出したい時間だけ。コース契約も、ノルマもありません。</span></div>
+<div><b>口コミと記録がたまる</b><span class="sub">あなたのページをInstagramやXに貼れます。リピーターは次の予約もそのまま。</span></div>
+<div><b>サブスク会員の予約は手数料0円（準備中）</b><span class="sub">お客さん側の月額プランの人は、手数料をいただきません。</span></div>
+</div>
+<h3>載せる条件</h3><ul><li>指導歴1年以上、または資格あり</li><li>身分証で本人確認（コピーは取りません）</li><li>15分のオンライン面談</li><li>勧誘・物販をしないこと</li><li>会員どうしの指導を禁止しているジムでは教えない</li></ul>
+<button class="btn w" style="margin-top:20px" disabled>登録する（準備中）</button>
+</div>`;
+}
+function calc(){const p=+document.getElementById('cP').value||0,n=+document.getElementById('cN').value||0,g=p*n,f=Math.round(g*.15);
+document.getElementById('cOut').innerHTML=`売上 <b>${yen(g)}</b> − 手数料 ${yen(f)} ＝ 手取り <b style="font-size:20px">${yen(g-f)}</b><br><span class="sub">最初の3か月は手数料0円なので、手取り ${yen(g)}</span>`}
+
+function route(){
+const h=location.hash.slice(1),tab=['omakase','yoyaku','trainer'].includes(h)?h:'sagasu';
+document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(tab==='sagasu')V.innerHTML=st.done?done():st.d!=null?(st.step?flow():detail()):sagasu();
+else if(tab==='omakase')V.innerHTML=st.d!=null?(st.step?flow():detail()):omakase();
+else if(tab==='yoyaku')V.innerHTML=yoyaku();
+else{V.innerHTML=trainer();calc()}
+}
+function show(top){route();if(top)window.scrollTo(0,0)}
+const keepForm=()=>{const g=document.getElementById('fGoal');if(g){st.form.goal=g.value;st.form.exp=document.getElementById('fExp').value;st.form.memo=document.getElementById('fMemo').value.trim()}};
+
+V.addEventListener('click',e=>{
+const el=e.target.closest('[data-fav],[data-g],[data-day],[data-q],[data-s],[data-act],[data-del],[data-i]');if(!el)return;
+const a=el.dataset.act;
+if(el.dataset.fav!=null){const i=+el.dataset.fav;favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];LS('ip-fav',favs);show()}
+else if(el.dataset.g){st.g=el.dataset.g;show()}
+else if(el.dataset.day!=null){st.day=+el.dataset.day;show()}
+else if(el.dataset.q){st.quiz[el.dataset.q]=el.dataset.v;show()}
+else if(el.dataset.s!=null){st.slot=+el.dataset.s;show()}
+else if(el.dataset.del!=null){book.splice(+el.dataset.del,1);LS('ip-yoyaku',book);show()}
+else if(el.dataset.i!=null){st.d=+el.dataset.i;st.slot=null;st.step=0;st.form={};show(true)}
+else if(a==='omk'){location.hash='omakase'}
+else if(a==='favf'){st.fav=!st.fav;show()}
+else if(a==='back'){st.d=null;show(true)}
+else if(a==='go'){st.step=1;show(true)}
+else if(a==='toDetail'){keepForm();st.step=0;show(true)}
+else if(a==='next'){keepForm();st.step=2;show(true)}
+else if(a==='toQ'){st.step=1;show(true)}
+else if(a==='send'){const t=T[st.d];const b={n:t.n,slot:sl(t.s[st.slot]),where:t.where,price:yen(tot(t)),goal:st.form.goal};book.unshift(b);LS('ip-yoyaku',book);st.done=b;st.d=null;st.step=0;st.qres=null;if(location.hash.slice(1)==='sagasu'||!location.hash)show(true);else location.hash='sagasu'}
+else if(a==='qgo'){st.qres=match();show(true)}
+else if(a==='qback'||a==='qreset'){st.qres=null;if(a==='qreset')st.quiz={goal:null,sex:null,style:null,budget:null};show(true)}
+});
+V.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.item'))e.target.click()});
+V.addEventListener('change',e=>{if(e.target.id==='area'){st.area=e.target.value;show()}else if(e.target.id==='sort'){st.sort=e.target.value;show()}});
+V.addEventListener('input',e=>{if(e.target.id==='cP'||e.target.id==='cN')calc()});
+window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='sagasu')st.done=null;st.d=null;st.step=0;show(true)});
+document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(location.hash.slice(1)||'sagasu')===a.dataset.t){e.preventDefault();st.done=null;st.d=null;st.step=0;show(true)}});
+route();
+}</script>
+</body>
+</html>
