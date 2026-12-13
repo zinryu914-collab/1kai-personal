@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>東京のパーソナルトレーナー募集｜1回パーソナル</title>
-<meta name="claude:search" content="東京のフリー・副業のパーソナルトレーナー向けの募集ページ（準備中・見本）。白地に特大の英字とライムの差し色。しくみ、料金（掲載料0円・最初の3か月手数料0円）、載せる条件、登録の流れ、よくある質問を順に見せる。採用・募集のランディングページ。">
+<title>東京のパーソナルトレーナー募集｜OneTimeTG</title>
 <meta name="description" content="空いた時間を、1回だけ教わりたい人に。掲載料0円、最初の3か月は手数料0円。値段も場所もあなたが決められます。東京で活動するフリー・副業のパーソナルトレーナーを募集しています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,13 +53,22 @@ ul,ol{list-style:none}
 .tag-gray{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--bg-muted);font-weight:700;font-size:14px}
 .tag-hash{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:1.5px solid var(--line);border-radius:4px;font-weight:700;font-size:18px;white-space:nowrap;background:var(--bg)}
 
-/* ---------- 仮の写真 ---------- */
-.ph{position:relative;background:var(--bg-muted);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+/* ---------- 文字のカード（写真の代わり） ---------- */
+.ph{position:relative;background:var(--ink);color:var(--on-dark);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
 .ph::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(circle at 50% 38%, #DCDCD8 0 18%, transparent 18.5%),
-  radial-gradient(ellipse at 50% 92%, #DCDCD8 0 34%, transparent 34.5%)}
-.ph span{position:relative;font-size:12px;line-height:1.6;color:var(--ink-sub);letter-spacing:.02em}
-.ph code{position:relative;display:block;font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-mute);margin-top:4px}
+  radial-gradient(circle at 86% 16%, var(--accent) 0 11%, transparent 11.5%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 48px)}
+.ph.alt{background:var(--accent);color:var(--ink)}
+.fv-cards .fv-card.ph{background:var(--ink)}
+.fv-cards .fv-card.ph.alt{background:var(--accent)}
+.ph.alt::before{background:
+  radial-gradient(circle at 86% 16%, var(--ink) 0 11%, transparent 11.5%),
+  repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 48px)}
+.ph b{position:relative;font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:.95;letter-spacing:-.03em}
+.ph i{position:relative;display:block;font-style:normal;font-weight:700;font-size:13px;line-height:1.6;margin-top:12px;opacity:.85}
+/* ---------- 準備中のお知らせ ---------- */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:min(92vw,440px);background:var(--ink);color:var(--on-dark);padding:14px 18px;border-radius:10px;font-size:14px;line-height:1.7;font-weight:700;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:200}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 1. ファーストビュー ---------- */
 .fv{position:relative;min-height:100svh;padding-top:80px;overflow:hidden}
@@ -253,13 +261,13 @@ ul,ol{list-style:none}
 
 <header class="header" id="header">
   <div class="wrap">
-    <a href="#" class="logo">1回パーソナル<small>（仮）</small></a>
+    <a href="#" class="logo">OneTimeTG</a>
     <nav class="nav">
       <a class="en" href="#how">How it works</a>
       <a class="en" href="#price">Price</a>
       <a class="en" href="#rules">Rules</a>
       <a class="en" href="#faq">FAQ</a>
-      <a class="btn-sm" href="◯◯">登録する <span>→</span></a>
+      <a class="btn-sm" href="#" data-link="form">登録する <span>→</span></a>
     </nav>
   </div>
 </header>
@@ -280,14 +288,14 @@ ul,ol{list-style:none}
           <li class="tag-gray">東京</li>
         </ul>
         <div class="fv-cta">
-          <a class="btn" href="◯◯">無料でトレーナー登録 <span class="arw">→</span></a>
+          <a class="btn" href="#" data-link="form">無料でトレーナー登録 <span class="arw">→</span></a>
           <a class="textlink" href="#how">しくみを見る <span class="pill-arw">↓</span></a>
         </div>
       </div>
       <div class="fv-cards" id="fvCards">
-        <div class="fv-card ph" data-pos="0"><span>レンタルジムで、トレーナーがお客さんのスクワットのフォームを横から見ている</span><code>personal trainer squat form</code></div>
-        <div class="fv-card ph" data-pos="1"><span>トレーナーがバーベルを持つお客さんに声をかけている</span><code>personal trainer coaching gym</code></div>
-        <div class="fv-card ph" data-pos="2"><span>公園でストレッチを教えている</span><code>outdoor personal training stretch</code></div>
+        <div class="fv-card ph" data-pos="0"><b>1 HOUR</b><i>空いた1時間を、売上に</i></div>
+        <div class="fv-card ph alt" data-pos="1"><b>NEW<br>CLIENTS</b><i>1回だけ教わりたい人と出会う</i></div>
+        <div class="fv-card ph" data-pos="2"><b>¥0</b><i>掲載料0円・最初の3か月 手数料0円</i></div>
       </div>
     </div>
   </div>
@@ -349,19 +357,19 @@ ul,ol{list-style:none}
     </div>
     <div class="points">
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>手帳とスマホで予定を確認するトレーナーの手元</span></div></div>
+        <div class="ph-wrap"><div class="ph"><b>YOUR<br>PRICE</b><i>値段も場所も、自分で</i></div></div>
         <span class="p-no">Point 01</span>
         <h3 class="jp-h">値段も場所も、自分で決める</h3>
         <p>60分の料金、教える場所、キャンセルの決まりは、あなたが決めた通りに載せます。</p>
       </article>
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>レンタルジムの空いた個室</span></div></div>
+        <div class="ph-wrap"><div class="ph alt"><b>FREE<br>SLOTS</b><i>空いた時間だけ出せばいい</i></div></div>
         <span class="p-no">Point 02</span>
         <h3 class="jp-h">空いた時間だけでいい</h3>
         <p>毎週決まった枠を空ける必要はありません。出したい枠だけ出してください。</p>
       </article>
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>指導のあと笑顔で話すトレーナーとお客さん</span></div></div>
+        <div class="ph-wrap"><div class="ph"><b>REVIEWS</b><i>受けた人の感想が、実績になる</i></div></div>
         <span class="p-no">Point 03</span>
         <h3 class="jp-h">感想が、実績になる</h3>
         <p>受けた人の感想を毎回お渡しします。次のお客さんに見せる材料になります。</p>
@@ -417,7 +425,7 @@ ul,ol{list-style:none}
         </div>
         <ul class="note rv">
           <li>手数料の率は、登録してくれたトレーナーの声を聞いて最終決定します。</li>
-          <li>手数料の払い方は◯◯です。</li>
+          <li>手数料の払い方は、4か月目が近づいたら、登録してくれた方と相談して決めます。</li>
           <li>お客さんからの支払いは、当面はトレーナーが直接受け取ります（現金・PayPayなど）。</li>
         </ul>
       </div>
@@ -524,8 +532,8 @@ ul,ol{list-style:none}
         <h2 class="h1 jp-h">東京で、最初の<br>トレーナーを募集中。</h2>
         <p class="join-body">まずはフォームから。質問だけでも、LINEで気軽にどうぞ。</p>
         <div class="join-cta">
-          <a class="btn" href="◯◯">無料でトレーナー登録 <span class="arw">→</span></a>
-          <a class="btn-line" href="◯◯">LINEで質問</a>
+          <a class="btn" href="#" data-link="form">無料でトレーナー登録 <span class="arw">→</span></a>
+          <a class="btn-line" href="#" data-link="line">LINEで質問</a>
         </div>
       </div>
     </div>
@@ -536,29 +544,49 @@ ul,ol{list-style:none}
 
 <footer class="footer">
   <div class="wrap">
-    <p class="footer-giant" aria-hidden="true">1KAI PERSONAL</p>
+    <p class="footer-giant" aria-hidden="true">ONETIME TG</p>
     <div class="footer-grid">
       <div class="footer-about">
-        <a href="#top" class="logo">1回パーソナル<small>（仮）</small></a>
+        <a href="#top" class="logo">OneTimeTG</a>
         <p>1回だけ教わりたい人と、空き時間のあるトレーナーをつなぎます。</p>
       </div>
       <nav class="footer-links">
-        <a href="app.html">トレーナー一覧（お客さん向け）<span>→</span></a>
-        <a href="◯◯">プライバシーポリシー<span>→</span></a>
-        <a href="◯◯">LINEで問い合わせ<span>→</span></a>
-        <a href="◯◯">SNS（◯◯）<span>→</span></a>
+        <a href="index.html">お客さん向けのページ<span>→</span></a>
+        <a href="privacy.html">プライバシーポリシー<span>→</span></a>
+        <a href="#" data-link="line">LINEで問い合わせ<span>→</span></a>
       </nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 1回パーソナル（仮）</span><span>Tokyo</span></div>
+    <div class="footer-bottom"><span>© 2026 OneTimeTG</span><span>Tokyo</span></div>
   </div>
 </footer>
 
 <div class="float" id="float">
-  <a class="btn" href="◯◯">無料でトレーナー登録 <span class="arw">→</span></a>
-  <a class="btn-line" href="◯◯">LINEで質問</a>
+  <a class="btn" href="#" data-link="form">無料でトレーナー登録 <span class="arw">→</span></a>
+  <a class="btn-line" href="#" data-link="line">LINEで質問</a>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
+
 <script>
+// ===== リンクの置き場所：URLができたら '' の中に入れるだけ =====
+const LINKS={
+  form:'', // トレーナー登録のGoogleフォーム
+  line:''  // LINE公式アカウントの友だち追加URL
+};
+const SOON={
+  form:'登録フォームは準備中です（12/14公開予定）。ご連絡いただいたDMに「登録したい」と返信してもらえれば、こちらからご案内します。',
+  line:'LINEは準備中です（12/14開始予定）。ご連絡いただいたDMに返信してもらえれば、すぐにお答えします。'
+};
+const toastEl=document.getElementById('toast');let toastT;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-link]');if(!a)return;
+  e.preventDefault();
+  const u=LINKS[a.dataset.link];
+  if(u){window.open(u,'_blank','noopener');return}
+  toastEl.textContent=SOON[a.dataset.link];toastEl.classList.add('is-on');
+  clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('is-on'),5000);
+});
+
 // ヘッダー：スクロールしたら白く
 const header=document.getElementById('header');
 const floatBtn=document.getElementById('float');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>東京で1回だけのパーソナルトレーニング｜1回パーソナル</title>
+<title>東京で1回だけのパーソナルトレーニング｜OneTimeTG</title>
 <meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのサービス紹介ページ（準備中・見本）。白地に特大の英字とライムの差し色。エリア・目的・予算でトレーナーをしぼりこみ、プロフィールで料金の総額・空き枠・口コミの欄を見て、LINEで予約・相談する流れを紹介する。ランディングページ、マッチングサービスの試作。">
 <meta name="description" content="東京のパーソナルトレーナーに、60分だけ教われます。コース契約も勧誘もなし。料金は場所代込みの総額で表示。予約はLINEで1通だけ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,13 +54,22 @@ ul,ol{list-style:none}
 .tag-gray{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--bg-muted);font-weight:700;font-size:14px}
 .tag-hash{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:1.5px solid var(--line);border-radius:4px;font-weight:700;font-size:18px;white-space:nowrap;background:var(--bg)}
 
-/* ---------- 仮の写真 ---------- */
-.ph{position:relative;background:var(--bg-muted);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+/* ---------- 文字のカード（写真の代わり） ---------- */
+.ph{position:relative;background:var(--ink);color:var(--on-dark);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
 .ph::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(circle at 50% 38%, #DCDCD8 0 18%, transparent 18.5%),
-  radial-gradient(ellipse at 50% 92%, #DCDCD8 0 34%, transparent 34.5%)}
-.ph span{position:relative;font-size:12px;line-height:1.6;color:var(--ink-sub);letter-spacing:.02em}
-.ph code{position:relative;display:block;font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-mute);margin-top:4px}
+  radial-gradient(circle at 86% 16%, var(--accent) 0 11%, transparent 11.5%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 48px)}
+.ph.alt{background:var(--accent);color:var(--ink)}
+.fv-cards .fv-card.ph{background:var(--ink)}
+.fv-cards .fv-card.ph.alt{background:var(--accent)}
+.ph.alt::before{background:
+  radial-gradient(circle at 86% 16%, var(--ink) 0 11%, transparent 11.5%),
+  repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 48px)}
+.ph b{position:relative;font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:.95;letter-spacing:-.03em}
+.ph i{position:relative;display:block;font-style:normal;font-weight:700;font-size:13px;line-height:1.6;margin-top:12px;opacity:.85}
+/* ---------- 準備中のお知らせ ---------- */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:min(92vw,440px);background:var(--ink);color:var(--on-dark);padding:14px 18px;border-radius:10px;font-size:14px;line-height:1.7;font-weight:700;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:200}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 1. ファーストビュー ---------- */
 .fv{position:relative;min-height:100svh;padding-top:80px;overflow:hidden}
@@ -270,7 +279,7 @@ ul,ol{list-style:none}
 .tr-price .v small{font-family:"Noto Sans JP",sans-serif;font-size:13px;margin-left:2px}
 .tr-break{font-size:12px;color:var(--ink-mute);margin-top:2px;text-align:right}
 .sample-note{display:inline-flex;align-items:center;gap:8px;margin-bottom:32px;font-size:13px;color:var(--ink-sub);font-weight:700}
-.sample-note::before{content:"見本";display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
+.sample-note::before{content:"準備中";background:var(--accent);display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
 .more{display:flex;justify-content:flex-end;margin-top:64px}
 .calc-row .op.plus{color:var(--ink-mute)}
 @media (max-width:1023px){.trainers{grid-template-columns:1fr 1fr}}
@@ -348,13 +357,13 @@ ul,ol{list-style:none}
 
 <header class="header" id="header">
   <div class="wrap">
-    <a href="#top" class="logo">1回パーソナル<small>（仮）</small></a>
+    <a href="#top" class="logo">OneTimeTG</a>
     <nav class="nav">
       <a class="en" href="#how">How it works</a>
       <a class="en" href="#trainers">Trainers</a>
       <a class="en" href="#price">Price</a>
       <a class="en" href="#faq">FAQ</a>
-      <a class="btn-sm" href="◯◯">LINEで予約 <span>→</span></a>
+      <a class="btn-sm" href="#" data-link="line">LINEで予約 <span>→</span></a>
     </nav>
   </div>
 </header>
@@ -381,9 +390,9 @@ ul,ol{list-style:none}
         </div>
       </div>
       <div class="fv-cards" id="fvCards">
-        <div class="fv-card ph" data-pos="0"><span>トレーナーが、初めての人のスクワットを横から見て声をかけている</span><code>personal trainer beginner squat</code></div>
-        <div class="fv-card ph" data-pos="1"><span>個室ジムで、ダンベルの持ち方を教わっている女性</span><code>woman personal training dumbbell</code></div>
-        <div class="fv-card ph" data-pos="2"><span>朝の公園で、トレーナーと一緒にストレッチ</span><code>outdoor personal training stretch</code></div>
+        <div class="fv-card ph" data-pos="0"><b>JUST<br>ONCE</b><i>コース契約なし。60分を1回だけ</i></div>
+        <div class="fv-card ph alt" data-pos="1"><b>FORM<br>CHECK</b><i>自己流のフォームを、プロが横から</i></div>
+        <div class="fv-card ph" data-pos="2"><b>NO<br>PUSH</b><i>勧誘なしの約束</i></div>
       </div>
     </div>
   </div>
@@ -444,7 +453,7 @@ ul,ol{list-style:none}
         <p class="sec-body">エリア・目的・予算でしぼりこめます。料金は、指導料と場所代を足した総額です。</p>
       </div>
     </div>
-    <p class="sample-note rv">いまは見本のデータです。登録したトレーナーに差し替えます。</p>
+    <p class="sample-note rv">ただいま、最初のトレーナーと面談しています。12月下旬から、ここに順番に載っていきます。</p>
     <div class="filters rv" role="group" aria-label="トレーナーをしぼりこむ">
       <label class="sel"><span>エリア</span><select id="fArea"></select></label>
       <label class="sel"><span>目的</span><select id="fGoal"></select></label>
@@ -454,9 +463,6 @@ ul,ol{list-style:none}
     </div>
     <div class="trainers" id="trList"></div>
     <p class="empty" id="trEmpty" hidden>この条件のトレーナーはまだいません。<br>エリアや目的を変えてみてください。</p>
-    <div class="more rv">
-      <a class="textlink" href="app.html">日付で探す・おまかせで選ぶ <span class="pill-arw">→</span></a>
-    </div>
   </div>
 </section>
 
@@ -471,19 +477,19 @@ ul,ol{list-style:none}
     </div>
     <div class="points">
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>指導のあと、笑顔で話すトレーナーとお客さん</span></div></div>
+        <div class="ph-wrap"><div class="ph"><b>NO<br>PUSH</b><i>しつこい勧誘は禁止</i></div></div>
         <span class="p-no">Promise 01</span>
         <h3 class="jp-h">勧誘はしない約束です</h3>
         <p>コースやサプリのしつこい勧誘は、トレーナーにもお客さんにも禁止しています。あったときは、運営のLINEに知らせてください。</p>
       </article>
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>オンライン面談をしている運営とトレーナー</span></div></div>
+        <div class="ph-wrap"><div class="ph alt"><b>MET<br>IN PERSON</b><i>面談して確かめた人だけ</i></div></div>
         <span class="p-no">Promise 02</span>
         <h3 class="jp-h">会って確かめた人だけ</h3>
         <p>載せているのは、指導歴1年以上か資格があり、本人確認と15分の面談をすませたトレーナーです。</p>
       </article>
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph"><span>レンタルジムの明るい個室</span></div></div>
+        <div class="ph-wrap"><div class="ph"><b>ALL-IN<br>PRICE</b><i>場所代込みの総額</i></div></div>
         <span class="p-no">Promise 03</span>
         <h3 class="jp-h">あとから足される料金なし</h3>
         <p>一覧の料金は、場所代込みの総額です。当日になって「場所代は別です」とは言われません。</p>
@@ -618,7 +624,7 @@ ul,ol{list-style:none}
         <p class="join-body">気になるトレーナーがいたら、LINEで送ってください。<br>質問だけでも大丈夫です。</p>
         <div class="join-cta">
           <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
-          <a class="btn-line" href="◯◯">LINEで予約・質問</a>
+          <a class="btn-line" href="#" data-link="line">LINEで予約・質問</a>
           <a class="btn-line share-line" href="https://line.me/R/share?text=1%E5%9B%9E%E3%81%A0%E3%81%91%E3%80%81%E3%83%97%E3%83%AD%E3%81%AB%E8%A6%8B%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E3%80%82%E6%9D%B1%E4%BA%AC%E3%81%A760%E5%88%86%E3%81%A0%E3%81%91%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%92%E5%8F%97%E3%81%91%E3%82%89%E3%82%8C%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A7%E3%81%99%EF%BC%88%E6%BA%96%E5%82%99%E4%B8%AD%EF%BC%89%0Ahttps%3A%2F%2Fzinryu914-collab.github.io%2F1kai-personal%2F"><span class="ln">LINE</span>友だちに送る</a>
         </div>
       </div>
@@ -630,43 +636,56 @@ ul,ol{list-style:none}
 
 <footer class="footer">
   <div class="wrap">
-    <p class="footer-giant" aria-hidden="true">1KAI PERSONAL</p>
+    <p class="footer-giant" aria-hidden="true">ONETIME TG</p>
     <div class="footer-grid">
       <div class="footer-about">
-        <a href="#top" class="logo">1回パーソナル<small>（仮）</small></a>
+        <a href="#top" class="logo">OneTimeTG</a>
         <p>1回だけ教わりたい人と、空き時間のあるトレーナーをつなぎます。</p>
       </div>
       <nav class="footer-links">
-        <a href="app.html">トレーナー一覧<span>→</span></a>
+        <a href="#trainers">トレーナー一覧<span>→</span></a>
         <a href="trainers.html">トレーナーの方へ<span>→</span></a>
-        <a href="◯◯">LINEで問い合わせ<span>→</span></a>
+        <a href="#" data-link="line">LINEで問い合わせ<span>→</span></a>
         <a href="https://line.me/R/share?text=1%E5%9B%9E%E3%81%A0%E3%81%91%E3%80%81%E3%83%97%E3%83%AD%E3%81%AB%E8%A6%8B%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E3%80%82%E6%9D%B1%E4%BA%AC%E3%81%A760%E5%88%86%E3%81%A0%E3%81%91%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%92%E5%8F%97%E3%81%91%E3%82%89%E3%82%8C%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A7%E3%81%99%EF%BC%88%E6%BA%96%E5%82%99%E4%B8%AD%EF%BC%89%0Ahttps%3A%2F%2Fzinryu914-collab.github.io%2F1kai-personal%2F">このページをLINEで送る<span>→</span></a>
-        <a href="◯◯">プライバシーポリシー<span>→</span></a>
+        <a href="privacy.html">プライバシーポリシー<span>→</span></a>
       </nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 1回パーソナル（仮）</span><span>Tokyo</span></div>
+    <div class="footer-bottom"><span>© 2026 OneTimeTG</span><span>Tokyo</span></div>
   </div>
 </footer>
 
 <div class="float" id="float">
   <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
-  <a class="btn-line" href="◯◯">LINEで予約</a>
+  <a class="btn-line" href="#" data-link="line">LINEで予約</a>
 </div>
 
 <dialog class="prof" id="prof" aria-label="トレーナーのプロフィール"></dialog>
 
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-// ---- トレーナー一覧（見本のデータ。登録したトレーナーに差し替える） ----
+// ===== リンクの置き場所：URLができたら '' の中に入れるだけ =====
+const LINKS={
+  line:'' // LINE公式アカウントの友だち追加URL
+};
+const SOON={
+  line:'LINEは準備中です（12/14開始予定）。もうすぐ、ここから予約・質問ができるようになります。'
+};
+const toastEl=document.getElementById('toast');let toastT;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-link]');if(!a)return;
+  e.preventDefault();
+  const u=LINKS[a.dataset.link];
+  if(u){window.open(u,'_blank','noopener');return}
+  toastEl.textContent=SOON[a.dataset.link];toastEl.classList.add('is-on');
+  clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('is-on'),5000);
+});
+
+// ---- トレーナー一覧（面談がすんだトレーナーを、下の T に1人ずつ足す） ----
 // s: [今日から何日後, 時刻]  style: 0やさしめ / 1ふつう / 2きびしめ
+// 書き方の見本（コメントの中なので表示されない）：
+// {n:'名前',sex:'女性',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,bio:'一言自己紹介',s:[[1,'19:00']]},
 const T=[
-{n:'さき',sex:'女性',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,bio:'女性トレーナーです。ジムが初めての方の最初の1回におすすめ。',s:[[1,'19:00'],[4,'11:00'],[6,'10:00']]},
-{n:'あや',sex:'女性',area:'品川・田町',where:'田町駅 徒歩3分の個室ジム',tags:['ダイエット','姿勢'],exp:'指導歴5年・NESTA-PFT',ins:true,price:6000,room:2500,style:1,bio:'仕事帰りの1時間で、家でも続けられるメニューを一緒に作ります。',s:[[1,'20:00'],[2,'20:00'],[5,'10:00']]},
-{n:'りょう',sex:'男性',area:'東京・日本橋',where:'新日本橋駅 徒歩5分の個室ジム',tags:['フォーム','初心者'],exp:'指導歴7年・NSCA-CSCS',ins:true,price:7500,room:2500,style:1,bio:'朝7時から。出社前にフォームだけ見てほしい人に。',s:[[1,'7:00'],[2,'7:00'],[3,'7:00']]},
-{n:'みく',sex:'女性',area:'渋谷・恵比寿',where:'代々木公園',tags:['初心者','ダイエット'],exp:'指導歴3年・NESTA-PFT',ins:true,price:4500,room:0,style:0,bio:'外で気持ちよく。運動が久しぶりの方、大歓迎です。',s:[[2,'9:00'],[6,'9:00']]},
-{n:'ケンタ',sex:'男性',area:'渋谷・恵比寿',where:'恵比寿駅 徒歩4分の個室ジム',tags:['ボディメイク','フォーム'],exp:'指導歴6年・NESTA-PFT',ins:true,price:7000,room:2500,style:2,bio:'大会に出ていました。BIG3のフォームを1回でしっかり直します。',s:[[0,'20:00'],[2,'10:00'],[5,'20:00']]},
-{n:'まい',sex:'女性',area:'中目黒・学芸大学',where:'ご自宅・マンションのジムへ出張',tags:['姿勢','産後'],exp:'指導歴8年・JATI-ATI',ins:true,price:8500,room:0,style:0,bio:'デスクワークの肩こり・猫背が得意。学芸大学から30分まで行きます（交通費込み）。',s:[[1,'14:00'],[3,'10:00']]},
-{n:'たける',sex:'男性',area:'池袋・目白',where:'池袋駅 徒歩6分の個室ジム',tags:['ボディメイク','停滞期'],exp:'指導歴3年・NSCA-CPT',ins:true,price:6500,room:2000,style:2,bio:'今のメニューで伸び悩んでいる人に、組み直しを提案します。',s:[[0,'21:00'],[4,'21:00']]},
-{n:'ゆうと',sex:'男性',area:'吉祥寺・三鷹',where:'井の頭公園',tags:['初心者','ダイエット'],exp:'指導歴2年・NESTA-PFT',ins:false,price:4000,room:0,style:1,bio:'器具なしの自重トレ。まず体を動かしたい人向け。雨の日は中止です。',s:[[2,'8:00'],[3,'8:00']]}
 ];
 const STYLE=['やさしめ','ふつう','きびしめ'];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -702,7 +721,11 @@ function render(){
     (!f.budget||tot(t)<=f.budget)&&(!f.fav||favs.includes(i)));
   document.getElementById('trList').innerHTML=rows.map(({t,i})=>card(t,i)).join('');
   document.getElementById('trEmpty').hidden=rows.length>0;
-  document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人（見本）`;
+  document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人`;
+  // まだだれも載っていないとき：しぼりこみを隠して「準備中」を出す
+  const none=T.length===0;
+  document.querySelector('.filters').style.display=none?'none':'';
+  if(none)document.getElementById('trEmpty').innerHTML='オープン準備中です。<br>12月下旬から、面談をすませたトレーナーが載っていきます。';
 }
 document.getElementById('fArea').onchange=e=>{f.area=e.target.value;render()};
 document.getElementById('fGoal').onchange=e=>{f.goal=e.target.value;render()};
@@ -735,8 +758,8 @@ function openProf(i){
       <h4>REVIEW｜口コミ</h4>
       <p class="no-rev">まだ口コミはありません。受けた人だけが、★と「勧誘はなかった？」「また受けたい？」に答えて書けます。</p>
       <div class="prof-cta">
-        <a class="btn" href="◯◯">${esc(t.n)}さんをLINEで予約・相談 <span class="arw">→</span></a>
-        <a class="report" href="◯◯">気になることを運営に知らせる</a>
+        <a class="btn" href="#" data-link="line">${esc(t.n)}さんをLINEで予約・相談 <span class="arw">→</span></a>
+        <a class="report" href="#" data-link="line">気になることを運営に知らせる</a>
       </div>
     </div>
   </div>`;
