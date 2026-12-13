@@ -671,10 +671,26 @@ const LINKS={
 const SOON={
   line:'LINEは準備中です（12/14開始予定）。もうすぐ、ここから予約・質問ができるようになります。'
 };
+// ===== 数を数える：見た・ボタンを、台帳（Googleスプレッドシート）の「LPアクセス」に送る =====
+// 送るのは ページ・できごと・入口・スマホかパソコンか だけ（個人の情報は送らない）
+const TRACK_URL='https://script.google.com/macros/s/AKfycbzma8SHdkOO8xZ-6Za8zozEBcQzE42RE7rAChRe-K2cgAnzJU0w8fIk9jRD9hCq11iU/exec';
+const PAGE_NAME='ホームページ';
+function track(event){
+  try{
+    if(!/github\.io$/.test(location.hostname))return; // 公開ページのときだけ数える
+    let from=new URLSearchParams(location.search).get('from');
+    if(!from){const r=document.referrer?new URL(document.referrer).hostname:'';from=!r?'直接':r===location.hostname?'サイト内':r}
+    const device=/iPhone|Android|Mobile/i.test(navigator.userAgent)?'スマホ':'パソコン';
+    fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:PAGE_NAME,event,from,device})}).catch(()=>{});
+  }catch(_){}
+}
+track('見た');
+
 const toastEl=document.getElementById('toast');let toastT;
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-link]');if(!a)return;
   e.preventDefault();
+  track('LINEボタン');
   const u=LINKS[a.dataset.link];
   if(u){window.open(u,'_blank','noopener');return}
   toastEl.textContent=SOON[a.dataset.link];toastEl.classList.add('is-on');
