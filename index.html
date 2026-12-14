@@ -243,6 +243,7 @@ ul,ol{list-style:none}
   .fv-text,.fv-cards,.sec-head .sec-label,.sec-head .sec-title,.problem-list ul,.problem-close,.steps ol{grid-column:1/-1}
   .fv-cards{height:420px}
   .fv-card{width:220px}
+  .fv-meta{display:none}
   .steps li{grid-template-columns:72px 1fr}
   .steps li p{grid-column:2}
   .points,.nums,.rules,.flow,.body-r{grid-template-columns:1fr}
@@ -264,7 +265,12 @@ ul,ol{list-style:none}
   .steps .n{font-size:40px}
   .steps .n.sm{font-size:16px}
   /* 12/15 スマホ：文字の重なり・見切れ・人の絵の位置・行間 */
-  .fv-meta{display:none}
+  .fv-card{width:min(44vw,190px)}
+  .fv-card[data-pos="0"]{transform:translate(24vw,24px) rotate(2deg)}
+  .fv-card[data-pos="1"]{transform:translate(2vw,56px) rotate(-7deg)}
+  .fv-card[data-pos="2"]{transform:translate(42vw,84px) rotate(8deg)}
+  .fv-cards{height:360px}
+  .fv-giant{font-size:17vw}
   .footer-giant{font-size:15vw}
   .prof .prof-in .plate{position:relative;overflow:hidden}
   .calc{grid-template-columns:1fr;gap:12px}
