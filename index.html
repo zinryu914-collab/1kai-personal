@@ -263,6 +263,20 @@ ul,ol{list-style:none}
   .steps li{grid-template-columns:56px 1fr;gap:16px;padding:32px 0}
   .steps .n{font-size:40px}
   .steps .n.sm{font-size:16px}
+  /* 12/15 スマホ：文字の重なり・見切れ・人の絵の位置・行間 */
+  .fv-meta{display:none}
+  .footer-giant{font-size:15vw}
+  .prof .prof-in .plate{position:relative;overflow:hidden}
+  .calc{grid-template-columns:1fr;gap:12px}
+  .calc-row{gap:8px 16px;flex-direction:column;align-items:flex-start}
+  .calc-row .op{display:none}
+  .num-card{min-height:0;padding:24px}
+  .num-card .nc-num{margin-top:20px}
+  body{line-height:1.7;letter-spacing:.02em}
+  .sec{padding:64px 0}
+  .sec-body{margin-top:16px}
+  .lead{margin-top:20px;font-size:16px}
+  .fv-cta{margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){
   .marquee-track{animation:none}
@@ -665,11 +679,9 @@ ul,ol{list-style:none}
         <div class="calc rv" style="margin-top:0">
           <p class="calc-label">Example</p>
           <div class="calc-row">
-            <div><span class="cap">指導料（60分）</span><span class="v">6,000<small>円</small></span></div>
-            <span class="op">＋</span>
-            <div><span class="cap">場所代（個室ジム）</span><span class="v">2,500<small>円</small></span></div>
+            <div><span class="cap">例：本田（池袋・60分）</span><span class="v" style="font-size:20px">指導料＋ジム代</span></div>
             <span class="op">=</span>
-            <div class="res"><span class="cap" style="color:var(--ink)">お支払いの総額</span><span class="v">8,500<small>円</small></span></div>
+            <div class="res"><span class="cap" style="color:var(--ink)">お支払いの総額（ジム代込み）</span><span class="v">4,500<small>円</small></span></div>
           </div>
         </div>
         <div class="nums rv" style="margin-top:24px">
@@ -685,7 +697,8 @@ ul,ol{list-style:none}
           </div>
         </div>
         <ul class="note rv">
-          <li>お支払いは当日、トレーナーに直接どうぞ（現金・PayPayなど。使える方法はトレーナーごとに一覧に書きます）。</li>
+          <li>一覧の料金は、指導料と場所代（ジム代）を足した総額です。あとから足される料金はありません。</li>
+          <li>お支払い方法は、予約が確定したときにご案内します。</li>
           <li>公園や出張のトレーナーは、場所代がかかりません。</li>
         </ul>
       </div>
