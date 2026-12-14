@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>はじめてのトレーニングを、プロが全力でサポート｜OneTimeTG</title>
 <meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのサービス紹介ページ（準備中・見本）。白地に特大の英字とライムの差し色。エリア・目的・予算でトレーナーをしぼりこみ、プロフィールで料金の総額・空き枠・口コミの欄を見て、LINEで予約・相談する流れを紹介する。ランディングページ、マッチングサービスの試作。">
-<meta name="description" content="東京のパーソナルトレーナーに、60分だけ教われます。コース契約はいりません。料金は場所代込みの総額で表示。予約はLINEで1通だけ。">
+<meta name="description" content="東京のパーソナルトレーナーに、60分を1回だけ教われます。コース契約・会員登録なし、予約はLINEで完了。料金はジム代込みの総額。トレーナーが替わっても、カルテで記録は続きから。">
+<link rel="canonical" href="https://zinryu914-collab.github.io/1kai-personal/">
+<!-- SNS・LINEで送ったときの見た目 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneTimeTG">
+<meta property="og:title" content="1回だけ、プロに見てもらう｜OneTimeTG">
+<meta property="og:description" content="東京のパーソナルトレーナーに60分だけ。会員登録なし・LINEで予約。トレーナーが替わっても、記録は続きから。">
+<meta property="og:url" content="https://zinryu914-collab.github.io/1kai-personal/">
+<meta property="og:image" content="https://zinryu914-collab.github.io/1kai-personal/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Inter+Tight:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -253,6 +265,26 @@ ul,ol{list-style:none}
   .sec{padding:96px 0}
 }
 /* スマホでボタンの文字が折れて縦になる・数字の欄からはみ出すのを直す（12/15） */
+/* 12/15 こんな人に・カルテの見本・相談の入口 */
+.fit-list{grid-column:5 / span 8;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.steps .fit-list li{background:var(--bg-sub);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr;gap:10px;align-content:start;border:0}
+.fit-tag{justify-self:start;white-space:nowrap;background:var(--accent);font-size:12px;font-weight:900;padding:2px 10px;border-radius:999px}
+.fit-list p{color:var(--ink-sub);font-size:15px;line-height:1.8}
+.fit-list b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.karte-sample{grid-column:5 / span 8;margin-top:40px;border:2px solid var(--ink);border-radius:16px;padding:28px;background:#fff;box-shadow:8px 8px 0 var(--accent)}
+.karte-sample figcaption{font-size:13px;font-weight:700;color:var(--ink-mute);display:flex;align-items:center;gap:8px}
+.ks-tag{background:var(--ink);color:var(--on-dark);font-family:"Inter",sans-serif;font-size:11px;padding:2px 8px;border-radius:4px;letter-spacing:.08em}
+.ks-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:12px 0 8px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.ks-head b{font-size:20px;font-weight:900}
+.ks-head span{font-size:13px;color:var(--ink-sub)}
+.karte-sample dl > div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line-soft);font-size:14px;line-height:1.7}
+.karte-sample dt{font-weight:700;color:var(--ink-sub)}
+.karte-sample .ks-next{background:var(--bg-sub);border-radius:8px;padding:10px 12px;margin-top:8px;border:0}
+.consult{background:var(--ink);color:var(--on-dark);padding:96px 0;margin-bottom:120px}
+.consult-in{display:grid;gap:24px;justify-items:start;max-width:720px}
+.consult .label{color:var(--accent)}
+.consult-body{color:#CFCFCF;line-height:1.9}
+@media (max-width:1023px){.fit-list,.karte-sample{grid-column:1/-1}}
 .btn,.btn-line,.textlink{white-space:nowrap}
 .steps .n.sm{font-family:inherit;font-size:clamp(18px,2vw,28px);font-weight:900;letter-spacing:0;white-space:nowrap}
 @media (max-width:599px){
@@ -271,6 +303,12 @@ ul,ol{list-style:none}
   .fv-card[data-pos="2"]{transform:translate(42vw,84px) rotate(8deg)}
   .fv-cards{height:360px}
   .fv-giant{font-size:17vw}
+  .fit-list{grid-template-columns:1fr;gap:12px}
+  .steps .fit-list li{padding:20px}
+  .karte-sample{padding:20px;margin-top:28px;box-shadow:5px 5px 0 var(--accent)}
+  .karte-sample dl > div{grid-template-columns:1fr;gap:2px}
+  .consult{padding:64px 0;margin-bottom:64px}
+  .consult .btn{width:100%}
   .footer-giant{font-size:15vw}
   .prof .prof-in .plate{position:relative;overflow:hidden}
   .calc{grid-template-columns:1fr;gap:12px}
@@ -318,7 +356,7 @@ ul,ol{list-style:none}
 .tr-price .v small{font-family:"Noto Sans JP",sans-serif;font-size:13px;margin-left:2px}
 .tr-break{font-size:12px;color:var(--ink-mute);margin-top:2px;text-align:right}
 .sample-note{display:inline-flex;align-items:center;gap:8px;margin-bottom:32px;font-size:13px;color:var(--ink-sub);font-weight:700}
-.sample-note::before{content:"準備中";background:var(--accent);display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
+.sample-note::before{content:"お知らせ";white-space:nowrap;flex-shrink:0;background:var(--accent);display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--ink);font-size:11px;color:var(--ink)}
 .more{display:flex;justify-content:flex-end;margin-top:64px}
 .calc-row .op.plus{color:var(--ink-mute)}
 @media (max-width:1023px){.trainers{grid-auto-columns:calc((100% - 24px)/2)}}
@@ -501,11 +539,31 @@ ul,ol{list-style:none}
   </div>
 </section>
 
+<!-- 2.5 こんな人に（中身は仮） -->
+<section class="sec" id="foryou">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-label"><span class="num">02 /</span>For you</p>
+      <div class="sec-title">
+        <h2 class="h2 jp-h">こんな人に、ちょうどいい。</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <ul class="fit-list">
+        <li class="rv"><span class="fit-tag">自己流</span><p><b>ジムには行ってるけど、自己流。</b>フォームが合っているか、1回だけ見てほしい。</p></li>
+        <li class="rv"><span class="fit-tag">お試し</span><p><b>パーソナルジムに入る前に、1回試したい。</b>いきなり何十回分も契約するのはこわい。</p></li>
+        <li class="rv"><span class="fit-tag">はじめて</span><p><b>ジムがはじめてで、何からやればいいか分からない。</b>マシンの使い方から教わりたい。</p></li>
+        <li class="rv"><span class="fit-tag">見直し</span><p><b>今のメニューでいいのか、ときどき見直したい。</b>自分用のメニューを作ってほしい。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- 3. しくみ -->
 <section class="sec" id="how">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">02 /</span>How it works</p>
+      <p class="sec-label"><span class="num">03 /</span>How it works</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">予約は、LINEで完了。</h2>
         <p class="sec-body">アプリも会員登録もいりません。LINEの友だち追加だけで予約できます。</p>
@@ -528,7 +586,7 @@ ul,ol{list-style:none}
 <section class="sec" id="karte" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">03 /</span>Karte</p>
+      <p class="sec-label"><span class="num">04 /</span>Karte</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">トレーナーが替わっても、<br>記録は続きから。</h2>
         <p class="sec-body">1回受けるたびに、トレーナーがあなたの「カルテ」を書きます。</p>
@@ -538,8 +596,35 @@ ul,ol{list-style:none}
       <ol>
         <li class="rv"><span class="n">A</span><h3 class="jp-h">LINEで見返せる</h3><p>やったこと、フォームのポイント、自分でやるときのメニュー。あとで1人で復習できます。</p></li>
         <li class="rv"><span class="n">B</span><h3 class="jp-h">次のトレーナーに引き継げる</h3><p>別のトレーナーを選んでも、その人はカルテを読んでから会います。毎回ゼロからになりません（見せるかどうかは、あなたが決められます）。</p></li>
-        <li class="rv"><span class="n">C</span><h3 class="jp-h">迷ったら、運営に相談</h3><p>「パーソナルって自分に要る？」から相談できます。運営はトレーナーではないので、すすめません。<br><a class="textlink" href="#" data-link="line">LINEで相談する <span class="pill-arw">→</span></a></p></li>
+        <li class="rv"><span class="n">C</span><h3 class="jp-h">迷ったら、運営に相談</h3><p>「パーソナルって自分に要る？」から相談できます。運営はトレーナーではないので、すすめません。</p></li>
       </ol>
+    </div>
+    <div class="steps">
+      <figure class="karte-sample rv" aria-label="カルテの見本">
+        <figcaption><span class="ks-tag">SAMPLE</span>カルテの見本（イメージ）</figcaption>
+        <div class="ks-head"><b>トレーニングカルテ</b><span>12/20（土）・池袋・担当：本田</span></div>
+        <dl>
+          <div><dt>今日の目的</dt><dd>スクワットのフォームを直したい</dd></div>
+          <div><dt>やったこと</dt><dd>スクワット 20kg×10回×3／ルーマニアンデッドリフト 15kg×10回×3／プランク 40秒×3</dd></div>
+          <div><dt>よかったところ</dt><dd>しゃがむ深さが十分。背中がまっすぐ保てている</dd></div>
+          <div><dt>直すところ</dt><dd>① ひざが内側に入る ② かかとが浮く ③ 息を止めがち</dd></div>
+          <div><dt>合言葉</dt><dd>「ひざはつま先と同じ向き」「かかとで床を押す」</dd></div>
+          <div><dt>自分でやるメニュー</dt><dd>週2回・スクワット 自分の体重で15回×3 → 慣れたら20kg</dd></div>
+          <div class="ks-next"><dt>次のトレーナーへ</dt><dd>右ひざに少し違和感あり。説明は多めが合う人</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3.7 相談の入口（中身は仮） -->
+<section class="consult" id="consult">
+  <div class="wrap">
+    <div class="consult-in rv">
+      <p class="label">Consult</p>
+      <h2 class="h2 jp-h">パーソナル、<br>自分に要る？</h2>
+      <p class="consult-body">迷ったら、まず運営に相談してください。運営はトレーナーではないので、すすめません。「今は1人で大丈夫」とお伝えすることもあります。相談は無料です。</p>
+      <a class="btn" href="#" data-link="consult">LINEで運営に相談する <span class="arw">→</span></a>
     </div>
   </div>
 </section>
@@ -548,7 +633,7 @@ ul,ol{list-style:none}
 <section class="sec" id="trainers" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">04 /</span>Trainers</p>
+      <p class="sec-label"><span class="num">05 /</span>Trainers</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">東京のトレーナー</h2>
         <p class="sec-body">エリア・目的・予算でしぼりこめます。料金は、指導料と場所代を足した総額です。</p>
@@ -572,7 +657,7 @@ ul,ol{list-style:none}
 <section class="sec" id="point" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">05 /</span>Promise</p>
+      <p class="sec-label"><span class="num">06 /</span>Promise</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">安心して、1回だけ。</h2>
       </div>
@@ -604,7 +689,7 @@ ul,ol{list-style:none}
 <section class="sec" id="first" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">06 /</span>First time</p>
+      <p class="sec-label"><span class="num">07 /</span>First time</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">はじめての方へ。</h2>
         <p class="sec-body">60分の流れと、当日のことです。</p>
@@ -627,7 +712,7 @@ ul,ol{list-style:none}
 <section class="sec" id="review" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">07 /</span>Review</p>
+      <p class="sec-label"><span class="num">08 /</span>Review</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">口コミは、<br>受けた人だけが書けます。</h2>
         <p class="sec-body">終わった日の夜に、LINEで「口コミを書いて」とお願いが届きます。トレーナーからも、お客さんへひとこと返します。</p>
@@ -674,7 +759,7 @@ ul,ol{list-style:none}
 <section class="sec" id="price">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">08 /</span>Price</p>
+      <p class="sec-label"><span class="num">09 /</span>Price</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">料金は、トレーナーごと。</h2>
         <p class="sec-body">値段はトレーナーが決めています。予約の手数料はかかりません。</p>
@@ -716,7 +801,7 @@ ul,ol{list-style:none}
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">09 /</span>FAQ</p>
+      <p class="sec-label"><span class="num">10 /</span>FAQ</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">よくある質問</h2>
       </div>
@@ -814,7 +899,8 @@ ul,ol{list-style:none}
 // ===== リンクの置き場所：URLができたら '' の中に入れるだけ =====
 const LINKS={
   form:'', // トレーナー登録のGoogleフォーム
-  line:'https://line.me/R/ti/p/@615wxhsg' // LINE公式アカウントの友だち追加URL
+  line:'https://line.me/R/ti/p/@615wxhsg', // LINE公式アカウントの友だち追加URL
+  consult:'https://line.me/R/oaMessage/@615wxhsg/?'+encodeURIComponent('相談したいです') // 「相談したいです」が入った状態でトークが開く
 };
 const SOON={
   form:'登録フォームは準備中です（12/14公開予定）。先に話を聞きたい方は、DMに「登録したい」と返信してください。',
