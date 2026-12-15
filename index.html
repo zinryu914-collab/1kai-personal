@@ -1154,7 +1154,8 @@ function showRes(){
   // 言い切るのは合う度が GOOD 以上のときだけ（60は仮）。1人しかいないときは「ほかも」と言わない
   const GOOD=60;let head='答えをもとに、合う順に並べます。';
   if(top&&top.m.p!=null){
-    head=top.m.p>=GOOD?`いちばん合うのは <mark>${esc(top.t.n)}</mark> さん（合う度 ${top.m.p}%）。`
+    head=top.m.p===0?'今いるトレーナーには、選んだ条件に合う人がまだいません。'
+      :top.m.p>=GOOD?`いちばん合うのは <mark>${esc(top.t.n)}</mark> さん（合う度 ${top.m.p}%）。`
       :`今いるトレーナーの中では、<mark>${esc(top.t.n)}</mark> さんがいちばん近いです（合う度 ${top.m.p}%）。<br>条件にぴったりの人は、まだいないかもしれません。`;
     if(T.length>1)head+='<br>ほかのトレーナーも、合う順に並べました。';
   }
