@@ -298,7 +298,15 @@ ul,ol{list-style:none}
 .q-ans{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
 .q-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .q-note{margin-top:16px;font-size:13px;color:var(--ink-sub)}
-.match-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-16px 0 32px;padding:14px 18px;border-radius:12px;background:var(--accent);font-size:14px;font-weight:700}
+.match-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 18px;border-radius:12px;background:var(--accent);font-size:14px;font-weight:700}
+.prefs-lead{width:100%;font-size:15px;font-weight:700;margin-bottom:4px}
+.prefs-lead small{display:block;font-size:12px;font-weight:500;color:var(--ink-sub);margin-top:2px}
+.prefs{width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.prefs .sel{height:40px;padding:0 34px 0 14px;gap:8px}
+.prefs .sel::after{right:14px}
+.prefs .sel.on{background:var(--accent)}
+.prefs .sel select{max-width:11em;text-overflow:ellipsis}
+@media (max-width:599px){.prefs{display:grid;grid-template-columns:1fr 1fr}.prefs .sel{min-width:0}.prefs .sel select{max-width:100%;min-width:0;flex:1}}
 .match-bar button,.match-bar a{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
 .tr-match{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;font-size:13px;color:var(--ink-sub);font-weight:700}
 .tr-match b{background:var(--accent);color:var(--ink);padding:2px 8px;border-radius:4px;font-size:13px}
@@ -674,22 +682,20 @@ ul,ol{list-style:none}
       <p class="sec-label"><span class="num">05 /</span>Trainers</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">東京のトレーナー</h2>
-        <p class="sec-body">エリア・目的・予算・性別でしぼりこめます。料金は、指導料と場所代を足した総額です。</p>
+        <p class="sec-body">条件を選ぶと、合う順に並びます。条件はいつでも変えられます。料金は、指導料と場所代を足した総額です。</p>
       </div>
     </div>
     <p class="sample-note rv">トレーナーは、面談がすんだ人から順番に載っていきます。空いている時間は「LINEで予約」を押すと見られます。</p>
-    <div class="match-bar" id="matchBar" hidden></div>
-    <div class="filters rv" role="group" aria-label="トレーナーをしぼりこむ">
-      <label class="sel"><span>エリア</span><select id="fArea"></select></label>
-      <label class="sel"><span>目的</span><select id="fGoal"></select></label>
-      <label class="sel"><span>性別</span><select id="fSex"><option>すべて</option><option>女性</option><option>男性</option></select></label>
-      <label class="sel"><span>予算（総額）</span><select id="fBudget"><option value="0">こだわらない</option><option value="6000">6,000円まで</option><option value="9000">9,000円まで</option></select></label>
+    <div class="filters rv" role="group" aria-label="条件を選んで、合う順に並べる">
+      <p class="prefs-lead">条件を選ぶと、合う順に並びます<small>診断の答えもここに入ります。1つだけでも、あとから変えてもOK</small></p>
+      <div class="prefs" id="prefs"></div>
+      <div class="match-bar" id="matchBar" hidden></div>
       <button type="button" class="fav-toggle" id="fFav" aria-pressed="false">♥ お気に入りだけ</button>
       <p class="count" id="fCount"></p>
     </div>
     <div class="slide-nav" aria-label="トレーナーを横に送る"><button type="button" id="trPrev" aria-label="前へ">←</button><button type="button" id="trNext" aria-label="次へ">→</button></div>
     <div class="trainers" id="trList"></div>
-    <p class="empty" id="trEmpty" hidden>この条件のトレーナーはまだいません。<br>エリアや目的を変えてみてください。</p>
+    <p class="empty" id="trEmpty" hidden>お気に入りに入れたトレーナーは、まだいません。<br>♡を押すと、ここに集められます。</p>
   </div>
 </section>
 
@@ -1034,7 +1040,8 @@ const BODYMAP={'細く引き締まった体':['引き締め','ダイエット','
 const CERT=['NSCA','NESTA','JATI','CSCS','CPT','理学療法士','柔道整復','健康運動','大会','コンテスト'];
 const BUDGET={'5,000円まで':5000,'7,000円まで':7000,'10,000円まで':10000};
 let ans=LS('ip-match');           // 答え（このブラウザの中だけに残る）
-if(ans&&Q.some(q=>!(q.k in ans)))ans=null;  // 質問が変わった前の答えは使わない
+// 前の版の答えは、今の質問と選択肢に合うものだけ残す
+if(ans){for(const k in ans){const q=Q.find(q=>q.k===k);if(!q||!q.o.includes(ans[k]))delete ans[k]}if(!Object.keys(ans).length)ans=null}
 let useMatch=!!ans;               // おすすめ順で並べるか
 // 時間帯：'19:00' → 夜 など
 const band=hm=>{const h=parseInt(hm,10);return h<11?'朝':h<16?'昼':h<19?'夕方':'夜'};
@@ -1044,35 +1051,49 @@ function match(t){
   let e=0,p=0;const why=[];
   const has=ws=>t.tags.some(x=>ws.some(w=>x.includes(w)));
   const add=(w,ok,label)=>{p+=w;if(ok==null)e+=w/2;else if(ok){e+=w;if(label)why.push(label)}};
-  add(25,has(GOALMAP[ans.goal]||[]),'目的に合う');
+  // 選ばれていない条件（一覧で「指定なし」）は数えない
+  if(ans.goal)add(25,has(GOALMAP[ans.goal]||[]),'目的に合う');
   if(PARTMAP[ans.part])add(10,has(PARTMAP[ans.part]),ans.part+'が得意');
   if(BODYMAP[ans.body])add(10,has(BODYMAP[ans.body]),'なりたい体に近い');
   const ti=['人見知りなので少なめ','ほどほど','たくさん話したい'].indexOf(ans.talk);
-  add(5,t.talk==null?null:t.talk===ti?true:Math.abs(t.talk-ti)===1?null:false,'会話の量が合う');  // 1つずれは半分
+  if(ti>=0)add(5,t.talk==null?null:t.talk===ti?true:Math.abs(t.talk-ti)===1?null:false,'会話の量が合う');  // 1つずれは半分
   const ws={'女性がいい':'女性','男性がいい':'男性'}[ans.sex];
   if(ws)add(20,t.sex?t.sex===ws:null,ws+'トレーナー');
   if(ans.cert==='大事')add(5,CERT.some(w=>(t.exp||'').includes(w)),'資格・実績あり');
-  if(ans.area!=='こだわらない')add(20,t.area.includes(ans.area),'エリアが同じ');
-  const pl=ans.place.replace(/（.*$/,'');  // 「個室ジム（まわりの目が…）」→「個室ジム」
-  if(ans.place!=='こだわらない')add(10,pl==='個室ジム'&&t.kojin!=null?t.kojin:t.place?t.place.includes(pl):null,pl+'で受けられる');
-  if(ans.time!=='いつでも'){const bs=t.times||(t.s&&t.s.length?t.s.map(x=>band(x[1])):null);add(10,bs?bs.includes(ans.time):null,ans.time+'に空きがある')}
+  if(ans.area&&ans.area!=='こだわらない')add(20,t.area.includes(ans.area),'エリアが同じ');
+  if(ans.place&&ans.place!=='こだわらない'){
+    const pl=ans.place.replace(/（.*$/,'');  // 「個室ジム（まわりの目が…）」→「個室ジム」
+    add(10,pl==='個室ジム'&&t.kojin!=null?t.kojin:t.place?t.place.includes(pl):null,pl+'で受けられる');
+  }
+  if(ans.time&&ans.time!=='いつでも'){const bs=t.times||(t.s&&t.s.length?t.s.map(x=>band(x[1])):null);add(10,bs?bs.includes(ans.time):null,ans.time+'に空きがある')}
   const b=BUDGET[ans.budget];if(b)add(15,tot(t)<=b,'予算内');
-  return {p:p?Math.round(e/p*100):0,why};
+  return {p:p?Math.round(e/p*100):null,why};  // null＝比べる条件がない
 }
 function matchLink(){
-  LINKS.match='https://line.me/R/oaMessage/@615wxhsg/?'+encodeURIComponent('トレーナー診断の答えです\n'+Q.map(q=>'・'+q.q+' '+ans[q.k]).join('\n')+'\n合うトレーナーを相談したいです');
+  LINKS.match='https://line.me/R/oaMessage/@615wxhsg/?'+encodeURIComponent('トレーナー診断の答えです\n'+Q.filter(q=>ans[q.k]).map(q=>'・'+q.q+' '+ans[q.k]).join('\n')+'\n合うトレーナーを相談したいです');
 }
 if(ans)matchLink();
 
-const fill=(id,list)=>{document.getElementById(id).innerHTML=list.map(v=>`<option>${esc(v)}</option>`).join('')};
-fill('fArea',['すべて',...new Set(T.map(t=>t.area))]);
-fill('fGoal',['すべて',...new Set(T.flatMap(t=>t.tags))]);
+// ---- 一覧の上の条件（診断の10項目と同じ。いつでも変えられて、変えるとすぐ並び直す） ----
+const SHORT={goal:'目的',body:'なりたい体',part:'鍛えたい所',area:'エリア',time:'時間帯',budget:'予算',place:'場所',sex:'性別',talk:'会話',cert:'資格'};
+const prefs=document.getElementById('prefs');
+function drawPrefs(){
+  prefs.innerHTML=Q.map(q=>{const v=ans&&ans[q.k];return `<label class="sel${v?' on':''}"><span>${SHORT[q.k]}</span><select data-k="${q.k}"><option value="">指定なし</option>${q.o.map(o=>`<option value="${esc(o)}"${v===o?' selected':''}>${esc(o.replace(/（.*$/,''))}</option>`).join('')}</select></label>`}).join('');
+}
+prefs.addEventListener('change',e=>{
+  const s=e.target.closest('select[data-k]');if(!s)return;
+  ans=Object.assign({},ans);
+  if(s.value)ans[s.dataset.k]=s.value;else delete ans[s.dataset.k];
+  if(!Object.keys(ans).length)ans=null;
+  LS('ip-match',ans);useMatch=!!ans;if(ans)matchLink();
+  drawPrefs();render();if(ans)showRes();else{step=0;draft={};showQ()}
+});
 
 const card=(t,i,m)=>`<article class="tr">
   <button type="button" class="fav" data-fav="${i}" aria-pressed="${favs.includes(i)}" aria-label="${esc(t.n)}さんをお気に入りに">${favs.includes(i)?'♥':'♡'}</button>
   <button type="button" class="plate" data-open="${i}" aria-label="${esc(t.n)}さんのプロフィールを見る"><span class="area">${esc(t.area)}</span><span class="person" aria-hidden="true"></span><span class="ph-cap">トレーナーの写真（イラスト可）</span></button>
   <div class="tr-name"><h3>${esc(t.n)}</h3><span class="sex">${[t.sex,STYLE[t.style]].filter(Boolean).join('・')}</span></div>
-  ${m?`<p class="tr-match"><b>合う度 ${m.p}%</b>${m.why.length?`<span>${m.why.slice(0,3).join('・')}</span>`:''}</p>`:''}
+  ${m&&m.p!=null?`<p class="tr-match"><b>合う度 ${m.p}%</b>${m.why.length?`<span>${m.why.slice(0,3).join('・')}</span>`:''}</p>`:''}
   <p class="tr-where">${esc(t.where)}</p>
   <div class="chips">${t.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
   <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
@@ -1085,15 +1106,14 @@ const card=(t,i,m)=>`<article class="tr">
 </article>`;
 
 function render(){
-  const rows=T.map((t,i)=>({t,i})).filter(({t,i})=>
-    (f.area==='すべて'||t.area===f.area)&&(f.goal==='すべて'||t.tags.includes(f.goal))&&(f.sex==='すべて'||t.sex===f.sex)&&
-    (!f.budget||tot(t)<=f.budget)&&(!f.fav||favs.includes(i)));
+  // 隠すのは「お気に入りだけ」のときだけ。条件は並べる順に使う（トレーナーが少ないうちに0人にならないように）
+  const rows=T.map((t,i)=>({t,i})).filter(({i})=>!f.fav||favs.includes(i));
   const on=useMatch&&ans;
-  if(on){rows.forEach(r=>r.m=match(r.t));rows.sort((a,b)=>b.m.p-a.m.p)}
+  if(on){rows.forEach(r=>r.m=match(r.t));rows.sort((a,b)=>(b.m.p||0)-(a.m.p||0))}
   const bar=document.getElementById('matchBar');
   bar.hidden=!ans||T.length===0;
-  bar.innerHTML=on?'<span>診断の答えで、おすすめ順に並んでいます</span><button type="button" data-mb="off">ふつうの順に戻す</button><a href="#match">答えを変える</a>'
-    :'<span>診断の答えがあります</span><button type="button" data-mb="on">おすすめ順に並べる</button>';
+  bar.innerHTML=on?'<span>選んだ条件で、合う順に並んでいます</span><button type="button" data-mb="off">ふつうの順に戻す</button><button type="button" data-mb="clear">条件を全部消す</button>'
+    :'<span>選んだ条件があります</span><button type="button" data-mb="on">合う順に並べる</button>';
   document.getElementById('trList').innerHTML=rows.map(({t,i,m})=>card(t,i,m)).join('');
   document.getElementById('trEmpty').hidden=rows.length>0;
   document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人`;
@@ -1108,11 +1128,12 @@ function slideBtns(){trPrev.disabled=trList.scrollLeft<4;trNext.disabled=trList.
 trPrev.onclick=()=>trList.scrollBy({left:-slideStep()});trNext.onclick=()=>trList.scrollBy({left:slideStep()});
 trList.addEventListener("scroll",slideBtns,{passive:true});addEventListener("resize",slideBtns);
 render=(o=>()=>{o();trList.scrollLeft=0;slideBtns()})(render);setTimeout(slideBtns,0);
-document.getElementById('fArea').onchange=e=>{f.area=e.target.value;render()};
-document.getElementById('fGoal').onchange=e=>{f.goal=e.target.value;render()};
-document.getElementById('fBudget').onchange=e=>{f.budget=+e.target.value;render()};
-document.getElementById('fSex').onchange=e=>{f.sex=e.target.value;render()};
-document.getElementById('matchBar').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(!b)return;useMatch=b.dataset.mb==='on';render()});
+document.getElementById('matchBar').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mb]');if(!b)return;
+  if(b.dataset.mb==='clear'){ans=null;LS('ip-match',null);useMatch=false;step=0;draft={};drawPrefs();showQ()}
+  else useMatch=b.dataset.mb==='on';
+  render();
+});
 
 // ---- 診断の画面（1問ずつ。最後まで答えたら一覧をおすすめ順に並べる） ----
 const quiz=document.getElementById('quiz');
@@ -1125,26 +1146,27 @@ function showQ(){
   <div class="q-opts">${q.o.map(o=>`<button type="button" class="q-opt" data-a="${esc(o)}" aria-pressed="${draft[q.k]===o}">${esc(o)}</button>`).join('')}</div>`;
 }
 function showRes(){
-  const top=T.length?T.map(t=>({t,m:match(t)})).sort((a,b)=>b.m.p-a.m.p)[0]:null;
+  const top=T.length?T.map(t=>({t,m:match(t)})).sort((a,b)=>(b.m.p||0)-(a.m.p||0))[0]:null;
   quiz.innerHTML=`<div class="q-top"><span>結果</span><button type="button" class="q-back" data-q="redo">最初からやり直す</button></div>
   <div class="q-bar"><i style="width:100%"></i></div>
-  <h3 class="q-title">${top?`いちばん合うのは <mark>${esc(top.t.n)}</mark> さん（合う度 ${top.m.p}%）。<br>ほかのトレーナーも、合う順に並べました。`:'答えをもとに、合う順に並べます。'}</h3>
-  <div class="q-ans">${Q.map(q=>`<span class="chip soft">${esc(ans[q.k])}</span>`).join('')}</div>
+  <h3 class="q-title">${top&&top.m.p!=null?`いちばん合うのは <mark>${esc(top.t.n)}</mark> さん（合う度 ${top.m.p}%）。<br>ほかのトレーナーも、合う順に並べました。`:'答えをもとに、合う順に並べます。'}</h3>
+  <div class="q-ans">${Q.filter(q=>ans[q.k]).map(q=>`<span class="chip soft">${esc(ans[q.k].replace(/（.*$/,''))}</span>`).join('')}</div>
   <div class="q-cta"><a class="btn" href="#trainers">おすすめ順で見る <span class="arw">↓</span></a><a class="btn-line" href="#" data-link="match">この答えでLINEで相談する</a></div>
-  <p class="q-note">答えはこのスマホ（ブラウザ）の中だけに残ります。次に開いたときも、入力しなおす必要はありません。</p>`;
+  <p class="q-note">答えは、トレーナー一覧の上の「条件」からいつでも1つずつ変えられます。このスマホ（ブラウザ）の中だけに残るので、次に開いたときも入力しなおす必要はありません。</p>`;
 }
 quiz.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]'),c=e.target.closest('[data-q]');
   if(a){
     draft[Q[step].k]=a.dataset.a;step++;
     if(step<Q.length){showQ();return}
-    ans=draft;LS('ip-match',ans);useMatch=true;matchLink();showRes();render();
+    ans=draft;LS('ip-match',ans);useMatch=true;matchLink();showRes();drawPrefs();render();
   }else if(c){
     if(c.dataset.q==='back'){step--;showQ()}
     else{draft={};step=0;showQ()}
   }
 });
 if(ans)showRes();else showQ();
+drawPrefs();
 const favBtn=document.getElementById('fFav');
 favBtn.onclick=()=>{f.fav=!f.fav;favBtn.setAttribute('aria-pressed',f.fav);render()};
 
