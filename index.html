@@ -550,7 +550,7 @@ ul,ol{list-style:none}
       </div>
       <!-- おすすめ診断（質問と点数の付け方は仮）。前はここに写真カード3枚（JUST ONCE など）があった -->
       <div class="fv-quiz" id="match">
-        <p class="fv-quiz-lead"><span>Match</span>まずは、診断してみましょう<small>6つの質問・1分ほど・会員登録なし</small></p>
+        <p class="fv-quiz-lead"><span>Match</span>まずは、診断してみましょう<small>17の質問・2〜3分ほど・会員登録なし</small></p>
         <div class="quiz" id="quiz" aria-live="polite"></div>
       </div>
     </div>
@@ -993,8 +993,11 @@ qrDlg.addEventListener('click',e=>{if(e.target===qrDlg||e.target.closest('.prof-
 // ---- トレーナー一覧（面談がすんだトレーナーを、下の T に1人ずつ足す） ----
 // book：そのトレーナー専用メニューの予約画面（L Harness）。allin:true＝料金はジム代込みの総額
 // s: [今日から何日後, 時刻]  style: 0やさしめ / 1ふつう / 2きびしめ
+// 診断で使う項目（無くても動く。無いと「わからない」扱いで半分の点）：
+//   talk: 0少なめ / 1ほどほど / 2よく話す   kojin: true＝個室で受けられる   age:'20代'/'30代'/'40代以上'
+//   place:['個室ジム','大きいジム','公園・屋外','家に来てほしい','オンライン']   times:['朝','昼','夕方','夜']   pay:['カード','PayPay','現金']
 // 書き方の見本（コメントの中なので表示されない）：
-// {n:'名前',sex:'女性',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,bio:'一言自己紹介',s:[[1,'19:00']]},
+// {n:'名前',sex:'女性',age:'20代',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者','お尻'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,talk:1,kojin:true,place:['個室ジム'],times:['夕方','夜'],pay:['カード','PayPay'],bio:'一言自己紹介',s:[[1,'19:00']]},
 const T=[
   {n:'本田',min:60,area:'池袋',where:'池袋あたり（ジムは決まりしだいお知らせします）',tags:['フォームの安定化'],exp:'筋トレ歴4年',ins:false,price:4500,room:0,allin:true,bio:'トレーニングを、みんなに好きになってもらいたい。',book:'https://liff.line.me/2013177721-x2V8lPu2?page=salon-book&menu_id=01348804-a5f0-42b9-833f-9cb9071b6359'},
 ];
@@ -1010,32 +1013,60 @@ const f={area:'すべて',goal:'すべて',sex:'すべて',budget:0,fav:false};
 
 // ---- おすすめ診断（質問・選びかた・点数は仮。あとで決める中身） ----
 const AREAS=[...new Set([...T.map(t=>t.area),'池袋','新宿','渋谷','品川','恵比寿','吉祥寺'])];
+// 質問の番号（#）は OneTimeTG_診断の質問案.md の番号。use：rank=並べる／cut=しぼる（今は点数を重くするだけで隠さない）／tell=伝える（点数に使わずLINEで渡す）
 const Q=[
-  {k:'goal',q:'いちばん教わりたいことは？',o:['フォームを見てほしい','やせたい・引き締めたい','筋肉をつけたい','運動不足をなんとかしたい','姿勢・肩こり・腰が気になる']},
-  {k:'exp',q:'運動の経験は？',o:['ほとんどない・はじめて','少しある','自己流で続けている']},
-  {k:'area',q:'行きやすいエリアは？',o:[...AREAS,'こだわらない']},
-  {k:'budget',q:'1回の予算（ジム代込みの総額）は？',o:['5,000円まで','7,000円まで','10,000円まで','こだわらない']},
-  {k:'sex',q:'トレーナーの性別の希望は？',o:['女性がいい','男性がいい','どちらでもいい']},
-  {k:'style',q:'教え方の好みは？',o:['やさしめ','ふつう','きびしめ','わからない']},
+  {k:'goal',n:1,use:'rank',q:'いちばん教わりたいことは？',o:['フォームを見てほしい','やせたい・引き締めたい','筋肉をつけたい','運動不足をなんとかしたい','姿勢・肩こり・腰が気になる']},
+  {k:'part',n:2,use:'rank',q:'特に鍛えたいところは？',o:['お腹','脚・お尻','二の腕・背中','胸・肩','全身']},
+  {k:'when',n:5,use:'tell',q:'目標の時期はありますか？',o:['3か月以内に予定がある','なんとなく','健康のために長く']},
+  {k:'body',n:6,use:'rank',q:'なりたい体に近いのは？',o:['細く引き締まった体','がっしりした体','よく動ける体','姿勢がきれいな体']},
+  {k:'lift',n:8,use:'rank',q:'特にやりたい種目は？',o:['スクワット','デッドリフト','ベンチプレス','懸垂','特にない']},
+  {k:'talk',n:'17・18',use:'rank',q:'当日の会話は、どれくらいがいい？',o:['人見知りなので少なめ','ほどほど','たくさん話したい']},
+  {k:'eyes',n:20,use:'cut',q:'まわりの目は気になりますか？',o:['個室がいい','気にならない']},
+  {k:'pre',n:21,use:'tell',q:'予約の前に、トレーナーと話したい？',o:['話したい','プロフィールを見れば十分']},
+  {k:'sex',n:23,use:'cut',q:'トレーナーの性別の希望は？',o:['女性がいい','男性がいい','どちらでもいい']},
+  {k:'age',n:25,use:'rank',q:'トレーナーの年代の希望は？',o:['20代','30代','40代以上','こだわらない']},
+  {k:'cert',n:29,use:'rank',q:'トレーナーの資格や実績は大事？',o:['大事','気にしない']},
+  {k:'area',n:31,use:'rank',q:'行きやすいエリアは？',o:[...AREAS,'こだわらない']},
+  {k:'place',n:33,use:'cut',q:'どこで受けたい？',o:['個室ジム','大きいジム','公園・屋外','家に来てほしい','オンライン','こだわらない']},
+  {k:'time',n:39,use:'cut',q:'行ける時間帯は？',o:['朝','昼','夕方','夜','いつでも']},
+  {k:'budget',n:43,use:'cut',q:'1回の予算（ジム代込みの総額）は？',o:['5,000円まで','7,000円まで','10,000円まで','こだわらない']},
+  {k:'pay',n:45,use:'cut',q:'払い方の希望は？',o:['カード','PayPay','現金','どれでもいい']},
+  {k:'hurt',n:48,use:'tell',q:'痛いところ・ケガはありますか？',o:['ない','腰','ひざ','肩','そのほか']},
 ];
-// 目的の答え → トレーナーの得意なこと（tags）に入っていたら「目的に合う」
+// 答え → トレーナーの得意なこと（tags）にこの言葉が入っていたら「合う」
 const GOALMAP={'フォームを見てほしい':['フォーム'],'やせたい・引き締めたい':['ダイエット','引き締め','減量'],'筋肉をつけたい':['筋肥大','筋力','ボディメイク','筋肉'],'運動不足をなんとかしたい':['運動不足','健康','初心者'],'姿勢・肩こり・腰が気になる':['姿勢','肩こり','腰','ストレッチ']};
+const PARTMAP={'お腹':['お腹','腹筋','くびれ'],'脚・お尻':['脚','お尻','ヒップ','下半身'],'二の腕・背中':['二の腕','背中'],'胸・肩':['胸','肩','上半身']};
+const BODYMAP={'細く引き締まった体':['引き締め','ダイエット','減量'],'がっしりした体':['筋肥大','ボディメイク','筋肉'],'よく動ける体':['機能','動ける','運動不足','健康'],'姿勢がきれいな体':['姿勢','ストレッチ']};
+const CERT=['NSCA','NESTA','JATI','CSCS','CPT','理学療法士','柔道整復','健康運動','大会','コンテスト'];
 const BUDGET={'5,000円まで':5000,'7,000円まで':7000,'10,000円まで':10000};
 let ans=LS('ip-match');           // 答え（このブラウザの中だけに残る）
+if(ans&&Q.some(q=>!(q.k in ans)))ans=null;  // 質問が変わった前の答えは使わない
 let useMatch=!!ans;               // おすすめ順で並べるか
-// 点数：目的30・エリア25・性別20・予算15・教え方10・初心者10（「こだわらない」は数えない）
+// 時間帯：'19:00' → 夜 など
+const band=hm=>{const h=parseInt(hm,10);return h<11?'朝':h<16?'昼':h<19?'夕方':'夜'};
+// 点数（仮）：目的25・エリア20・性別20・予算15・部位10・なりたい体10・種目10・個室10・場所10・時間帯10・会話5・年代5・資格5・払い方5
+// 「こだわらない」系は数えない。トレーナー側の情報がまだ無いときは半分の点（合う・合わないが分からないため）
 function match(t){
   let e=0,p=0;const why=[];
   const has=ws=>t.tags.some(x=>ws.some(w=>x.includes(w)));
-  p+=30;if(has(GOALMAP[ans.goal]||[])){e+=30;why.push('目的に合う')}
-  if(ans.area!=='こだわらない'){p+=25;if(t.area.includes(ans.area)){e+=25;why.push('エリアが同じ')}}
+  const add=(w,ok,label)=>{p+=w;if(ok==null)e+=w/2;else if(ok){e+=w;if(label)why.push(label)}};
+  add(25,has(GOALMAP[ans.goal]||[]),'目的に合う');
+  if(PARTMAP[ans.part])add(10,has(PARTMAP[ans.part]),ans.part+'が得意');
+  if(BODYMAP[ans.body])add(10,has(BODYMAP[ans.body]),'なりたい体に近い');
+  if(ans.lift!=='特にない')add(10,has([ans.lift,'BIG3']),ans.lift+'が得意');
+  const ti=['人見知りなので少なめ','ほどほど','たくさん話したい'].indexOf(ans.talk);
+  add(5,t.talk==null?null:t.talk===ti?true:Math.abs(t.talk-ti)===1?null:false,'会話の量が合う');  // 1つずれは半分
+  if(ans.eyes==='個室がいい')add(10,t.kojin,'個室で受けられる');
   const ws={'女性がいい':'女性','男性がいい':'男性'}[ans.sex];
-  if(ws){p+=20;if(!t.sex)e+=10;else if(t.sex===ws){e+=20;why.push(ws+'トレーナー')}}
-  const b=BUDGET[ans.budget];if(b){p+=15;if(tot(t)<=b){e+=15;why.push('予算内')}}
-  const si=STYLE.indexOf(ans.style);
-  if(si>=0){p+=10;if(t.style==null)e+=5;else{const d=Math.abs(t.style-si);if(!d){e+=10;why.push('教え方が合う')}else if(d===1)e+=5}}
-  if(ans.exp==='ほとんどない・はじめて'){p+=10;if(has(['初心者','はじめて'])){e+=10;why.push('はじめての人が得意')}else e+=5}
-  return {p:Math.round(e/p*100),why};
+  if(ws)add(20,t.sex?t.sex===ws:null,ws+'トレーナー');
+  if(ans.age!=='こだわらない')add(5,t.age?t.age===ans.age:null,'年代が希望どおり');
+  if(ans.cert==='大事')add(5,CERT.some(w=>(t.exp||'').includes(w)),'資格・実績あり');
+  if(ans.area!=='こだわらない')add(20,t.area.includes(ans.area),'エリアが同じ');
+  if(ans.place!=='こだわらない')add(10,t.place?t.place.includes(ans.place):null,ans.place+'で受けられる');
+  if(ans.time!=='いつでも'){const bs=t.times||(t.s&&t.s.length?t.s.map(x=>band(x[1])):null);add(10,bs?bs.includes(ans.time):null,ans.time+'に空きがある')}
+  const b=BUDGET[ans.budget];if(b)add(15,tot(t)<=b,'予算内');
+  if(ans.pay!=='どれでもいい')add(5,t.pay?t.pay.includes(ans.pay):null,ans.pay+'で払える');
+  return {p:p?Math.round(e/p*100):0,why};
 }
 function matchLink(){
   LINKS.match='https://line.me/R/oaMessage/@615wxhsg/?'+encodeURIComponent('トレーナー診断の答えです\n'+Q.map(q=>'・'+q.q+' '+ans[q.k]).join('\n')+'\n合うトレーナーを相談したいです');
