@@ -302,7 +302,26 @@ ul,ol{list-style:none}
 .match-bar button,.match-bar a{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
 .tr-match{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;font-size:13px;color:var(--ink-sub);font-weight:700}
 .tr-match b{background:var(--accent);color:var(--ink);padding:2px 8px;border-radius:4px;font-size:13px}
-@media (max-width:1023px){.steps .quiz{grid-column:1/-1}}
+.fv-quiz{grid-column:8 / span 5;position:relative;z-index:2;align-self:start;margin-top:8px}
+.fv-quiz .quiz{padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.fv-quiz .q-opts{grid-template-columns:1fr 1fr}
+.fv-quiz .q-title{font-size:20px}
+.fv-quiz-lead{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-size:20px;font-weight:900;line-height:1.4}
+.fv-quiz-lead span{align-self:flex-start;background:var(--accent);border:1px solid var(--ink);border-radius:4px;padding:2px 10px;font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.08em}
+.fv-quiz-lead small{font-size:13px;font-weight:700;color:var(--ink-sub)}
+@media (max-width:1023px){
+  .steps .quiz{grid-column:1/-1}
+  /* スマホ・タブレット：見出し→診断→タグ・ボタンの順に並べる */
+  .fv-grid{row-gap:0}
+  .fv-text{display:contents}
+  .fv-text>*,.fv-quiz{grid-column:1/-1}
+  .fv-quiz{order:1;margin-top:28px}
+  .fv-tags,.fv-cta,.fv-note{order:2}
+}
+@media (max-width:599px){
+  .fv-quiz .q-opts{grid-template-columns:1fr}
+  .fv-quiz .quiz{padding:20px 16px}
+}
 @media (max-width:599px){.quiz{padding:22px 18px}.q-opts{grid-template-columns:1fr}}
 @media (max-width:1023px){.fit-list,.karte-sample{grid-column:1/-1}}
 .btn,.btn-line,.textlink{white-space:nowrap}
@@ -523,16 +542,16 @@ ul,ol{list-style:none}
           <li class="tag-gray">東京</li>
         </ul>
         <div class="fv-cta">
-          <a class="btn" href="#match">合うトレーナーを探す（1分） <span class="arw">→</span></a>
+          <a class="btn" href="#trainers">トレーナーを見る <span class="arw">→</span></a>
           <a class="btn-line" href="#" data-link="line">LINEで質問・相談</a>
-          <a class="textlink" href="#trainers">トレーナーを見る <span class="pill-arw">↓</span></a>
+          <a class="textlink" href="#how">しくみを見る <span class="pill-arw">↓</span></a>
         </div>
         <p class="fv-note">コース契約なし・入会金0円・勧誘なし<br>料金はジム代込みの総額で表示しています</p>
       </div>
-      <div class="fv-cards" id="fvCards">
-        <div class="fv-card ph" data-pos="0"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>JUST<br>ONCE</b><i>コース契約なし。まずは1回から</i></div>
-        <div class="fv-card ph alt" data-pos="1"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>FORM<br>CHECK</b><i>自己流のフォームを、プロが横から</i></div>
-        <div class="fv-card ph" data-pos="2"><span class="person" aria-hidden="true"></span><span class="person-tag">写真イメージ</span><b>FIRST<br>TIME</b><i>はじめてでも、プロが横で</i></div>
+      <!-- おすすめ診断（質問と点数の付け方は仮）。前はここに写真カード3枚（JUST ONCE など）があった -->
+      <div class="fv-quiz" id="match">
+        <p class="fv-quiz-lead"><span>Match</span>まずは、診断してみましょう<small>6つの質問・1分ほど・会員登録なし</small></p>
+        <div class="quiz" id="quiz" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -648,27 +667,11 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<!-- 3.8 おすすめ診断（質問と点数の付け方は仮） -->
-<section class="sec" id="match" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="sec-label"><span class="num">05 /</span>Match</p>
-      <div class="sec-title">
-        <h2 class="h2 jp-h">あなたに合うトレーナーを、<br>おすすめ順に。</h2>
-        <p class="sec-body">6つの質問に答えると（1分ほど）、合う順にトレーナーが並びます。会員登録はいりません。</p>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="quiz" id="quiz" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
 <!-- 4. トレーナー一覧（見本） -->
 <section class="sec" id="trainers" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">06 /</span>Trainers</p>
+      <p class="sec-label"><span class="num">05 /</span>Trainers</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">東京のトレーナー</h2>
         <p class="sec-body">エリア・目的・予算・性別でしぼりこめます。料金は、指導料と場所代を足した総額です。</p>
@@ -694,7 +697,7 @@ ul,ol{list-style:none}
 <section class="sec" id="point" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">07 /</span>Promise</p>
+      <p class="sec-label"><span class="num">06 /</span>Promise</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">安心して、まずは1回。</h2>
       </div>
@@ -726,7 +729,7 @@ ul,ol{list-style:none}
 <section class="sec" id="first" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">08 /</span>First time</p>
+      <p class="sec-label"><span class="num">07 /</span>First time</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">はじめての方へ。</h2>
         <p class="sec-body">当日の流れ（60分の場合の目安）と、持ち物などです。</p>
@@ -749,7 +752,7 @@ ul,ol{list-style:none}
 <section class="sec" id="review" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">09 /</span>Review</p>
+      <p class="sec-label"><span class="num">08 /</span>Review</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">口コミは、<br>受けた人だけが書けます。</h2>
         <p class="sec-body">終わった日の夜に、LINEで「口コミを書いて」とお願いが届きます。トレーナーからも、お客さんへひとこと返します。</p>
@@ -796,7 +799,7 @@ ul,ol{list-style:none}
 <section class="sec" id="price">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">10 /</span>Price</p>
+      <p class="sec-label"><span class="num">09 /</span>Price</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">料金は、トレーナーごと。</h2>
         <p class="sec-body">値段はトレーナーが決めています。予約の手数料はかかりません。</p>
@@ -838,7 +841,7 @@ ul,ol{list-style:none}
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-label"><span class="num">11 /</span>FAQ</p>
+      <p class="sec-label"><span class="num">10 /</span>FAQ</p>
       <div class="sec-title">
         <h2 class="h2 jp-h">よくある質問</h2>
       </div>
