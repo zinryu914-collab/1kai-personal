@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1回パーソナル 見本</title>
-<meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのスマホアプリの見本画面。エリアと日付で空き枠を探し、総額・指導のタイプ・勧誘なしの約束を見てリクエストし、事前払いとキャンセル規定を確認できる。3問のおまかせ診断で合うトレーナー3人を出す。トレーナー向けには手取り計算と掲載条件がある。マッチングアプリ、予約アプリの試作。">
+<meta name="claude:search" content="東京で1回だけパーソナルトレーニングを受けたい人向けのスマホアプリの見本画面。エリアと日付で空き枠を探し、総額・指導のタイプ・勧誘なしの約束を見てリクエストし、事前払いとキャンセル規定を確認できる。3問のおまかせ診断で合うトレーナー3人を出す。トレーナー向けには入れてうれしいことと掲載条件がある。マッチングアプリ、予約アプリの試作。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -227,25 +227,17 @@ function trainer(){
 return bar('トレーナーの方へ')+`<div class="pad">
 <h2 style="font-size:24px">空いている1時間を、東京で埋める</h2>
 <p>コースが終わるたびに新しいお客さんを探すのは大変です。1回単位で、空き枠にお客さんをつなぎます。</p>
-<div class="grid2" style="margin-top:12px"><div class="box" style="margin:0"><div class="sub">最初の3か月</div><div class="big">0円</div><div class="sub">手数料なし</div></div><div class="box" style="margin:0"><div class="sub">4か月目から</div><div class="big">15%</div><div class="sub">1予約ごと・月額なし</div></div></div>
-<h3>手取りの計算</h3>
-<div class="box" style="margin:0"><div class="grid2"><label style="margin:0">1回の指導料<input type="number" id="cP" value="7000" step="500" min="0"></label><label style="margin:0">月の予約数<input type="number" id="cN" value="12" min="0"></label></div>
-<p id="cOut" style="margin:12px 0 0"></p></div>
 <h3>入れてうれしいこと</h3>
 <div class="ben">
-<div><b>お金は事前にカードで</b><span class="sub">未払い・取りっぱぐれがありません。売上は月末にまとめて振り込み。</span></div>
 <div><b>ドタキャンはキャンセル料が自動で入る</b><span class="sub">当日は50%、連絡なしは100%をお客さんから受け取ります。</span></div>
 <div><b>お客さんの目的・ケガが先にわかる</b><span class="sub">予約のときに事前のしつもんに答えてもらいます。</span></div>
 <div><b>空き枠は自分で出すだけ</b><span class="sub">出したい時間だけ。コース契約も、ノルマもありません。</span></div>
 <div><b>口コミと記録がたまる</b><span class="sub">あなたのページをInstagramやXに貼れます。リピーターは次の予約もそのまま。</span></div>
-<div><b>サブスク会員の予約は手数料0円（準備中）</b><span class="sub">お客さん側の月額プランの人は、手数料をいただきません。</span></div>
 </div>
 <h3>載せる条件</h3><ul><li>指導歴1年以上、または資格あり</li><li>身分証で本人確認（コピーは取りません）</li><li>15分のオンライン面談</li><li>勧誘・物販をしないこと</li><li>会員どうしの指導を禁止しているジムでは教えない</li></ul>
 <button class="btn w" style="margin-top:20px" disabled>登録する（準備中）</button>
 </div>`;
 }
-function calc(){const p=+document.getElementById('cP').value||0,n=+document.getElementById('cN').value||0,g=p*n,f=Math.round(g*.15);
-document.getElementById('cOut').innerHTML=`売上 <b>${yen(g)}</b> − 手数料 ${yen(f)} ＝ 手取り <b style="font-size:20px">${yen(g-f)}</b><br><span class="sub">最初の3か月は手数料0円なので、手取り ${yen(g)}</span>`}
 
 function route(){
 const h=location.hash.slice(1),tab=['omakase','yoyaku','trainer'].includes(h)?h:'sagasu';
@@ -253,7 +245,7 @@ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttri
 if(tab==='sagasu')V.innerHTML=st.done?done():st.d!=null?(st.step?flow():detail()):sagasu();
 else if(tab==='omakase')V.innerHTML=st.d!=null?(st.step?flow():detail()):omakase();
 else if(tab==='yoyaku')V.innerHTML=yoyaku();
-else{V.innerHTML=trainer();calc()}
+else{V.innerHTML=trainer()}
 }
 function show(top){route();if(top)window.scrollTo(0,0)}
 const keepForm=()=>{const g=document.getElementById('fGoal');if(g){st.form.goal=g.value;st.form.exp=document.getElementById('fExp').value;st.form.memo=document.getElementById('fMemo').value.trim()}};
@@ -281,7 +273,6 @@ else if(a==='qback'||a==='qreset'){st.qres=null;if(a==='qreset')st.quiz={goal:nu
 });
 V.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.item'))e.target.click()});
 V.addEventListener('change',e=>{if(e.target.id==='area'){st.area=e.target.value;show()}else if(e.target.id==='sort'){st.sort=e.target.value;show()}});
-V.addEventListener('input',e=>{if(e.target.id==='cP'||e.target.id==='cN')calc()});
 window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='sagasu')st.done=null;st.d=null;st.step=0;show(true)});
 document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(location.hash.slice(1)||'sagasu')===a.dataset.t){e.preventDefault();st.done=null;st.d=null;st.step=0;show(true)}});
 route();
