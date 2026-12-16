@@ -549,6 +549,14 @@ ul,ol{list-style:none}
 .nav a.en{font-size:14px;font-weight:700;text-transform:none;white-space:nowrap}
 /* 12/16 パソコンでは右下に浮くボタンを出さない（見出し・表・＋ボタンに重なるため。上のメニューにLINEで予約がある） */
 @media (min-width:1024px){.float{display:none}}
+/* 12/16 パソコンの最初の画面：大見出しが4行に折れてボタンが画面の下に隠れていたのを、1行ずつに収めて最初の画面に入れる */
+@media (min-width:1024px){
+  .fv .h1{font-size:clamp(40px,3.9vw,60px)}
+  .fv-grid{padding-top:40px}
+  .fv .lead{margin-top:24px}
+  .fv-tags{margin-top:24px}
+  .fv-cta{margin-top:32px;flex-wrap:wrap;row-gap:16px}
+}
 /* 12/16 パソコンでトレーナーが4人に足りないときの「準備中」の枠 */
 .tr.soon{display:none}
 @media (min-width:1024px){
