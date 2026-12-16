@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめての方の確認シート｜ONETIMETG</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--bg-sub:#F3F2EE;--ink:#0A0A0A;--ink-sub:#5C5C5C;--ink-mute:#9A9A9A;--line-soft:#E2E2E2;--accent:#D8F53A;--err:#C62828;--warn:#FFF1D6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-sub);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.8;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.header{background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.header .in{max-width:760px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:18px;text-decoration:none}
+.header a.back{font-size:13px;color:var(--ink-sub)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;font-weight:900;line-height:1.4}
+.lead{color:var(--ink-sub);font-size:14px;margin-top:8px}
+.booking{display:inline-block;margin-top:10px;font-size:12px;background:var(--bg);border-radius:999px;padding:2px 12px;color:var(--ink-sub)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:28px 0 20px}
+.steps li{list-style:none;font-size:11px;font-weight:700;color:var(--ink-mute);border-top:4px solid var(--line-soft);padding-top:6px;line-height:1.4}
+.steps li.on{color:var(--ink);border-color:var(--ink)}
+.steps li.done{color:var(--ink-sub);border-color:var(--accent)}
+.card{background:var(--bg);border-radius:16px;padding:28px 22px;box-shadow:0 1px 0 var(--line-soft)}
+.card h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.card .sub{font-size:13px;color:var(--ink-sub);margin-bottom:16px}
+.q{padding:16px 0;border-top:1px solid var(--line-soft)}
+.q:first-of-type{border-top:0}
+.q>label,.q>.qt{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{display:inline-block;font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opt{display:inline-block;font-size:10px;background:var(--line-soft);color:var(--ink-sub);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.help{font-size:12px;color:var(--ink-sub);margin-bottom:8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line-soft);border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line-soft);border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;background:#fff}
+.choices input{accent-color:var(--ink)}
+.choices label:has(input:checked){border-color:var(--ink);background:#FAFFE0}
+.yn{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line-soft)}
+.yn:first-of-type{border-top:0}
+.yn p{font-size:14.5px;font-weight:700;line-height:1.6}
+.yn p small{display:block;font-weight:400;color:var(--ink-mute);font-size:12px}
+.yn .more{grid-column:1/-1}
+.yn.bad p{color:var(--err)}
+.err{display:none;color:var(--err);font-size:12px;font-weight:700;margin-top:6px}
+.q.bad .err{display:block}
+.q.bad input{border-color:var(--err)}
+.note{background:var(--bg-sub);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-sub);margin-top:12px}
+.warn{background:var(--warn);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px;border-left:4px solid #E0A100}
+.read h3{font-size:15px;font-weight:900;margin:18px 0 4px}
+.read h3:first-child{margin-top:0}
+.read ul{padding-left:1.2em;font-size:14px}
+.read li{margin:3px 0}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line-soft);font-size:14px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
+.row3{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.row3{grid-template-columns:2fr 1fr 2fr}}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--ink);color:#fff;flex:1}
+.btn.main:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.formerr{display:none;background:#FFE9E9;color:var(--err);border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;margin-top:16px}
+.done{text-align:center}
+.done .ok{display:inline-block;background:var(--accent);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:900}
+.done h2{font-size:24px;margin:12px 0 6px}
+.done p{font-size:14px;color:var(--ink-sub)}
+[hidden]{display:none!important}
+@media (min-width:700px){.card{padding:36px 40px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="in">
+  <a class="logo" href="index.html">ONETIMETG</a>
+  <a class="back" href="index.html">ホームへ</a>
+</div></header>
+
+<main>
+  <div id="intro">
+    <h1>はじめての方の確認シート</h1>
+    <p class="lead">安心して受けてもらうために、最初に答えてください（3分くらい）。答えは、担当するトレーナーが安全なメニューを考えるためだけに使います。</p>
+    <span class="booking" id="bookingTag" hidden></span>
+  </div>
+
+  <section class="card" id="same" hidden>
+    <span class="booking" style="margin:0 0 10px">2回目以降の方</span>
+    <h2>前回から、ケガや体の調子で変わったことはありますか？</h2>
+    <p class="sub">変わっていなければ「ない」を押すだけでOKです。前回の答えを、担当するトレーナーに伝えます。</p>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="sameYes">ある</button>
+      <button type="button" class="btn main" id="sameNo">ない</button>
+    </div>
+    <p class="formerr" id="sameErr" role="alert"></p>
+  </section>
+
+  <ol class="steps" id="steps" aria-label="進み具合">
+    <li class="on">1 体の状態</li>
+    <li>2 読んでほしいこと</li>
+    <li>3 連絡先と同意</li>
+  </ol>
+
+  <form id="f" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+    <section class="card step" data-step="1">
+      <h2>体の状態</h2>
+      <p class="sub">答えにくいことは、無理に書かなくて大丈夫です。ただ、ケガや持病を知らないまま指導すると危ないので、分かる範囲で正直に教えてください。</p>
+      <div class="q" data-need="text" data-key="name"><label for="name">お名前<span class="req">必須</span></label>
+        <p class="help">LINEの名前でもOKです</p><input type="text" id="name" name="name" maxlength="40" autocomplete="name"><p class="err">お名前を入れてください</p></div>
+      <div class="q" id="dayQ" hidden><label for="day">予約した日<span class="opt">分かれば</span></label>
+        <p class="help">例：1/10</p><input type="text" id="day" name="day" maxlength="30"></div>
+      <div class="q" data-need="minor"><span class="qt">年齢<span class="req">必須</span></span>
+        <div class="choices"><label><input type="radio" name="age" value="18歳以上">18歳以上</label><label><input type="radio" name="age" value="18歳未満">18歳未満</label></div>
+        <input type="text" name="guardian" id="guardian" maxlength="40" placeholder="保護者の名前" style="margin-top:10px" hidden>
+        <p class="err">選んでください（18歳未満の方は、保護者の名前も）</p></div>
+      <div class="q" style="padding-bottom:0"><span class="qt">当てはまるものに「はい」をつけてください<span class="req">全部</span></span></div>
+      <div id="yn"></div>
+      <div class="warn" id="doctor" hidden><b>1〜4・6に「はい」がある方へ</b><br>受ける前に、かかりつけの医師に「パーソナルトレーニングを受けてよいか」を確かめてください。トレーナーは無理のないメニューにしますが、医師の判断の代わりにはなりません。</div>
+    </section>
+
+    <section class="card step read" data-step="2" hidden>
+      <h2>読んでほしいこと</h2>
+      <p class="sub">当日のことと、答えてもらった情報の扱いです。</p>
+      <h3>当日に守ってほしいこと</h3>
+      <ul><li>体調が悪い日は、無理をせず運営のLINEに連絡してください</li>
+        <li>指導中に痛み・気分の悪さ・めまいを感じたら、すぐにトレーナーに伝えてください</li>
+        <li>トレーナーの安全のための声かけ（重さ・回数・休けい）に従ってください</li>
+        <li>食事はトレーニングの直前を避け、水分はこまめにとってください</li>
+        <li>ジムのルール（服装・靴・使い方）を守ってください</li></ul>
+      <h3>運動のリスクについて</h3>
+      <ul><li>正しく指導しても、運動にはケガや体調の変化が起きるおそれがあり、ゼロにはできないことを理解してください</li>
+        <li>運営とトレーナーは、安全に気をつけて指導・運営します</li>
+        <li>運営やトレーナーに、わざと、または大きな不注意があったときは、この同意があっても責任を負います。責任の範囲は<a href="terms.html" target="_blank" rel="noopener">利用規約</a>の「運営の責任の範囲」に書いています</li></ul>
+      <h3>体の情報とカルテの扱い</h3>
+      <ul><li>ここで答えた内容は、予約を担当するトレーナーにだけ伝えます</li>
+        <li>受けた内容はカルテとして記録し、あなたがLINEで見返せるようにします</li>
+        <li>次に別のトレーナーを予約したときは、そのトレーナーにカルテを見せます。見せたくないときは、予約のときに言ってください</li>
+        <li>くわしくは<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を見てください</li></ul>
+      <h3>写真・動画</h3>
+      <ul><li>フォームの確認のために撮るときは、その場であなたに聞いてから撮ります</li>
+        <li>撮った写真・動画を、あなたの同意なくSNSなどに載せることはありません</li></ul>
+      <p class="note">体の状態が変わったときは、次の予約の前にLINEで知らせてください。</p>
+    </section>
+
+    <section class="card step" data-step="3" hidden>
+      <h2>連絡先と同意</h2>
+      <div class="q"><span class="qt">もしものときの連絡先<span class="opt">任意</span></span>
+        <p class="help">ケガや体調の急な変化のときだけ使います</p>
+        <div class="row3"><input type="text" name="emName" maxlength="40" placeholder="名前"><input type="text" name="emRel" maxlength="20" placeholder="続柄（例：母）"><input type="tel" name="emTel" maxlength="20" placeholder="電話番号" inputmode="tel"></div></div>
+      <div class="agree">
+        <label><input type="checkbox" name="agree_read">「読んでほしいこと」を読み、理解して同意します</label>
+        <label><input type="checkbox" name="agree_terms">利用規約とプライバシーポリシーに同意します</label>
+        <label id="agreeGuardian" hidden><input type="checkbox" name="agree_guardian">保護者が同意しています</label>
+      </div>
+      <div class="q" data-need="agree" style="border:0;padding:0"><p class="err">チェックしてください</p></div>
+      <p class="note">「同意して送る」を押すと、この内容に同意したことになります。体のことは「気をつけて扱う情報」として、運営と担当トレーナーだけが見ます。</p>
+    </section>
+
+    <p class="formerr" id="formerr" role="alert"></p>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="prev" hidden>もどる</button>
+      <button type="button" class="btn main" id="next">次へ</button>
+    </div>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <span class="ok">受け付けました</span>
+    <h2>ありがとうございます</h2>
+    <p id="doneText">答えは、担当するトレーナーにだけ伝えます。<br>当日、楽しみにお待ちください。</p>
+    <div class="warn" id="doneDoctor" hidden style="text-align:left">「はい」がついた質問があります。受ける前に、かかりつけの医師に「パーソナルトレーニングを受けてよいか」を確かめてください。分からないことは、運営のLINEで聞いてください。</div>
+    <p style="margin-top:16px;font-size:12px">受付番号：<span id="code"></span></p>
+  </section>
+</main>
+
+<script>
+const ENTRY_URL='https://script.google.com/macros/s/AKfycbzma8SHdkOO8xZ-6Za8zozEBcQzE42RE7rAChRe-K2cgAnzJU0w8fIk9jRD9hCq11iU/exec';
+const QS=[
+  ['医師から、運動を止められている・制限されている'],
+  ['運動中や運動のあとに、胸の痛みや強い息苦しさを感じたことがある'],
+  ['この1年で、めまいがしたり、気を失ったりしたことがある'],
+  ['高血圧・心臓の病気・糖尿病などで、いま治療中'],
+  ['骨・関節・腰・首に、ケガや痛みがある','x5','場所（例：右ひざ、腰）'],
+  ['妊娠中、または出産から6か月たっていない'],
+  ['運動に関わりそうな薬を飲んでいる','x7','薬の名前（分かれば）'],
+  ['そのほか、トレーナーに知っておいてほしいことがある','x8','知っておいてほしいこと'],
+];
+const DOCTOR=[0,1,2,3,5];
+const params=new URLSearchParams(location.search);
+const BOOKING=(params.get('b')||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,40);
+const f=document.getElementById('f');
+const steps=[...document.querySelectorAll('.step')];
+const marks=[...document.querySelectorAll('#steps li')];
+let cur=0;
+
+document.getElementById('yn').innerHTML=QS.map((q,i)=>`<div class="yn" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="choices"><label><input type="radio" name="q${i}" value="はい">はい</label><label><input type="radio" name="q${i}" value="いいえ">いいえ</label></div>${q[1]?`<div class="more" hidden><input type="text" name="${q[1]}" maxlength="${q[1]==='x8'?300:80}" placeholder="${q[2]}"></div>`:''}</div>`).join('');
+if(!BOOKING)document.getElementById('dayQ').hidden=false;
+const REPEAT=params.get('r')==='1'&&!!BOOKING;
+
+const val=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+const pick=n=>{const el=f.querySelector('[name="'+n+'"]:checked');return el?el.value:'';};
+const answers=()=>QS.map((_,i)=>pick('q'+i));
+
+function refresh(){
+  QS.forEach((q,i)=>{const box=f.querySelector('.yn[data-i="'+i+'"] .more');if(box)box.hidden=pick('q'+i)!=='はい';});
+  document.getElementById('doctor').hidden=!DOCTOR.some(i=>pick('q'+i)==='はい');
+  const minor=pick('age')==='18歳未満';
+  document.getElementById('guardian').hidden=!minor;
+  document.getElementById('agreeGuardian').hidden=!minor;
+}
+function checkStep(i){
+  let ok=true;const bad=[];
+  if(i===0){
+    const qn=f.querySelector('[data-need="text"]');const a=!!val('name');qn.classList.toggle('bad',!a);if(!a)bad.push(qn);
+    const qm=f.querySelector('[data-need="minor"]');const m=!!pick('age')&&(pick('age')!=='18歳未満'||!!val('guardian'));qm.classList.toggle('bad',!m);if(!m)bad.push(qm);
+    QS.forEach((_,j)=>{const row=f.querySelector('.yn[data-i="'+j+'"]');const y=!!pick('q'+j);row.classList.toggle('bad',!y);if(!y)bad.push(row);});
+  }
+  if(i===2){
+    const qa=f.querySelector('[data-need="agree"]');
+    const a=f.elements.agree_read.checked&&f.elements.agree_terms.checked&&(pick('age')!=='18歳未満'||f.elements.agree_guardian.checked);
+    qa.classList.toggle('bad',!a);if(!a)bad.push(qa);
+  }
+  if(bad.length){ok=false;bad[0].scrollIntoView({behavior:'smooth',block:'center'});}
+  return ok;
+}
+function show(i){
+  steps.forEach((s,j)=>s.hidden=j!==i);
+  marks.forEach((m,j)=>{m.classList.toggle('on',j===i);m.classList.toggle('done',j<i);});
+  document.getElementById('prev').hidden=i===0;
+  document.getElementById('next').textContent=i===steps.length-1?'同意して送る':'次へ';
+  document.getElementById('intro').hidden=i!==0;
+  cur=i;window.scrollTo({top:0,behavior:'smooth'});
+}
+f.addEventListener('change',()=>{refresh();
+  f.querySelectorAll('.bad').forEach(el=>{if(el.classList.contains('yn')){if(pick('q'+el.dataset.i))el.classList.remove('bad');}});
+});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>{
+  document.getElementById('formerr').style.display='none';
+  if(!checkStep(cur))return;
+  if(cur<steps.length-1){show(cur+1);return;}
+  submit();
+};
+async function submit(){
+  const btn=document.getElementById('next'),err=document.getElementById('formerr');
+  btn.disabled=true;btn.textContent='送っています…';
+  const minor=pick('age')==='18歳未満';
+  const d={type:'check_sheet',website:val('website'),name:val('name'),booking:BOOKING,day:val('day'),minor,guardian:val('guardian'),
+    q:answers(),q5:val('x5'),q7:val('x7'),q8:val('x8'),emName:val('emName'),emRel:val('emRel'),emTel:val('emTel'),from:params.get('from')||'',
+    agree:{read:f.elements.agree_read.checked,terms:f.elements.agree_terms.checked,guardian:f.elements.agree_guardian.checked}};
+  try{
+    const res=await fetch(ENTRY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    const r=await res.json();
+    if(!r.ok)throw new Error(r.error||'うまく送れませんでした');
+    f.hidden=true;document.getElementById('steps').hidden=true;document.getElementById('intro').hidden=true;
+    document.getElementById('code').textContent=r.code;
+    document.getElementById('doneDoctor').hidden=!r.doctor;
+    document.getElementById('done').hidden=false;window.scrollTo({top:0});
+  }catch(e){
+    err.textContent=(e&&e.message&&!/fetch|JSON|network/i.test(e.message))?e.message:'うまく送れませんでした。通信を確かめて、もう一度押してください。何度もだめなときは、LINEで知らせてください。';
+    err.style.display='block';btn.disabled=false;btn.textContent='同意して送る';
+  }
+}
+function openForm(note){
+  document.getElementById('same').hidden=true;document.getElementById('steps').hidden=false;f.hidden=false;
+  if(note){const e=document.getElementById('formerr');e.textContent=note;e.style.display='block';}
+  show(0);
+}
+function showDone(code,doctor,same){
+  f.hidden=true;document.getElementById('steps').hidden=true;document.getElementById('intro').hidden=true;document.getElementById('same').hidden=true;
+  document.getElementById('code').textContent=code;
+  document.getElementById('doneDoctor').hidden=!doctor;
+  if(same)document.getElementById('doneText').innerHTML='前回の答えを、担当するトレーナーに伝えます。<br>当日、楽しみにお待ちください。';
+  document.getElementById('done').hidden=false;window.scrollTo({top:0});
+}
+document.getElementById('sameYes').onclick=()=>openForm('変わったところがあるので、もう一度答えてください（前と同じところは、同じ答えでOKです）');
+document.getElementById('sameNo').onclick=async()=>{
+  const btn=document.getElementById('sameNo'),err=document.getElementById('sameErr');
+  btn.disabled=true;btn.textContent='送っています…';err.style.display='none';
+  try{
+    const res=await fetch(ENTRY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'check_sheet',mode:'same',booking:BOOKING,from:params.get('from')||'',website:val('website')})});
+    const r=await res.json();
+    if(r.ok)return showDone(r.code,false,true);
+    if(r.need==='full')return openForm('前回の答えが見つからなかったので、お手数ですがもう一度答えてください');
+    throw new Error(r.error||'');
+  }catch(e){
+    err.textContent='うまく送れませんでした。通信を確かめて、もう一度押してください。';err.style.display='block';
+    btn.disabled=false;btn.textContent='ない';
+  }
+};
+refresh();
+if(REPEAT){
+  document.querySelector('#intro h1').textContent='体の状態の確認';
+  document.querySelector('#intro .lead').textContent='当日を安全に受けてもらうための確認です。';
+  document.getElementById('steps').hidden=true;f.hidden=true;document.getElementById('same').hidden=false;
+}else show(0);
+</script>
+</body>
+</html>

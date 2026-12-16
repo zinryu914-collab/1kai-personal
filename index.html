@@ -773,7 +773,7 @@ ul,ol{list-style:none}
         <p class="sec-body">条件を選ぶと、合う順に並びます。条件はいつでも変えられます。料金は、指導料と場所代を足した総額です。</p>
       </div>
     </div>
-    <p class="sample-note rv">トレーナーは、面談がすんだ人から順番に載っていきます。空いている時間は「LINEで予約」を押すと見られます。</p>
+    <p class="sample-note rv">トレーナーは、審査がすんだ人から順番に載っていきます。空いている時間は「LINEで予約」を押すと見られます。</p>
     <div class="filters rv" role="group" aria-label="条件を選んで、合う順に並べる">
       <p class="prefs-lead">条件を選ぶと、合う順に並びます<small>診断の答えもここに入ります。1つだけでも、あとから変えてもOK</small></p>
       <div class="prefs" id="prefs"></div>
@@ -804,10 +804,10 @@ ul,ol{list-style:none}
         <p>回数券やコース契約はありません。続けたくなったら、また同じトレーナーを1回ずつ予約できます。</p>
       </article>
       <article class="point rv">
-        <div class="ph-wrap"><div class="ph alt"><b>MET<br>IN PERSON</b><i>面談して確かめた人だけ</i></div></div>
+        <div class="ph-wrap"><div class="ph alt"><b>CHECKED<br>BY US</b><i>運営が確かめた人だけ</i></div></div>
         <span class="p-no">Promise 02</span>
-        <h3 class="jp-h">会って確かめた人だけ</h3>
-        <p>載せているのは、指導歴1年以上か資格があり、本人確認と15分の面談をすませたトレーナーです。</p>
+        <h3 class="jp-h">運営が確かめた人だけ</h3>
+        <p>載せているのは、運営が本人確認をして、指導歴と教え方を確かめたトレーナーです。指導歴1年未満の人は、15分の面談もしています。</p>
       </article>
       <article class="point rv">
         <div class="ph-wrap"><div class="ph"><b>ALL-IN<br>PRICE</b><i>場所代込みの総額</i></div></div>
@@ -993,7 +993,7 @@ ul,ol{list-style:none}
       </div>
       <ul class="for-tr-points rv">
         <li><b>1<small>回</small></b><span>まずは1回教わりたい人と、つながれる</span></li>
-        <li><b>15<small>分</small></b><span>オンライン面談だけで、載せるか決まる</span></li>
+        <li><b>10<small>分</small></b><span>登録は10分。指導歴1年以上なら面談なし</span></li>
         <li><b>FREE</b><span>値段・場所・空き枠は、自分で決める</span></li>
       </ul>
     </div>
@@ -1087,7 +1087,7 @@ function openQR(name){
 }
 qrDlg.addEventListener('click',e=>{if(e.target===qrDlg||e.target.closest('.prof-close'))qrDlg.close()});
 
-// ---- トレーナー一覧（面談がすんだトレーナーを、下の T に1人ずつ足す） ----
+// ---- トレーナー一覧（審査がすんだトレーナーを、下の T に1人ずつ足す） ----
 // book：そのトレーナー専用メニューの予約画面（L Harness）。allin:true＝料金はジム代込みの総額
 // s: [今日から何日後, 時刻]  style: 0やさしめ / 1ふつう / 2きびしめ
 // 診断で使う項目（無くても動く。無いと「わからない」扱いで半分の点）：
@@ -1195,7 +1195,7 @@ const card=(t,i,m)=>`<article class="tr">
   ${t.where?`<p class="tr-where">${esc(t.where)}</p>`:''}
   ${t.exp?`<p class="tr-exp">経験・資格：${esc(t.exp)}</p>`:""}
   <div class="chips">${t.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
-  <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
+  <div class="trust"><span>本人確認</span><span>審査済み</span>${t.ins?'<span>保険加入</span>':''}</div>
   <p class="tr-rev"><span class="st">★★★★★</span>口コミはまだありません</p>
   <p class="tr-next">${t.s&&t.s.length?`いちばん早い空き：<span>${day(t.s[0][0])} ${t.s[0][1]}</span>`:t.week?`空きやすい時間：<span>${esc(wkSum(t))}</span>`:'空き時間は「LINEで予約」で見られます'}</p>
   <div class="tr-price"><span class="cap">${t.min||60}分・総額</span><span class="v">${tot(t).toLocaleString('ja-JP')}<small>円</small></span></div>
@@ -1215,14 +1215,14 @@ function render(){
     :ans?'<span>いまは「ふつうの順」です</span><button type="button" data-mb="on">選んだ条件で、合う順に並べる</button>'
     :'<span>いまは「ふつうの順」です。条件を選ぶと、合う順に並びます</span>';
   // 12/16 パソコンで1列4枚に足りないとき、空いたところに「準備中」の枠を置く（スマホでは出さない）
-  const soon=!f.fav&&rows.length>0&&rows.length<4?Array(4-rows.length).fill('<article class="tr soon" aria-hidden="true"><div class="soon-in"><b>COMING SOON</b><p>次のトレーナーを準備中です</p><span>面談がすんだ人から、ここに載っていきます</span></div></article>').join(''):'';
+  const soon=!f.fav&&rows.length>0&&rows.length<4?Array(4-rows.length).fill('<article class="tr soon" aria-hidden="true"><div class="soon-in"><b>COMING SOON</b><p>次のトレーナーを準備中です</p><span>審査がすんだ人から、ここに載っていきます</span></div></article>').join(''):'';
   document.getElementById('trList').innerHTML=rows.map(({t,i,m})=>card(t,i,m)).join('')+soon;
   document.getElementById('trEmpty').hidden=rows.length>0;
   document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人`;
   // まだだれも載っていないとき：しぼりこみを隠して「準備中」を出す
   const none=T.length===0;
   document.querySelector('.filters').style.display=none?'none':'';
-  if(none){document.getElementById('trList').innerHTML=['渋谷','新宿','池袋','品川','恵比寿','吉祥寺'].map(a=>`<article class="tr sample" aria-hidden="true"><div class="plate"><span class="area">${a}</span><span class="person"></span><span class="ph-cap">ここにトレーナーの写真が入ります（イメージ）</span></div><div class="tr-name"><h3>トレーナー名</h3></div><span class="bar"></span><span class="bar s"></span></article>`).join('');document.getElementById('trEmpty').hidden=false;document.getElementById('trEmpty').innerHTML='オープン準備中です。<br>12月下旬から、面談をすませたトレーナーが載っていきます。'}
+  if(none){document.getElementById('trList').innerHTML=['渋谷','新宿','池袋','品川','恵比寿','吉祥寺'].map(a=>`<article class="tr sample" aria-hidden="true"><div class="plate"><span class="area">${a}</span><span class="person"></span><span class="ph-cap">ここにトレーナーの写真が入ります（イメージ）</span></div><div class="tr-name"><h3>トレーナー名</h3></div><span class="bar"></span><span class="bar s"></span></article>`).join('');document.getElementById('trEmpty').hidden=false;document.getElementById('trEmpty').innerHTML='オープン準備中です。<br>12月下旬から、審査がすんだトレーナーが載っていきます。'}
 }
 const trList=document.getElementById("trList"),trPrev=document.getElementById("trPrev"),trNext=document.getElementById("trNext");
 function slideStep(){const c=trList.querySelector(".tr");return c?c.getBoundingClientRect().width+24:300}
@@ -1297,7 +1297,7 @@ function openProf(i){
       <p class="label">Trainer profile</p>
       <h3>${esc(t.n)}</h3>
       <p class="where">${esc(t.area)}${t.where?'｜'+esc(t.where):''}</p>
-      <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
+      <div class="trust"><span>本人確認</span><span>審査済み</span>${t.ins?'<span>保険加入</span>':''}</div>
       <p class="bio">${esc(t.bio)}</p>
       <dl>
         <div><dt>料金（${t.min||60}分）</dt><dd><b>${yen(tot(t))}</b>（${t.allin?'ジム代込み':'指導料 '+yen(t.price)+(t.room?'＋場所代 '+yen(t.room):'・場所代なし')}）</dd></div>

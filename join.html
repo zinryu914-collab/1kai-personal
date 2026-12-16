@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トレーナー登録｜ONETIMETG</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-sub:#F3F2EE; --ink:#0A0A0A; --ink-sub:#5C5C5C; --ink-mute:#9A9A9A;
+  --line:#0A0A0A; --line-soft:#E2E2E2; --accent:#D8F53A; --err:#C62828;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-sub);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.8;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.en{font-family:"Inter",sans-serif;font-weight:700;letter-spacing:.04em}
+.header{background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.header .in{max-width:760px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:18px;text-decoration:none}
+.logo small{font-size:11px;color:var(--ink-mute);margin-left:4px}
+.header a.back{font-size:13px;color:var(--ink-sub)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;font-weight:900;line-height:1.4}
+.lead{color:var(--ink-sub);font-size:14px;margin-top:8px}
+
+/* 進み具合 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:28px 0 20px;counter-reset:s}
+.steps li{list-style:none;font-size:11px;font-weight:700;color:var(--ink-mute);border-top:4px solid var(--line-soft);padding-top:6px;line-height:1.4}
+.steps li.on{color:var(--ink);border-color:var(--ink)}
+.steps li.done{color:var(--ink-sub);border-color:var(--accent)}
+
+.card{background:var(--bg);border-radius:16px;padding:28px 22px;box-shadow:0 1px 0 var(--line-soft)}
+.card h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.card .sub{font-size:13px;color:var(--ink-sub);margin-bottom:20px}
+.q{padding:18px 0;border-top:1px solid var(--line-soft)}
+.q:first-of-type{border-top:0}
+.q>label,.q>.qt{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{display:inline-block;font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opt{display:inline-block;font-size:10px;background:var(--line-soft);color:var(--ink-sub);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.help{font-size:12px;color:var(--ink-sub);margin-bottom:8px}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line-soft);border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.yen{display:flex;align-items:center;gap:8px}
+.yen input{max-width:180px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line-soft);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff}
+.choices.col{flex-direction:column}
+.choices.col label{border-radius:10px}
+.choices input{accent-color:var(--ink)}
+.choices label:has(input:checked){border-color:var(--ink);background:#FAFFE0}
+.count{font-size:12px;color:var(--ink-mute);text-align:right}
+.count.over{color:var(--err);font-weight:700}
+.err{display:none;color:var(--err);font-size:12px;font-weight:700;margin-top:6px}
+.q.bad .err{display:block}
+.q.bad input,.q.bad textarea{border-color:var(--err)}
+.note{background:var(--bg-sub);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-sub);margin-top:10px}
+
+/* お金のこと */
+.money{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:14px}
+.money th,.money td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.money th{width:38%;font-weight:700;background:var(--bg-sub)}
+.money td b{font-size:18px}
+.calc{border:1.5px dashed var(--ink);border-radius:12px;padding:14px;font-size:14px;margin-top:6px}
+.calc b{font-size:17px}
+
+/* 取り決め */
+.terms{max-height:420px;overflow:auto;border:1.5px solid var(--line-soft);border-radius:12px;padding:18px;font-size:13.5px;line-height:1.9;background:#fff}
+.terms h3{font-size:14px;font-weight:900;margin:18px 0 4px}
+.terms h3:first-child{margin-top:0}
+.terms ul{padding-left:1.2em}
+.terms li{margin:2px 0}
+.terms table{border-collapse:collapse;width:100%;margin:6px 0}
+.terms td,.terms th{border:1px solid var(--line-soft);padding:6px 8px;text-align:left;font-size:13px}
+.terms .pending{background:#FFF8D6;border-radius:8px;padding:10px 12px;margin-top:14px}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line-soft);font-size:14px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
+
+/* ボタン */
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--ink);color:#fff;flex:1}
+.btn.main:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.line{background:#06C755;color:#fff;width:100%}
+.btn.accent{background:var(--accent);color:var(--ink);width:100%}
+.sendmsg{font-size:12px;color:var(--ink-sub);text-align:center;margin-top:10px}
+.formerr{display:none;background:#FFE9E9;color:var(--err);border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;margin-top:16px}
+
+/* 送ったあと */
+.done{text-align:center}
+.done .ok{display:inline-block;background:var(--accent);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:900}
+.done h2{font-size:24px;margin:12px 0 6px}
+.codebox{font-family:"Inter",sans-serif;font-size:34px;letter-spacing:.12em;border:2px solid var(--ink);border-radius:14px;padding:10px;margin:14px auto;max-width:320px}
+.todo{text-align:left;margin:22px 0;display:grid;gap:12px}
+.todo li{list-style:none;background:var(--bg-sub);border-radius:12px;padding:14px 16px;font-size:14px}
+.todo li b{display:block;font-size:15px;margin-bottom:6px}
+.copy{text-align:left;white-space:pre-wrap;font-size:12.5px;background:var(--bg-sub);border-radius:12px;padding:14px;margin-top:10px;color:var(--ink-sub)}
+[hidden]{display:none!important}
+@media (min-width:700px){.card{padding:36px 40px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="in">
+  <a class="logo" href="trainers.html">ONETIMETG<small>for trainers</small></a>
+  <a class="back" href="trainers.html">募集ページにもどる</a>
+</div></header>
+
+<main>
+  <div id="intro">
+    <h1>トレーナー登録</h1>
+    <p class="lead">10分くらいで終わります。指導歴1年以上の方は、この内容で審査します（面談はありません）。結果はLINEでお知らせします。</p>
+  </div>
+
+  <ol class="steps" id="steps" aria-label="登録の進み具合">
+    <li class="on">1 一覧に出す内容</li>
+    <li>2 運営だけが見る内容</li>
+    <li>3 お金のこと</li>
+    <li>4 取り決めと同意</li>
+  </ol>
+
+  <form id="f" novalidate autocomplete="on">
+    <!-- わな（人には見えない） -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+    <!-- 1 -->
+    <section class="card step" data-step="1">
+      <h2>一覧に出す内容</h2>
+      <p class="sub">お客さんが見る一覧に、このまま載ります。</p>
+      <div class="q" data-need="text" data-key="name"><label for="name">一覧に出す名前<span class="req">必須</span></label>
+        <p class="help">ニックネームでもOKです</p><input type="text" id="name" name="name" maxlength="30"><p class="err">名前を入れてください</p></div>
+      <div class="q" data-need="text" data-key="area"><label for="area">教えられるエリア（駅名）<span class="req">必須</span></label>
+        <p class="help">例：池袋</p><input type="text" id="area" name="area" maxlength="30"><p class="err">駅名を入れてください</p></div>
+      <div class="q" data-need="radio" data-key="place"><span class="qt">教える場所<span class="req">必須</span></span>
+        <div class="choices col">
+          <label><input type="radio" name="place" value="個室のレンタルジム">個室のレンタルジム</label>
+          <label><input type="radio" name="place" value="自分のスタジオ">自分のスタジオ</label>
+          <label><input type="radio" name="place" value="外部のトレーナーの指導を認めているジム">外部のトレーナーの指導を認めているジム</label>
+        </div><p class="help" style="margin-top:8px">出張・公園は、今は受けていません</p><p class="err">1つ選んでください</p></div>
+      <div class="q" data-need="text" data-key="placeName"><label for="placeName">場所の名前<span class="req">必須</span></label>
+        <p class="help">例：◯◯レンタルジム 池袋店</p><input type="text" id="placeName" name="placeName" maxlength="60"><p class="err">場所の名前を入れてください</p></div>
+      <div class="q" data-need="price" data-key="price"><label for="price">60分の料金（ジム代込みの総額）<span class="req">必須</span></label>
+        <p class="help">お客さんには、この金額で表示します</p>
+        <div class="yen"><input type="number" id="price" name="price" inputmode="numeric" min="1000" max="100000" step="100" placeholder="6000"><span>円</span></div>
+        <p class="err">1,000〜100,000円の数字で入れてください</p></div>
+      <div class="q" data-need="check3" data-key="skills"><span class="qt">得意なこと（3つまで）<span class="req">必須</span></span>
+        <div class="choices">
+          <label><input type="checkbox" name="skills" value="ダイエット">ダイエット</label>
+          <label><input type="checkbox" name="skills" value="ボディメイク">ボディメイク</label>
+          <label><input type="checkbox" name="skills" value="運動がはじめての人">運動がはじめての人</label>
+          <label><input type="checkbox" name="skills" value="姿勢">姿勢</label>
+          <label><input type="checkbox" name="skills" value="女性向け">女性向け</label>
+          <label><input type="checkbox" name="skills" value="筋力アップ">筋力アップ</label>
+          <label><input type="checkbox" name="skills" value="ケガの予防">ケガの予防</label>
+        </div>
+        <input type="text" name="skillOther" maxlength="20" placeholder="ほかにあれば（例：ゴルフ）" style="margin-top:10px">
+        <p class="err">1〜3つ選んでください（ほかの欄も1つに数えます）</p></div>
+      <div class="q" data-need="check" data-key="times"><span class="qt">空きやすい時間<span class="req">必須</span></span>
+        <div class="choices">
+          <label><input type="checkbox" name="times" value="平日の朝">平日の朝</label>
+          <label><input type="checkbox" name="times" value="平日の昼">平日の昼</label>
+          <label><input type="checkbox" name="times" value="平日の夜">平日の夜</label>
+          <label><input type="checkbox" name="times" value="土日の朝">土日の朝</label>
+          <label><input type="checkbox" name="times" value="土日の昼">土日の昼</label>
+          <label><input type="checkbox" name="times" value="土日の夜">土日の夜</label>
+        </div><p class="err">1つ以上選んでください</p></div>
+      <div class="q" data-need="bio" data-key="bio"><label for="bio">紹介文（80字まで）<span class="req">必須</span></label>
+        <p class="help">「だれに・何を・どう教えるか」を1つずつ。「必ず痩せる」「◯kg減」など効果の言い切りや、治療をうたう文は載せられません</p>
+        <textarea id="bio" name="bio" maxlength="120" placeholder="例：運動がはじめての方に、正しいフォームを1つずつ。きつすぎない内容で、続けられる形を一緒に考えます。"></textarea>
+        <p class="count" id="bioCount">0 / 80</p><p class="err">80字までで入れてください</p></div>
+      <div class="q" data-need="radio" data-key="photo"><span class="qt">一覧に出す写真<span class="req">必須</span></span>
+        <div class="choices col">
+          <label><input type="radio" name="photo" value="SNSの写真を使ってOK（運営が選んで確認します）">SNSの写真を使ってOK（運営が選んで確認します）</label>
+          <label><input type="radio" name="photo" value="LINEで送る">LINEで送る</label>
+          <label><input type="radio" name="photo" value="イラストにしたい">イラストにしたい</label>
+        </div><p class="err">1つ選んでください</p></div>
+      <div class="q" data-need="radio" data-key="insurance"><span class="qt">賠償責任保険<span class="req">必須</span></span>
+        <p class="help">入っていなくても登録できます。入っている方は、一覧に「保険加入」と出します</p>
+        <div class="choices">
+          <label><input type="radio" name="insurance" value="入っている">入っている</label>
+          <label><input type="radio" name="insurance" value="入っていない">入っていない</label>
+        </div>
+        <input type="text" name="insuranceName" id="insuranceName" maxlength="80" placeholder="保険の名前と期限（例：◯◯保険 2027年3月まで）" style="margin-top:10px" hidden>
+        <p class="err">1つ選んでください</p></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card step" data-step="2" hidden>
+      <h2>運営だけが見る内容</h2>
+      <p class="sub">ここから下は、一覧には出しません。</p>
+      <div class="q" data-need="text" data-key="realName"><label for="realName">本名<span class="req">必須</span></label>
+        <p class="help">取り決めに同意した人の名前として残します</p><input type="text" id="realName" name="realName" maxlength="40" autocomplete="name"><p class="err">本名を入れてください</p></div>
+      <div class="q" data-need="email" data-key="email"><label for="email">メールアドレス<span class="req">必須</span></label>
+        <p class="help">LINEで連絡がつかないときに使います</p><input type="email" id="email" name="email" maxlength="120" autocomplete="email"><p class="err">メールアドレスを正しく入れてください</p></div>
+      <div class="q" data-need="text" data-key="sns"><label for="sns">SNS（本人確認に使います）<span class="req">必須</span></label>
+        <p class="help">顔と、指導している様子が分かるもの。インスタなら @から、ほかはURLで</p><input type="text" id="sns" name="sns" maxlength="120" placeholder="@onetimetg"><p class="err">SNSを入れてください</p></div>
+      <div class="q" data-need="radio" data-key="exp"><span class="qt">パーソナルトレーナーとしての指導歴<span class="req">必須</span></span>
+        <div class="choices col">
+          <label><input type="radio" name="exp" value="3年以上">3年以上</label>
+          <label><input type="radio" name="exp" value="1〜3年">1〜3年</label>
+          <label><input type="radio" name="exp" value="1年未満">1年未満</label>
+          <label><input type="radio" name="exp" value="パーソナルの指導はまだ（自分のトレーニング経験はある）">パーソナルの指導はまだ（自分のトレーニング経験はある）</label>
+        </div>
+        <p class="note" id="expNote">1年以上の方は、この内容で審査します（面談なし）。1年未満の方は、15分のオンライン面談をしてから決めます。資格は問いません。</p>
+        <p class="err">1つ選んでください</p></div>
+      <div class="q"><label for="cert">資格<span class="opt">任意</span></label>
+        <p class="help">例：NSCA-CPT（なければ空でOK）</p><input type="text" id="cert" name="cert" maxlength="200"></div>
+      <div class="q" data-need="radio" data-key="confirm"><span class="qt">予約が入ったときの確定のしかた<span class="req">必須</span></span>
+        <div class="choices col">
+          <label><input type="radio" name="confirm" value="ボタンで承認する">ボタンで承認する（はじめはこちらがおすすめ）</label>
+          <label><input type="radio" name="confirm" value="自動で確定する">自動で確定する</label>
+        </div><p class="err">1つ選んでください</p></div>
+      <div class="q"><label for="note">運営へひとこと<span class="opt">任意</span></label>
+        <p class="help">聞きたいこと・伝えておきたいことがあれば</p><textarea id="note" name="note" maxlength="400"></textarea></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card step" data-step="3" hidden>
+      <h2>お金のこと</h2>
+      <p class="sub">同意の前に、お金の決まりを確かめてください。</p>
+      <table class="money">
+        <tr><th>1回の料金</th><td>あなたが決めます。お客さんには、ジム代込みの総額で表示します</td></tr>
+        <tr><th>掲載料</th><td><b>0円</b></td></tr>
+        <tr><th>手数料</th><td>指導が終わった予約1件ごとに、<b>料金の10%</b><br><span style="font-size:12px;color:var(--ink-sub)">予約が入らなければ、0円です</span></td></tr>
+        <tr><th>お金の受け取り方・時期</th><td>準備中です。決まったら、使い始める前にLINEでお知らせします</td></tr>
+        <tr><th>決まりを変えるとき</th><td>30日前までにLINEでお知らせします</td></tr>
+      </table>
+      <div class="calc" id="calc">料金を入れると、ここに例が出ます</div>
+      <p class="note">受け取ったお金の確定申告などの税金は、ご自身で手続きしてください（個人事業主として指導します）。</p>
+      <div class="agree" style="margin-top:16px" data-need="agree1">
+        <label><input type="checkbox" name="agree_money">お金のこと（掲載料0円・手数料は指導が終わった予約1件ごとに料金の10%）を確かめました</label>
+      </div>
+      <div class="q" data-need="agreeMoney" data-key="agree_money" style="border:0;padding:0"><p class="err">チェックしてください</p></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card step" data-step="4" hidden>
+      <h2>取り決めと同意</h2>
+      <p class="sub">ONETIMETGに載るトレーナーと運営の取り決め（第1版）です。最後まで読んでからチェックしてください。</p>
+      <div class="terms" id="terms" tabindex="0">
+        <h3>1. 運営の役割</h3>
+        <ul><li>運営は、お客さんとトレーナーをつなぐ場所と、予約のしくみを用意します</li>
+          <li>指導の約束は、お客さんとトレーナーの間で結ばれます。運営はトレーナーの雇い主ではありません</li>
+          <li>指導の中身・値段・場所・受ける日時は、トレーナーが自分で決めます。運営が指示することはありません</li></ul>
+        <h3>2. 載せる条件</h3>
+        <ul><li>パーソナルトレーナーとしての指導歴が1年以上の方は、登録の内容で審査します（資格は問いません）。1年未満の方や、内容だけで決められないときは、15分のオンライン面談で決めます</li>
+          <li>本人確認は、顔と指導の様子が分かるSNSで行います。足りないときは、面談で顔写真つきの身分証を画面で見せていただきます（運営はコピーを取りません）</li>
+          <li>教える場所は、個室のレンタルジム・自分のスタジオ、または外部のトレーナーの指導を認めているジムに限ります（出張・公園は今は受けていません）</li>
+          <li>掲載が始まってから最初の3回は、お試し期間です。受けたお客さんの声を見ながら、一緒に進めます</li>
+          <li>載せないときは、その理由をお伝えします</li>
+          <li>名前・場所・値段・資格・保険などが変わったときは、運営のLINEに知らせてください</li></ul>
+        <h3>3. 料金と手数料</h3>
+        <table><tr><td>1回の料金</td><td>トレーナーが決める。お客さんには場所代（ジム代）込みの総額で表示</td></tr>
+          <tr><td>掲載料</td><td>0円</td></tr>
+          <tr><td>手数料</td><td>指導が終わった予約1件ごとに、料金の10%</td></tr>
+          <tr><td>お客さん都合のキャンセル料</td><td>分け方は、決まりしだいお知らせ</td></tr>
+          <tr><td>お金の受け取り方・時期</td><td>決まりしだい、使い始める前にLINEでお知らせ（受け取りの口座は、本人名義のものをそのときに伺います）</td></tr></table>
+        <ul><li>手数料や受け取り方を変えるときは、30日前までにLINEで知らせます。受け取りのたびに、予約の数・料金・手数料・受け取る金額が分かる明細を送ります</li>
+          <li>トレーナーは個人事業主として指導をします。確定申告や消費税などの税金は、トレーナーが自分で手続きします</li></ul>
+        <h3>4. 予約の受け方</h3>
+        <ul><li>空いている日時は、トレーナーが自分で出します。予約できるのは明後日以降です</li>
+          <li>予約が入ったら、LINEのボタンで「受ける」か「お断り」を選びます。最初から「自動で確定」にもできます</li>
+          <li>24時間たっても確定しないときは、予約は取り消しになります</li>
+          <li>確定のときは、日時・場所・お客さんの名前・料金を書いたお知らせがLINEに届きます</li></ul>
+        <h3>5. キャンセル・遅刻</h3>
+        <table><tr><td>お客さん（前日の23:59まで）</td><td>キャンセル料なし</td></tr>
+          <tr><td>お客さん（当日・連絡なし）</td><td>料金の50%をキャンセル料として受け取る（分け方は3.のとおり）</td></tr>
+          <tr><td>トレーナー</td><td>分かった時点ですぐ運営とお客さんに連絡する。お客さんが払った分はすべて返す</td></tr></table>
+        <ul><li>トレーナーの都合のキャンセルが続くとき（目安：3か月に2回）は、掲載を一時止めることがあります</li>
+          <li>トレーナーが遅れたときは、お客さんの時間を短くしないでください</li></ul>
+        <h3>6. 当日の指導</h3>
+        <ul><li>指導は、一覧に載っているトレーナー本人がしてください。ほかの人に代わってもらうことはできません</li>
+          <li>はじめに、体調・持病・ケガなどを確かめてください</li>
+          <li>安全を一番にしてください。危ないと思ったら、止めたり内容を変えたりしてください</li>
+          <li>教える場所のルール（ジムの規約など）を守ってください</li>
+          <li>終わったら、LINEで「完了」を送り、カルテを書いてください</li></ul>
+        <h3>7. 勧誘のルール</h3>
+        <ul><li>ONETIMETGは、まずは1回から始める場所です。続けるかどうかは、お客さんが決めます</li>
+          <li>回数のプランなどの案内は、お客さんから聞かれたときか、合いそうなときに1回だけにしてください。断られたら、もう案内しないでください</li></ul>
+        <h3>8. 運営を通さない取引の禁止</h3>
+        <ul><li>ONETIMETGで知り合ったお客さんと、運営を通さずに予約やお金のやりとりをしないでください。続けての予約も、ONETIMETGから受けてください</li>
+          <li>この決まりは、そのお客さんの最初の予約から12か月続きます</li>
+          <li>お客さんから直接の取引を持ちかけられたときは、ONETIMETGからの予約をお願いしてください。持ちかけられたことは、7日以内に運営のLINEに知らせてください</li>
+          <li>守られなかったときは、本来の手数料と、違約金（運営を通さなかった取引1件につき5万円）を払っていただき、掲載を止めることがあります。この決まりは、掲載をやめたあとも続きます</li></ul>
+        <h3>9. してはいけないこと</h3>
+        <ul><li>お客さんがいやな思いをすること（乱暴な言葉・体や性についてのいやがらせ・つきまといなど）</li>
+          <li>診断や治療など、医療にあたること</li>
+          <li>「必ず痩せる」「◯kg減る」など、効果を言い切ること</li>
+          <li>うそのプロフィール・資格・写真を載せること、ほかの人になりすますこと</li>
+          <li>お客さんの情報を、指導のほかに使ったり、ほかの人に渡したりすること</li>
+          <li>自分で口コミを書くこと、お礼をつけて口コミを頼むこと</li>
+          <li>運営から聞いた、公開していない情報（ほかのトレーナーやお客さんのこと、運営の仕組み）をほかで話すこと</li>
+          <li>法律や、教える場所のルールに反すること</li></ul>
+        <h3>10. お客さんの情報</h3>
+        <ul><li>運営は、予約に必要な情報（名前・予約の内容・体のことで気をつけること・カルテ）だけをトレーナーに渡します</li>
+          <li>受け取った情報は、その予約の指導とカルテのためだけに使ってください</li>
+          <li>掲載をやめたときは、手元に残っているお客さんの情報を消してください</li></ul>
+        <h3>11. プロフィールと口コミ</h3>
+        <ul><li>運営は、トレーナーの名前・写真・紹介文を、ONETIMETGのサイト・LINE・SNS・広告でトレーナーを紹介するために使うことがあります。掲載をやめたあとは、新しく使うことはしません</li>
+          <li>口コミは、予約して受けたお客さんだけが書けます。頼んで書いてもらった口コミを、ふつうのお客さんの声として載せることはしません</li></ul>
+        <h3>12. ケガ・事故</h3>
+        <ul><li>指導中の事故やケガは、トレーナーの責任で対応します</li>
+          <li>賠償責任保険への加入は自由ですが、入ることを強くすすめます。入っている方は、一覧に「保険加入」と表示します。期限が切れたら表示を外します</li>
+          <li>事故やケガが起きたときは、すぐに運営のLINEに連絡してください。運営も間に入って、お客さんとのやりとりを手伝います</li></ul>
+        <h3>13. 掲載の停止・やめるとき</h3>
+        <ul><li>トレーナーは、いつでも掲載をやめられます。確定している予約は、そのまま指導するか、お客さんに連絡して取り消してください</li>
+          <li>この取り決めが守られないときや、お客さんから重い苦情があったときは、注意 → 一時停止 → 掲載終了 の順で対応します。止めるときは、その理由をお伝えします</li>
+          <li>運営から14日以上連絡が取れないときは、掲載を一時止めます</li>
+          <li>やめたあとも、最後の精算はきちんと行います。8.と10.の決まりは続きます</li></ul>
+        <h3>14. 反社会的勢力でないこと</h3>
+        <p>トレーナーは、暴力団などの反社会的勢力ではなく、関わりもないことを約束してください。分かったときは、すぐに掲載を終わりにします。</p>
+        <h3>15. この取り決めを変えるとき</h3>
+        <p>変えるときは、30日前までにLINEで知らせます。大事な変更のときは、あらためて同意をお願いします。</p>
+        <h3>16. もめたとき</h3>
+        <p>まずは話し合いで解決します。それでも解決しないときは、東京地方裁判所を第一審の裁判所とします。</p>
+        <h3>17. そのほかの決まり</h3>
+        <ul><li>運営のミスでトレーナーに損害が出たときは、運営が責任を持ちます。ただし、運営にわざと、または重い過失があるときを除き、それまでの6か月に運営が受け取った手数料の合計を上限とします</li>
+          <li>トレーナーとして載る立場や、この取り決めでの権利を、運営の了解なくほかの人に譲ることはできません</li>
+          <li>この取り決めの一部が法律で無効になっても、ほかの部分はそのまま有効です</li>
+          <li>この取り決めにないことが起きたときは、運営とトレーナーで話し合って決めます</li></ul>
+        <h3>18. 連絡先・運営者</h3>
+        <p>ONETIMETG 運営（本田人流・個人で運営）。連絡はLINEで受けます（登録のあとに案内します）。返事は24時間以内を目安にします。住所は、お問い合わせいただければお知らせします。</p>
+        <p class="pending">第1版です。お金の受け取り方・時期、キャンセル料の分け方、直接の取引を禁止する期間（今は12か月）、掲載を止める目安（今は3か月に2回）は、決まりしだい第2版としてLINEでお知らせし、あらためて確かめていただきます。</p>
+      </div>
+      <div class="agree" style="margin-top:12px">
+        <label><input type="checkbox" name="agree_terms">「掲載の取り決め（第1版）」を読んで、同意します</label>
+        <label><input type="checkbox" name="agree_hansha">反社会的勢力ではなく、関わりもありません</label>
+        <label><input type="checkbox" name="agree_true">書いた内容にうそはありません</label>
+      </div>
+      <div class="q" data-need="agreeAll" style="border:0;padding:0"><p class="err">3つともチェックしてください</p></div>
+      <p class="note">「同意して登録する」を押すと、この取り決めに同意したことになります。同意した日時・本名・取り決めの版を運営が記録し、同じ内容の控えをLINEでお送りします。入れた内容は<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>のとおりに扱います。</p>
+    </section>
+
+    <p class="formerr" id="formerr" role="alert"></p>
+    <div class="nav" id="nav">
+      <button type="button" class="btn ghost" id="prev" hidden>もどる</button>
+      <button type="button" class="btn main" id="next">次へ</button>
+    </div>
+  </form>
+
+  <!-- 送ったあと -->
+  <section class="card done" id="done" hidden>
+    <span class="ok">受け付けました</span>
+    <h2>登録ありがとうございます</h2>
+    <p style="font-size:14px;color:var(--ink-sub)">あなたの登録番号</p>
+    <div class="codebox" id="code">TR-----</div>
+    <ol class="todo">
+      <li><b>① 連絡用のLINEを友だち追加</b>審査の結果や、これからの予約の知らせが届きます。
+        <a class="btn line" id="lineAdd" href="#" target="_blank" rel="noopener" style="margin-top:10px">LINEで友だち追加する</a></li>
+      <li><b>② 登録番号を送る</b>このボタンで、番号が入った状態でトークが開きます。送るとLINEとつながり、登録の控えが届きます。
+        <a class="btn accent" id="lineSend" href="#" target="_blank" rel="noopener" style="margin-top:10px">登録番号をLINEで送る</a></li>
+      <li><b>③ 審査を待つ</b><span id="guideText">2〜3日で、LINEに結果をお送りします。</span></li>
+    </ol>
+    <details style="text-align:left"><summary style="cursor:pointer;font-size:13px;font-weight:700">送った内容を見る</summary>
+      <div class="copy" id="copy"></div>
+      <button type="button" class="btn ghost" id="save" style="margin-top:10px;width:100%">控えを保存する</button></details>
+  </section>
+</main>
+
+<script>
+// 送り先：台帳のウェブアプリ（ほかのページの「見た」記録と同じURL）
+const ENTRY_URL='https://script.google.com/macros/s/AKfycbzma8SHdkOO8xZ-6Za8zozEBcQzE42RE7rAChRe-K2cgAnzJU0w8fIk9jRD9hCq11iU/exec';
+// LINEのURLが返ってこなかったときの予備（採用用LINE）
+const FALLBACK_LINE='https://line.me/R/ti/p/@854wzhco';
+const DRAFT='onetimetg-trainer-entry';
+const f=document.getElementById('f');
+const steps=[...document.querySelectorAll('.step')];
+const marks=[...document.querySelectorAll('#steps li')];
+let cur=0;
+
+const val=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+const checked=n=>[...f.querySelectorAll('[name="'+n+'"]:checked')].map(x=>x.value);
+const bioLen=()=>[...val('bio')].length;
+
+function check(q){
+  const k=q.dataset.key, need=q.dataset.need; let ok=true;
+  if(need==='text') ok=!!val(k);
+  if(need==='email') ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val(k));
+  if(need==='radio') ok=checked(k).length===1;
+  if(need==='check') ok=checked(k).length>0;
+  if(need==='check3'){const n=checked(k).length+(val('skillOther')?1:0); ok=n>=1&&n<=3;}
+  if(need==='price'){const p=parseInt(val(k),10); ok=p>=1000&&p<=100000;}
+  if(need==='bio') ok=bioLen()>0&&bioLen()<=80;
+  if(need==='agreeMoney') ok=f.elements.agree_money.checked;
+  if(need==='agreeAll') ok=['agree_terms','agree_hansha','agree_true'].every(n=>f.elements[n].checked);
+  if(!need||need==='agree1') return true;
+  q.classList.toggle('bad',!ok); return ok;
+}
+function checkStep(i){
+  const qs=[...steps[i].querySelectorAll('.q[data-need]')];
+  const bad=qs.filter(q=>!check(q));
+  if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});}
+  return !bad.length;
+}
+function show(i){
+  steps.forEach((s,j)=>s.hidden=j!==i);
+  marks.forEach((m,j)=>{m.classList.toggle('on',j===i);m.classList.toggle('done',j<i);});
+  document.getElementById('prev').hidden=i===0;
+  const next=document.getElementById('next');
+  next.textContent=i===steps.length-1?'同意して登録する':'次へ';
+  document.getElementById('intro').hidden=i!==0;
+  cur=i; calc();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function calc(){
+  const p=parseInt(val('price'),10), el=document.getElementById('calc');
+  if(!(p>=1000)){el.textContent='1ページ目で料金を入れると、ここに例が出ます';return;}
+  const fee=Math.round(p*0.1);
+  el.innerHTML='あなたの料金 <b>'+p.toLocaleString()+'円</b> のとき：手数料は1件 <b>'+fee.toLocaleString()+'円</b>、受け取るのは <b>'+(p-fee).toLocaleString()+'円</b>（ジム代を払う前の金額）';
+}
+
+// 入れた内容をこの端末に一時保存（送ったら消す）
+function saveDraft(){
+  const d={};
+  [...f.elements].forEach(el=>{
+    if(!el.name||el.name==='website')return;
+    if(el.type==='checkbox'||el.type==='radio'){ if(el.checked){(d[el.name]=d[el.name]||[]).push(el.value);} }
+    else d[el.name]=el.value;
+  });
+  try{localStorage.setItem(DRAFT,JSON.stringify(d));}catch(e){}
+}
+function loadDraft(){
+  let d; try{d=JSON.parse(localStorage.getItem(DRAFT)||'null');}catch(e){}
+  if(!d)return;
+  [...f.elements].forEach(el=>{
+    if(!el.name||!(el.name in d))return;
+    if(el.type==='checkbox'||el.type==='radio'){ el.checked=(d[el.name]||[]).includes(el.value);}
+    else el.value=d[el.name];
+  });
+}
+
+f.addEventListener('input',e=>{
+  const q=e.target.closest('.q'); if(q&&q.classList.contains('bad'))check(q);
+  if(e.target.name==='agree_money')check(f.querySelector('[data-need="agreeMoney"]'));
+  if(e.target.name&&e.target.name.startsWith('agree_')&&e.target.name!=='agree_money')check(f.querySelector('[data-need="agreeAll"]'));
+  if(e.target.name==='bio')bioCount();
+  if(e.target.name==='insurance')insToggle();
+  if(e.target.name==='exp')expNote();
+  saveDraft();
+});
+function bioCount(){const c=document.getElementById('bioCount');const n=bioLen();c.textContent=n+' / 80';c.classList.toggle('over',n>80);}
+function insToggle(){document.getElementById('insuranceName').hidden=checked('insurance')[0]!=='入っている';}
+function expNote(){
+  const v=checked('exp')[0], el=document.getElementById('expNote');
+  if(!v)return;
+  el.textContent=(v==='3年以上'||v==='1〜3年')
+    ?'この内容で審査します（面談はありません）。結果はLINEでお知らせします。'
+    :'15分のオンライン面談をしてから決めます。登録のあと、LINEで日時を相談させてください。';
+}
+
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>{
+  document.getElementById('formerr').style.display='none';
+  if(!checkStep(cur))return;
+  if(cur<steps.length-1){show(cur+1);return;}
+  submit();
+};
+
+function payload(){
+  const from=new URLSearchParams(location.search).get('from')||'';
+  return {type:'trainer_entry',website:val('website'),
+    name:val('name'),realName:val('realName'),email:val('email'),sns:val('sns'),area:val('area'),
+    place:checked('place')[0]||'',placeName:val('placeName'),price:val('price'),skills:checked('skills'),skillOther:val('skillOther'),
+    exp:checked('exp')[0]||'',cert:val('cert'),insurance:checked('insurance')[0]||'',insuranceName:val('insuranceName'),
+    times:checked('times'),bio:val('bio'),photo:checked('photo')[0]||'',confirm:checked('confirm')[0]||'',note:val('note'),from,
+    agree:{取り決め:f.elements.agree_terms.checked,お金:f.elements.agree_money.checked,反社:f.elements.agree_hansha.checked,うそなし:f.elements.agree_true.checked}};
+}
+
+async function submit(){
+  const btn=document.getElementById('next'), err=document.getElementById('formerr');
+  btn.disabled=true; btn.textContent='送っています…';
+  const d=payload();
+  try{
+    const res=await fetch(ENTRY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    const r=await res.json();
+    if(!r.ok)throw new Error(r.error||'うまく送れませんでした');
+    done(r,d);
+  }catch(e){
+    err.textContent=(e&&e.message&&!/fetch|JSON|network/i.test(e.message))?e.message:'うまく送れませんでした。通信を確かめて、もう一度押してください。何度もだめなときは、募集ページのLINEから知らせてください。';
+    err.style.display='block';
+    btn.disabled=false; btn.textContent='同意して登録する';
+  }
+}
+
+function done(r,d){
+  try{localStorage.removeItem(DRAFT);}catch(e){}
+  f.hidden=true; document.getElementById('steps').hidden=true; document.getElementById('intro').hidden=true;
+  document.getElementById('code').textContent=r.code;
+  document.getElementById('lineAdd').href=r.lineAdd||FALLBACK_LINE;
+  const send=document.getElementById('lineSend');
+  if(r.lineSend)send.href=r.lineSend; else{send.href=r.lineAdd||FALLBACK_LINE;send.textContent='LINEを開いて「登録番号 '+r.code+'」と送る';}
+  document.getElementById('guideText').textContent=r.guide==='面談する'
+    ?'指導歴1年未満の方は、15分のオンライン面談をしてから決めます。LINEで日時を相談させてください。'
+    :'2〜3日で、LINEに結果をお送りします。面談はありません。';
+  const now=new Date();
+  const text=['ONETIMETG トレーナー登録の控え','登録番号：'+r.code,'送った日時：'+now.toLocaleString('ja-JP'),'',
+    '一覧に出す名前：'+d.name,'エリア：'+d.area,'教える場所：'+d.place+'（'+d.placeName+'）','60分の料金：'+d.price+'円（ジム代込み）',
+    '得意なこと：'+d.skills.concat(d.skillOther?['その他：'+d.skillOther]:[]).join('、'),'空きやすい時間：'+d.times.join('、'),'紹介文：'+d.bio,
+    '写真：'+d.photo,'賠償責任保険：'+d.insurance+(d.insuranceName?'（'+d.insuranceName+'）':''),'',
+    '本名：'+d.realName,'メール：'+d.email,'SNS：'+d.sns,'指導歴：'+d.exp+(d.cert?'／'+d.cert:''),'確定のしかた：'+d.confirm,'',
+    '同意したこと：掲載の取り決め（第1版）／お金のこと（掲載料0円・指導が終わった予約1件ごとに料金の10%）／反社会的勢力でない／うそがない'].join('\n');
+  document.getElementById('copy').textContent=text;
+  document.getElementById('save').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+    a.download='ONETIMETG_登録の控え_'+r.code+'.txt'; a.click();
+  };
+  document.getElementById('done').hidden=false;
+  window.scrollTo({top:0});
+}
+
+loadDraft(); bioCount(); insToggle(); expNote(); show(0);
+</script>
+</body>
+</html>
