@@ -308,6 +308,7 @@ ul,ol{list-style:none}
 .prefs .sel.on{background:var(--accent)}
 .prefs .sel select{max-width:11em;text-overflow:ellipsis}
 @media (max-width:599px){.prefs{display:grid;grid-template-columns:1fr 1fr}.prefs .sel{min-width:0}.prefs .sel select{max-width:100%;min-width:0;flex:1}}
+.match-bar.off{background:var(--bg-sub);font-weight:500}
 .match-bar button,.match-bar a{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
 .tr-match{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;font-size:13px;color:var(--ink-sub);font-weight:700}
 .tr-match b{background:var(--accent);color:var(--ink);padding:2px 8px;border-radius:4px;font-size:13px}
@@ -686,7 +687,7 @@ ul,ol{list-style:none}
     <div class="steps">
       <ul class="fit-list">
         <li class="rv"><span class="fit-tag">自己流</span><p><b>ジムには行ってるけど、自己流。</b>フォームが合っているか、1回見てほしい。</p></li>
-        <li class="rv"><span class="fit-tag">お試し</span><p><b>パーソナルジムに入る前に、1回試したい。</b>いきなり何十回分も契約するのはこわい。</p></li>
+        <li class="rv"><span class="fit-tag">相性</span><p><b>自分に合うトレーナーを探したい。</b>教え方や相性は、受けてみないと分からない。</p></li>
         <li class="rv"><span class="fit-tag">はじめて</span><p><b>ジムがはじめてで、何からやればいいか分からない。</b>マシンの使い方から教わりたい。</p></li>
         <li class="rv"><span class="fit-tag">見直し</span><p><b>今のメニューでいいのか、ときどき見直したい。</b>自分用のメニューを作ってほしい。</p></li>
       </ul>
@@ -987,8 +988,7 @@ ul,ol{list-style:none}
         <h2 class="h2 jp-h">トレーナーの方へ。<br>空いた時間を、<br>新しいお客さんに。</h2>
         <p class="for-tr-lead">まずは1回教わりたい人と、あなたをつなぎます。予約の受付や確認の連絡は運営がやります。</p>
         <div class="for-tr-cta">
-          <a class="btn" href="trainers.html">トレーナー募集のページを見る <span class="arw">→</span></a>
-          <a class="btn-line" href="#" data-link="form">トレーナー登録する</a>
+          <a class="btn" href="trainers.html">くわしく見る・登録する <span class="arw">→</span></a>
         </div>
       </div>
       <ul class="for-tr-points rv">
@@ -1210,9 +1210,10 @@ function render(){
   const on=useMatch&&ans;
   if(on){rows.forEach(r=>r.m=match(r.t));rows.sort((a,b)=>(b.m.p||0)-(a.m.p||0))}
   const bar=document.getElementById('matchBar');
-  bar.hidden=!ans||T.length===0;
-  bar.innerHTML=on?'<span>選んだ条件で、合う順に並んでいます</span><button type="button" data-mb="off">ふつうの順に戻す</button><button type="button" data-mb="clear">条件を全部消す</button>'
-    :'<span>選んだ条件があります</span><button type="button" data-mb="on">合う順に並べる</button>';
+  bar.hidden=T.length===0;bar.classList.toggle('off',!on);
+  bar.innerHTML=on?'<span>✔ いまは「選んだ条件で、合う順」に並んでいます</span><button type="button" data-mb="off">ふつうの順に戻す</button><button type="button" data-mb="clear">条件を全部消す</button>'
+    :ans?'<span>いまは「ふつうの順」です</span><button type="button" data-mb="on">選んだ条件で、合う順に並べる</button>'
+    :'<span>いまは「ふつうの順」です。条件を選ぶと、合う順に並びます</span>';
   // 12/16 パソコンで1列4枚に足りないとき、空いたところに「準備中」の枠を置く（スマホでは出さない）
   const soon=!f.fav&&rows.length>0&&rows.length<4?Array(4-rows.length).fill('<article class="tr soon" aria-hidden="true"><div class="soon-in"><b>COMING SOON</b><p>次のトレーナーを準備中です</p><span>面談がすんだ人から、ここに載っていきます</span></div></article>').join(''):'';
   document.getElementById('trList').innerHTML=rows.map(({t,i,m})=>card(t,i,m)).join('')+soon;

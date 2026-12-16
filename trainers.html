@@ -80,6 +80,10 @@ ul,ol{list-style:none}
 .lead{margin-top:32px;font-size:18px;font-weight:700}
 .fv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
 .fv-cta{display:flex;align-items:center;gap:32px;margin-top:48px}
+.fv-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:24px;font-size:14px;font-weight:700;color:var(--ink-sub)}
+.fv-steps li{display:inline-flex;align-items:center;gap:6px}
+.fv-steps li:not(:last-child)::after{content:"→";margin-left:6px;color:var(--ink-mute)}
+.fv-steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
 .fv-cards{grid-column:8 / span 5;position:relative;height:560px}
 .fv-card{position:absolute;width:300px;aspect-ratio:3/4;box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform .6s var(--ease),z-index 0s .3s;background:#E7E7E3}
 .fv-card[data-pos="0"]{z-index:3;transform:translate(110px,40px) rotate(2deg)}
@@ -176,7 +180,7 @@ ul,ol{list-style:none}
 .rule-col.mutual li::before{background:var(--bg)}
 
 /* ---------- 8. 登録の流れ ---------- */
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .flow li{border-top:1px solid var(--line);padding-top:24px;position:relative}
 .flow .step{font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink-mute)}
 .flow .n{display:block;margin-top:8px;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.04em}
@@ -286,6 +290,7 @@ ul,ol{list-style:none}
       <a class="en" href="#how">しくみ</a>
       <a class="en" href="#rules">ルール</a>
       <a class="en" href="#faq">よくある質問</a>
+      <a class="en" href="index.html">お客さん向け</a>
       <a class="btn-sm" href="#" data-link="form">登録する <span>→</span></a>
     </nav>
   </div>
@@ -310,6 +315,12 @@ ul,ol{list-style:none}
           <a class="btn" href="#" data-link="form">トレーナー登録する <span class="arw">→</span></a>
           <a class="textlink" href="#how">しくみを見る <span class="pill-arw">↓</span></a>
         </div>
+        <ol class="fv-steps" aria-label="登録の流れ">
+          <li><b>1</b>LINEで「登録したい」</li>
+          <li><b>2</b>15分の面談</li>
+          <li><b>3</b>プロフィールを入力</li>
+          <li><b>4</b>掲載</li>
+        </ol>
       </div>
       <div class="fv-cards" id="fvCards">
         <div class="fv-card ph" data-pos="0"><b>FREE<br>TIME</b><i>空いた時間を、売上に</i></div>
@@ -452,15 +463,16 @@ ul,ol{list-style:none}
     <div class="sec-head rv">
       <p class="sec-label"><span class="num">05 /</span>Flow</p>
       <div class="sec-title">
-        <h2 class="h2 jp-h">登録は3ステップ。</h2>
+        <h2 class="h2 jp-h">登録は4ステップ。</h2>
       </div>
     </div>
     <div class="body-r">
       <div>
         <ol class="flow">
-          <li class="rv"><span class="step">Step</span><span class="n">01</span><h3 class="jp-h">フォームに入力</h3><p>10問、5分ほど。</p></li>
+          <li class="rv"><span class="step">Step</span><span class="n">01</span><h3 class="jp-h">LINEで「登録したい」と送る</h3><p>友だち追加して送るだけ。面談の候補日を、時間つきで3つ以上教えてください。</p></li>
           <li class="rv"><span class="step">Step</span><span class="n">02</span><h3 class="jp-h">15分のオンライン面談</h3><p>話し方や大事にしていることを聞かせてください。</p></li>
-          <li class="rv"><span class="step">Step</span><span class="n">03</span><h3 class="jp-h">一覧に掲載</h3><p>掲載されたら、空き枠をLINEで送ってください。</p></li>
+          <li class="rv"><span class="step">Step</span><span class="n">03</span><h3 class="jp-h">プロフィールを入力</h3><p>面談のあとに、フォームのリンクを送ります。5分ほど。</p></li>
+          <li class="rv"><span class="step">Step</span><span class="n">04</span><h3 class="jp-h">一覧に掲載</h3><p>掲載されたら、空き枠をLINEで送ってください。</p></li>
         </ol>
         <div class="prepare rv">
           <p class="p-title">用意しておくもの</p>
@@ -505,7 +517,7 @@ ul,ol{list-style:none}
       <div class="rv">
         <p class="label">Join us</p>
         <h2 class="h1 jp-h">東京で、最初の<br>トレーナーを募集中。</h2>
-        <p class="join-body">まずはフォームから。質問だけでも、LINEで気軽にどうぞ。</p>
+        <p class="join-body">まずはLINEで「登録したい」と送ってください。質問だけでも、気軽にどうぞ。</p>
         <div class="join-cta">
           <a class="btn" href="#" data-link="form">トレーナー登録する <span class="arw">→</span></a>
           <a class="btn-line" href="#" data-link="line">LINEで質問</a>
