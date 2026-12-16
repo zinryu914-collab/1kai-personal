@@ -249,6 +249,19 @@ ul,ol{list-style:none}
   .footer-grid{grid-template-columns:1fr}
   .sec{padding:96px 0}
 }
+/* 12/16 スマホ：ボタンの文字が2行に折れるのを直す */
+.btn,.btn-line,.btn-sm{white-space:nowrap}
+@media (max-width:599px){
+  .fv-cta{flex-direction:column;align-items:stretch;gap:20px}
+  .fv-cta .btn{width:100%}
+  .fv-cta .textlink{align-self:center}
+  .join-cta .btn,.join-cta .btn-line{flex:1 1 100%}
+  .float{left:12px;right:12px;bottom:12px}
+  .float a{flex:1 1 0;min-width:0;height:52px;padding:0 12px;font-size:14px;gap:6px}
+}
+@media (max-width:374px){
+  .float a{font-size:13px;padding:0 8px}
+}
 @media (prefers-reduced-motion:reduce){
   .marquee-track{animation:none}
   .rv{opacity:1;transform:none;transition:none}

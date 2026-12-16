@@ -358,6 +358,8 @@ ul,ol{list-style:none}
   .consult{padding:64px 0;margin-bottom:64px}
   .consult .btn{width:100%}
   .footer-giant{font-size:15vw}
+  /* 12/16 細いスマホ（320px）で下のボタンが画面からはみ出すのを直す */
+  .float a{min-width:0}
   .prof .prof-in .plate{position:relative;overflow:hidden}
   .calc{grid-template-columns:1fr;gap:12px}
   .calc-row{gap:8px 16px;flex-direction:column;align-items:flex-start}
@@ -462,6 +464,20 @@ ul,ol{list-style:none}
 .prof h4{margin-top:32px;font-size:13px;font-family:"Inter",sans-serif;letter-spacing:.04em;color:var(--ink-mute)}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .slots span{height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700}
+/* 12/16 スマホ：空き枠の案内文が丸い枠からはみ出すのを直す */
+.slots[hidden]{display:none}
+/* 12/16 空きやすい時間の週の表（図案A） */
+.wk{width:100%;max-width:420px;border-collapse:collapse;table-layout:fixed;margin-top:12px;font-size:13px;text-align:center}
+.wk th{font-weight:700;color:var(--ink-sub);padding:6px 0;font-size:12px}
+.wk th.sat{color:#2C6BC9}.wk th.sun{color:#C93A2C}
+.wk tr th:first-child{text-align:left;width:44px;font-size:12px;line-height:1.3}
+.wk tr th:first-child small{display:block;color:var(--ink-mute);font-weight:400;font-size:10px}
+.wk td{padding:3px}
+.wk td span{display:flex;align-items:center;justify-content:center;height:32px;border-radius:6px;font-weight:900}
+.wk .o span{background:var(--accent);border:1px solid var(--ink)}
+.wk .x span{background:var(--bg-sub);color:var(--ink-mute);font-weight:400}
+.wk-note{margin-top:10px;font-size:12px;color:var(--ink-sub);line-height:1.7}
+.slots .slot-msg{height:auto;min-height:40px;padding:10px 16px;border-radius:12px;border-style:dashed;line-height:1.6;font-weight:500;color:var(--ink-sub)}
 .prof .no-rev{margin-top:12px;padding:20px;border-radius:12px;background:var(--bg-sub);font-size:14px;color:var(--ink-sub)}
 .prof-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
 .report{font-size:13px;color:var(--ink-sub);text-decoration:underline}
@@ -514,6 +530,13 @@ ul,ol{list-style:none}
   .for-tr-in{grid-template-columns:1fr}
   .for-tr-points li{grid-template-columns:96px 1fr}
 }
+@media (max-width:599px){
+  /* 12/16 スマホ：お知らせの札と文が横に並んで詰まるのを、札→文の縦並びにする */
+  .sample-note{display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.7}
+}
+@media (max-width:374px){
+  .float a{font-size:13px;padding:0 8px}
+}
 </style>
 </head>
 <body>
@@ -556,7 +579,7 @@ ul,ol{list-style:none}
           <a class="btn-line" href="#" data-link="line">LINEで質問・相談</a>
           <a class="textlink" href="#how">しくみを見る <span class="pill-arw">↓</span></a>
         </div>
-        <p class="fv-note">コース契約なし・入会金0円・勧誘なし<br>料金はジム代込みの総額で表示しています</p>
+        <p class="fv-note">コース契約なし・入会金0円・しつこい勧誘なし<br>まずは1回のお試しから。続けるかは、受けてから自分で決められます<br>料金はジム代込みの総額で表示しています</p>
       </div>
       <!-- おすすめ診断（質問と点数の付け方は仮）。前はここに写真カード3枚（JUST ONCE など）があった -->
       <div class="fv-quiz" id="match">
@@ -862,6 +885,10 @@ ul,ol{list-style:none}
         <details><summary><span class="q">Q</span>ケガや持病があるのですが。<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>予約のときに教えてください。初回は、運動してよいか（持病・ケガ・妊娠中か）をトレーナーが確認します。</p></div></details>
         <details><summary><span class="q">Q</span>女性のトレーナーを選べますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>選べます（いまは、女性のトレーナーはまだいません。載りしだい一覧に出ます）。一覧に、トレーナーの性別・教え方（やさしめ〜きびしめ）・当日の会話の量を書いています。一覧の上の「条件」で性別を選ぶと、合う順に並びます。</p></div></details>
         <details><summary><span class="q">Q</span>何を持っていけばいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>確定の連絡のときに、場所・持ち物をお知らせします。</p></div></details>
+        <details><summary><span class="q">Q</span>キャンセル・日時の変更はどうすればいいですか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>LINEの予約の確認画面か、運営のLINEに連絡してください。前日までなら無料です。日時の変更は、一度キャンセルしてから取り直す形になります。</p></div></details>
+        <details><summary><span class="q">Q</span>同じトレーナーに、2回目も教われますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>教われます。1回目と同じように、そのトレーナーの「LINEで予約」から次の日時を選んでください。続けるかどうかは、毎回自分で決められます。</p></div></details>
+        <details><summary><span class="q">Q</span>LINEを使っていなくても予約できますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>いまは予約・連絡をLINEでおこなっています。LINE以外の窓口は準備中です。</p></div></details>
+        <details><summary><span class="q">Q</span>当日キャンセルの料金は、どう払いますか？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>当日のキャンセルは料金の50%です。払い方は、運営のLINEからご案内します。</p></div></details>
         <details><summary><span class="q">Q</span>指導の内容でトラブルがあったら？<span class="pm"></span></summary><div class="answer"><span class="a-mark">A</span><p>運営はお客さんとトレーナーをつなぐ役で、指導の契約はお客さんとトレーナーの間で結びます。困ったときは、運営のLINEにいつでも連絡してください。</p></div></details>
       </div>
     </div>
@@ -1004,10 +1031,12 @@ qrDlg.addEventListener('click',e=>{if(e.target===qrDlg||e.target.closest('.prof-
 // 診断で使う項目（無くても動く。無いと「わからない」扱いで半分の点）：
 //   talk: 0少なめ / 1ほどほど / 2よく話す   kojin: true＝個室で受けられる
 //   place:['個室ジム','大きいジム','公園・屋外','家に来てほしい','オンライン']   times:['朝','昼','夕方','夜']
+//   week: 空きやすい時間の週の目安（プロフィールの表になる）。{朝:'土日',昼:'土日',夕方:'土',夜:'月火木金'} のように、時間帯ごとに曜日を並べて書く
+//         朝=9-11時・昼=11-16時・夕方=16-19時・夜=19-22時（診断の「行ける時間帯」と同じ区切り）。week があれば times は書かなくてよい
 // 書き方の見本（コメントの中なので表示されない）：
 // {n:'名前',sex:'女性',area:'新宿・代々木',where:'西新宿駅 徒歩4分の個室ジム',tags:['ダイエット','初心者','お尻'],exp:'指導歴4年・NSCA-CPT',ins:true,price:6000,room:2300,style:0,talk:1,kojin:true,place:['個室ジム'],times:['夕方','夜'],bio:'一言自己紹介',s:[[1,'19:00']]},
 const T=[
-  {n:'本田',sex:'男性',style:1,talk:1,min:60,area:'池袋',where:'池袋あたり（ジムは決まりしだいお知らせします）',tags:['フォームの安定化'],exp:'筋トレ歴4年',ins:false,price:4500,room:0,allin:true,bio:'トレーニングを、みんなに好きになってもらいたい。',book:'https://liff.line.me/2013177721-x2V8lPu2?page=salon-book&menu_id=01348804-a5f0-42b9-833f-9cb9071b6359'},
+  {n:'本田',sex:'男性',style:1,talk:1,min:60,area:'池袋',where:'',tags:['フォームの安定化'],exp:'筋トレ歴4年',ins:false,price:4500,room:0,allin:true,week:{朝:'土日',昼:'土日',夕方:'土',夜:'月火木金'},bio:'トレーニングを、みんなに好きになってもらいたい。',book:'https://liff.line.me/2013177721-x2V8lPu2?page=salon-book&menu_id=01348804-a5f0-42b9-833f-9cb9071b6359'},
 ];
 const STYLE=['やさしめ','ふつう','きびしめ'];
 const TALK=['会話少なめ','会話ほどほど','よく話す'];
@@ -1048,6 +1077,10 @@ if(ans){for(const k in ans){const q=Q.find(q=>q.k===k);if(!q||!q.o.includes(ans[
 let useMatch=!!ans;               // おすすめ順で並べるか
 // 時間帯：'19:00' → 夜 など
 const band=hm=>{const h=parseInt(hm,10);return h<11?'朝':h<16?'昼':h<19?'夕方':'夜'};
+const BANDS=[['朝','9-11'],['昼','11-16'],['夕方','16-19'],['夜','19-22']],DOW='月火水木金土日';
+const wkTimes=t=>t.week?BANDS.map(b=>b[0]).filter(k=>t.week[k]):null;
+const wkSum=t=>{if(!t.week)return '';const pick=ds=>BANDS.map(b=>b[0]).filter(k=>[...(t.week[k]||'')].some(d=>ds.includes(d)));const a=pick('月火水木金'),b=pick('土日');return [a.length?'平日 '+a.join('・'):'',b.length?'土日 '+b.join('・'):''].filter(Boolean).join('｜')};
+const wkTable=t=>`<table class="wk"><tr><th></th>${[...DOW].map((d,i)=>`<th class="${i==5?'sat':i==6?'sun':''}">${d}</th>`).join('')}</tr>${BANDS.map(([k,h])=>`<tr><th>${k}<small>${h}</small></th>${[...DOW].map(d=>(t.week[k]||'').includes(d)?'<td class="o"><span>○</span></td>':'<td class="x"><span aria-label="なし">-</span></td>').join('')}</tr>`).join('')}</table><p class="wk-note">○が空きやすい時間です（目安）。正確な日時は「LINEで予約」で選べます（明後日から）。</p>`;
 // 点数（仮）：目的25・エリア20・性別20・予算15・部位10・なりたい体10・場所10・時間帯10・会話5・資格5
 // 「こだわらない」系は数えない。トレーナー側の情報がまだ無いときは半分の点（合う・合わないが分からないため）
 function match(t){
@@ -1068,7 +1101,7 @@ function match(t){
     const pl=ans.place.replace(/（.*$/,'');  // 「個室ジム（まわりの目が…）」→「個室ジム」
     add(10,pl==='個室ジム'&&t.kojin!=null?t.kojin:t.place?t.place.includes(pl):null,pl+'で受けられる');
   }
-  if(ans.time&&ans.time!=='いつでも'){const bs=t.times||(t.s&&t.s.length?t.s.map(x=>band(x[1])):null);add(10,bs?bs.includes(ans.time):null,ans.time+'に空きがある')}
+  if(ans.time&&ans.time!=='いつでも'){const bs=t.times||wkTimes(t)||(t.s&&t.s.length?t.s.map(x=>band(x[1])):null);add(10,bs?bs.includes(ans.time):null,ans.time+'に空きがある')}
   const b=BUDGET[ans.budget];if(b)add(15,tot(t)<=b,'予算内');
   return {p:p?Math.round(e/p*100):null,why};  // null＝比べる条件がない
 }
@@ -1097,12 +1130,12 @@ const card=(t,i,m)=>`<article class="tr">
   <button type="button" class="plate" data-open="${i}" aria-label="${esc(t.n)}さんのプロフィールを見る"><span class="area">${esc(t.area)}</span><span class="person" aria-hidden="true"></span><span class="ph-cap">トレーナーの写真（イラスト可）</span></button>
   <div class="tr-name"><h3>${esc(t.n)}</h3><span class="sex">${[t.sex,STYLE[t.style]&&"教え方"+STYLE[t.style],TALK[t.talk]].filter(Boolean).join("・")}</span></div>
   ${m&&m.p!=null?`<p class="tr-match"><b>合う度 ${m.p}%</b>${m.why.length?`<span>${m.why.slice(0,3).join('・')}</span>`:''}</p>`:''}
-  <p class="tr-where">${esc(t.where)}</p>
+  ${t.where?`<p class="tr-where">${esc(t.where)}</p>`:''}
   ${t.exp?`<p class="tr-exp">経験・資格：${esc(t.exp)}</p>`:""}
   <div class="chips">${t.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
   <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
   <p class="tr-rev"><span class="st">★★★★★</span>口コミはまだありません</p>
-  <p class="tr-next">${t.s&&t.s.length?`いちばん早い空き：<span>${day(t.s[0][0])} ${t.s[0][1]}</span>`:'空き時間は「LINEで予約」で見られます'}</p>
+  <p class="tr-next">${t.s&&t.s.length?`いちばん早い空き：<span>${day(t.s[0][0])} ${t.s[0][1]}</span>`:t.week?`空きやすい時間：<span>${esc(wkSum(t))}</span>`:'空き時間は「LINEで予約」で見られます'}</p>
   <div class="tr-price"><span class="cap">${t.min||60}分・総額</span><span class="v">${tot(t).toLocaleString('ja-JP')}<small>円</small></span></div>
   <p class="tr-break">${t.allin?'ジム代込みの総額':'指導料 '+yen(t.price)+(t.room?'＋場所代 '+yen(t.room):'・場所代なし')}</p>
   <button type="button" class="tr-open" data-open="${i}">プロフィールを見る <span class="pill-arw">→</span></button>
@@ -1198,7 +1231,7 @@ function openProf(i){
     <div>
       <p class="label">Trainer profile</p>
       <h3>${esc(t.n)}</h3>
-      <p class="where">${esc(t.area)}｜${esc(t.where)}</p>
+      <p class="where">${esc(t.area)}${t.where?'｜'+esc(t.where):''}</p>
       <div class="trust"><span>本人確認</span><span>面談済み</span>${t.ins?'<span>保険加入</span>':''}</div>
       <p class="bio">${esc(t.bio)}</p>
       <dl>
@@ -1209,8 +1242,9 @@ function openProf(i){
         <div><dt>経験・資格</dt><dd>${esc(t.exp)}</dd></div>
         <div><dt>キャンセル</dt><dd>前日まで無料・当日は料金の50%（<a href="terms.html#cancel">くわしく</a>）</dd></div>
       </dl>
-      <h4>OPEN SLOTS｜空いている枠</h4>
-      <div class="slots">${t.s&&t.s.length?t.s.map(s=>`<span>${day(s[0])} ${s[1]}</span>`).join(''):'<span>「LINEで予約」を押すと、空いている日時が出ます（明後日から）</span>'}</div>
+      <h4>OPEN SLOTS｜${t.week?'空きやすい時間（目安）':'空いている枠'}</h4>
+      ${t.week?wkTable(t):''}
+      <div class="slots"${t.week&&!(t.s&&t.s.length)?' hidden':''}>${t.s&&t.s.length?t.s.map(s=>`<span>${day(s[0])} ${s[1]}</span>`).join(''):'<span class="slot-msg">「LINEで予約」を押すと、空いている日時が出ます（明後日から）</span>'}</div>
       <h4>REVIEW｜口コミ</h4>
       <p class="no-rev">まだ口コミはありません。受けた人だけが、★と「また受けたい？」に答えて書けます。</p>
       <div class="prof-cta">
