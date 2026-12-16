@@ -249,6 +249,11 @@ ul,ol{list-style:none}
   .footer-grid{grid-template-columns:1fr}
   .sec{padding:96px 0}
 }
+/* 12/16 パソコン：上のメニューを日本語に（トップとそろえる）。右下に浮くボタンは見出しに重なるので出さない（上に「登録する」がある） */
+.nav{gap:36px}
+.nav a.en{font-size:14px;font-weight:700;text-transform:none;white-space:nowrap}
+#how,#price,#rules,#faq{scroll-margin-top:88px}
+@media (min-width:1024px){.float{display:none}}
 /* 12/16 スマホ：ボタンの文字が2行に折れるのを直す */
 .btn,.btn-line,.btn-sm{white-space:nowrap}
 @media (max-width:599px){
@@ -261,6 +266,9 @@ ul,ol{list-style:none}
 }
 @media (max-width:374px){
   .float a{font-size:13px;padding:0 8px}
+  /* 12/16 320pxの古いスマホで見出しが1行のまま長くなり、ページが横にはみ出すのを直す */
+  :root{--pad:16px}
+  .jp-h{word-break:normal}
 }
 @media (prefers-reduced-motion:reduce){
   .marquee-track{animation:none}
@@ -275,10 +283,10 @@ ul,ol{list-style:none}
   <div class="wrap">
     <a href="#" class="logo">ONETIMETG</a>
     <nav class="nav">
-      <a class="en" href="#how">How it works</a>
-      <a class="en" href="#price">Price</a>
-      <a class="en" href="#rules">Rules</a>
-      <a class="en" href="#faq">FAQ</a>
+      <a class="en" href="#how">しくみ</a>
+      <a class="en" href="#price">手数料</a>
+      <a class="en" href="#rules">ルール</a>
+      <a class="en" href="#faq">よくある質問</a>
       <a class="btn-sm" href="#" data-link="form">登録する <span>→</span></a>
     </nav>
   </div>

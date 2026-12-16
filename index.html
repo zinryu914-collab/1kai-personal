@@ -534,8 +534,51 @@ ul,ol{list-style:none}
   /* 12/16 スマホ：お知らせの札と文が横に並んで詰まるのを、札→文の縦並びにする */
   .sample-note{display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.7}
 }
+/* 12/16 スマホ用の近道メニュー */
+.qbtn{display:none}
+/* 飛んだ先の見出しが、上の固定メニュー（80px）に隠れないようにする */
+#how,#trainers,#price,#faq,#safe,#for-trainers{scroll-margin-top:88px}
+.qmenu[hidden]{display:none}
+.qmenu{position:absolute;top:76px;left:var(--pad);right:var(--pad);background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:6px 6px 0 var(--accent)}
+.qmenu a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+.qmenu a:last-child{border-bottom:0}
+.qmenu a span{font-family:"Inter",sans-serif}
+@media (min-width:600px){.qmenu{left:auto;width:340px}}
+/* 12/16 パソコンの上のメニュー：スマホの近道メニューと同じ項目・日本語にそろえる */
+.nav{gap:28px}
+.nav a.en{font-size:14px;font-weight:700;text-transform:none;white-space:nowrap}
+/* 12/16 パソコンでは右下に浮くボタンを出さない（見出し・表・＋ボタンに重なるため。上のメニューにLINEで予約がある） */
+@media (min-width:1024px){.float{display:none}}
+/* 12/16 パソコンでトレーナーが4人に足りないときの「準備中」の枠 */
+.tr.soon{display:none}
+@media (min-width:1024px){
+  .tr.soon{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--line);border-radius:16px;background:var(--bg-sub);padding:24px;min-height:420px}
+  .soon-in b{display:block;font-family:"Inter Tight",sans-serif;font-size:13px;letter-spacing:.08em;color:var(--ink-mute)}
+  .soon-in p{margin-top:12px;font-size:16px;font-weight:900;color:var(--ink-sub)}
+  .soon-in span{display:block;margin-top:8px;font-size:12px;color:var(--ink-mute);line-height:1.7}
+}
+@media (max-width:1199px){
+  .nav{gap:8px}
+  .nav a.en{display:none}
+  .qbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);cursor:pointer}
+  .qbtn i{display:block;width:16px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+  .qbtn[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .qbtn[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .qbtn[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
 @media (max-width:374px){
   .float a{font-size:13px;padding:0 8px}
+  /* 12/16 320pxの古いスマホでページが横にはみ出すのを直す（上のメニューと「使い方」の段） */
+  :root{--pad:16px}
+  .logo{font-size:17px}
+  .nav{gap:6px}
+  .btn-sm{height:40px;padding:0 14px;font-size:13px;gap:4px}
+  .btn-sm span{display:none}
+  .qbtn{width:40px;height:40px}
+  .steps .jp-h{word-break:normal}
+  .steps li{grid-template-columns:48px minmax(0,1fr)}
+  .steps .textlink{font-size:15px;gap:8px}
+  .for-tr .btn{padding:0 20px;font-size:14px;gap:8px}
 }
 </style>
 </head>
@@ -545,14 +588,25 @@ ul,ol{list-style:none}
   <div class="wrap">
     <a href="#top" class="logo">ONETIMETG</a>
     <nav class="nav">
-      <a class="en" href="#how">How it works</a>
-      <a class="en" href="#trainers">Trainers</a>
-      <a class="en" href="#price">Price</a>
-      <a class="en" href="#faq">FAQ</a>
-      <a class="en" href="#for-trainers">For trainers</a>
+      <a class="en" href="#trainers">トレーナー</a>
+      <a class="en" href="#price">料金</a>
+      <a class="en" href="#faq">よくある質問</a>
+      <a class="en" href="#safe">キャンセル</a>
+      <a class="en" href="#how">使い方</a>
+      <a class="en" href="#for-trainers">トレーナーの方へ</a>
       <a class="btn-sm" href="#" data-link="line">LINEで予約 <span>→</span></a>
+      <button type="button" class="qbtn" id="qbtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="qmenu"><i></i><i></i><i></i></button>
     </nav>
   </div>
+  <!-- 12/16 スマホ用の近道メニュー（料金・よくある質問・キャンセルへすぐ飛べる） -->
+  <nav class="qmenu" id="qmenu" aria-label="近道メニュー" hidden>
+    <a href="#trainers">トレーナーを見る<span>→</span></a>
+    <a href="#price">料金<span>→</span></a>
+    <a href="#faq">よくある質問<span>→</span></a>
+    <a href="#safe">キャンセル・困ったとき<span>→</span></a>
+    <a href="#how">使い方<span>→</span></a>
+    <a href="#for-trainers">トレーナーの方へ<span>→</span></a>
+  </nav>
 </header>
 
 <main>
@@ -773,7 +827,7 @@ ul,ol{list-style:none}
         <li class="rv"><span class="n">35'</span><h3 class="jp-h">教わる</h3><p>あなたの目的に合わせて、フォームとメニューを教わります。</p></li>
         <li class="rv"><span class="n">10'</span><h3 class="jp-h">これからのアドバイス</h3><p>1人で続けるときのメニューを決めて、カルテに残します。</p></li>
         <li class="rv"><span class="n sm">持ち物</span><h3 class="jp-h">動きやすい服・室内用の靴・タオル・飲み物</h3><p>着替えの場所や貸し出しは、トレーナーごとに案内します。</p></li>
-        <li class="rv"><span class="n sm">安心</span><h3 class="jp-h">キャンセル・遅刻・困ったとき</h3><p>キャンセルは前日まで無料（当日は料金の50%）。遅れそうなとき、合わなかったとき、困ったときは、LINEで運営に連絡してください。しつこい勧誘はしません。<br><a class="textlink" href="terms.html#cancel">キャンセルポリシーを見る <span class="pill-arw">→</span></a></p></li>
+        <li class="rv" id="safe"><span class="n sm">安心</span><h3 class="jp-h">キャンセル・遅刻・困ったとき</h3><p>キャンセルは前日まで無料（当日は料金の50%）。遅れそうなとき、合わなかったとき、困ったときは、LINEで運営に連絡してください。しつこい勧誘はしません。<br><a class="textlink" href="terms.html#cancel">キャンセルポリシーを見る <span class="pill-arw">→</span></a></p></li>
       </ol>
     </div>
   </div>
@@ -1151,7 +1205,9 @@ function render(){
   bar.hidden=!ans||T.length===0;
   bar.innerHTML=on?'<span>選んだ条件で、合う順に並んでいます</span><button type="button" data-mb="off">ふつうの順に戻す</button><button type="button" data-mb="clear">条件を全部消す</button>'
     :'<span>選んだ条件があります</span><button type="button" data-mb="on">合う順に並べる</button>';
-  document.getElementById('trList').innerHTML=rows.map(({t,i,m})=>card(t,i,m)).join('');
+  // 12/16 パソコンで1列4枚に足りないとき、空いたところに「準備中」の枠を置く（スマホでは出さない）
+  const soon=!f.fav&&rows.length>0&&rows.length<4?Array(4-rows.length).fill('<article class="tr soon" aria-hidden="true"><div class="soon-in"><b>COMING SOON</b><p>次のトレーナーを準備中です</p><span>面談がすんだ人から、ここに載っていきます</span></div></article>').join(''):'';
+  document.getElementById('trList').innerHTML=rows.map(({t,i,m})=>card(t,i,m)).join('')+soon;
   document.getElementById('trEmpty').hidden=rows.length>0;
   document.getElementById('fCount').innerHTML=`<b>${rows.length}</b>人`;
   // まだだれも載っていないとき：しぼりこみを隠して「準備中」を出す
@@ -1280,6 +1336,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 // スクロールで出る
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%5)*0.08)+'s';io.observe(el)});
+
+// 12/16 スマホ用の近道メニュー：≡で開く・項目を押す／外を押す／Escで閉じる
+const qbtn=document.getElementById('qbtn'),qmenu=document.getElementById('qmenu');
+const qset=open=>{qmenu.hidden=!open;qbtn.setAttribute('aria-expanded',open);qbtn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');if(open)document.getElementById('header').classList.add('is-scrolled');else onScroll()};
+qbtn.addEventListener('click',e=>{e.stopPropagation();qset(qmenu.hidden)});
+qmenu.addEventListener('click',e=>{if(e.target.closest('a'))qset(false)});
+document.addEventListener('click',e=>{if(!qmenu.hidden&&!qmenu.contains(e.target))qset(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!qmenu.hidden){qset(false);qbtn.focus()}});
 
 // 重ねた写真カード：数秒ごとに一番上が下へ
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
