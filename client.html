@@ -42,6 +42,11 @@ details li{margin:3px 0 3px 1.2em}
 .err{background:#FFE9E9;color:var(--err);border-radius:12px;padding:16px;font-weight:700;margin-top:20px}
 .loading{color:var(--ink-sub);margin-top:30px;text-align:center}
 .pill{font-size:11px;background:var(--accent);border-radius:999px;padding:1px 10px;font-weight:700}
+.write{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;margin-top:12px}
+.kt{border-top:1px solid var(--line-soft);padding:10px 0;color:var(--ink);font-size:14px}
+.kt:first-child{border-top:0}
+.kt summary{cursor:pointer}
+.kt dl{margin-top:10px}
 </style>
 </head>
 <body>
@@ -64,8 +69,14 @@ details li{margin:3px 0 3px 1.2em}
     </section>
 
     <section class="card">
+      <h2>今回のカルテ</h2>
+      <p class="empty" id="mine">指導が終わったら、カルテを書いてください（5分くらい）。</p>
+      <a class="write" id="write" href="#">✏️ カルテを書く</a>
+    </section>
+
+    <section class="card">
       <h2>これまでのカルテ</h2>
-      <p class="empty" id="kartes">まだありません（カルテのページは準備中です）</p>
+      <div id="kartes"><p class="empty">まだありません（このお客さんは、はじめての予約です）</p></div>
     </section>
 
     <p class="note">このページは、担当するトレーナーだけが見るためのものです。URLをほかの人に送ったり、画面を保存・共有したりしないでください。指導の日から30日たつと開けなくなります。</p>
@@ -106,7 +117,16 @@ async function load(){
         `<p class="note">答えた日：${esc(c.at)}（受付番号 ${esc(c.code)}）</p>`;
       $('checkPill').textContent=c.thisBooking?'今回の予約で答えた':'前に答えたもの';$('checkPill').hidden=false;
     }
-    if(r.kartes&&r.kartes.length)$('kartes').textContent=r.kartes.length+'件';
+    $('write').href='karte-write.html?k='+k;
+    if(r.karte){
+      const st=r.karte.status;
+      $('mine').innerHTML='書きました（'+esc(r.karte.code)+'）：<b>'+esc(st)+'</b>'+(st==='直してもらう'?'<br>運営から直してほしいところがあります。開いて確かめてください。':'');
+      $('write').textContent=['運営チェック待ち','直してもらう'].indexOf(st)>=0?'✏️ カルテを直す':'📒 カルテを見る';
+    }
+    if(r.kartes&&r.kartes.length){
+      $('kartes').innerHTML=r.kartes.map(x=>`<details class="kt"><summary><b>${esc(x.date)}</b>　担当 ${esc(x.trainer)}　<span class="pill">${esc(x.next)}</span></summary>
+        <dl>${row('目的',x.goal)}${row('やったこと',x.did)}${row('体',x.body)}${row('トレーニング',x.level)}${row('よかった',x.good.join('\n'))}${row('直すところ',x.fix.join('\n'))}${row('教わり方',[x.setsumei&&'説明：'+x.setsumei,x.tsuyosa&&'強さ：'+x.tsuyosa,x.kaiwa&&'会話：'+x.kaiwa].filter(Boolean).join('／'))}${row('次のトレーナーへ',x.toNext)}</dl></details>`).join('');
+    }
     $('loading').hidden=true;$('view').hidden=false;
   }catch(e){fail('読みこめませんでした。通信を確かめて、開き直してください。');}
 }

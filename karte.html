@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたのトレーニングカルテ｜ONETIMETG</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--bg-sub:#F3F2EE;--ink:#0A0A0A;--ink-sub:#5C5C5C;--ink-mute:#9A9A9A;--line-soft:#E2E2E2;--accent:#D8F53A;--err:#C62828}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-sub);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.header{background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.header .in{max-width:680px;margin:0 auto;height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:18px;text-decoration:none;color:inherit}
+main{max-width:680px;margin:0 auto;padding:26px 16px 60px}
+.eyebrow{font-family:Inter,sans-serif;font-weight:900;font-size:12px;letter-spacing:.15em}
+h1{font-size:26px;font-weight:900;line-height:1.35;margin-top:4px}
+.meta{color:var(--ink-sub);font-size:13px;margin-top:6px}
+.goal{background:var(--ink);color:#fff;border-radius:16px;padding:18px 18px;margin-top:18px}
+.goal small{display:block;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.goal p{font-size:18px;font-weight:900;line-height:1.5;margin-top:2px}
+.card{background:var(--bg);border-radius:16px;padding:20px 18px;margin-top:14px;box-shadow:0 1px 0 var(--line-soft)}
+.card h2{font-size:15px;font-weight:900;margin-bottom:8px}
+.pre{white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.list{list-style:none}
+.list li{padding:8px 0 8px 30px;border-top:1px solid var(--line-soft);position:relative;font-size:14.5px}
+.list li:first-child{border-top:0}
+.list li::before{position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;font-size:12px;font-weight:900}
+.good li::before{content:"◎";background:var(--accent)}
+.fix li::before{content:"→";background:var(--bg-sub)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;background:var(--bg-sub);border-radius:999px;padding:4px 12px}
+.tags b{font-weight:700;margin-right:4px;color:var(--ink-sub)}
+.next{display:inline-block;background:var(--accent);border-radius:999px;padding:6px 16px;font-weight:900}
+.note{font-size:12px;color:var(--ink-mute);margin-top:18px}
+.err{background:#FFE9E9;color:var(--err);border-radius:12px;padding:16px;font-weight:700;margin-top:20px}
+.loading{color:var(--ink-sub);margin-top:30px;text-align:center}
+.cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="header"><div class="in"><a class="logo" href="index.html">ONETIMETG</a></div></header>
+<main>
+  <p class="loading" id="loading">読みこんでいます…</p>
+  <p class="err" id="err" hidden></p>
+  <div id="view" hidden>
+    <p class="eyebrow">TRAINING KARTE</p>
+    <h1>あなたのトレーニングカルテ</h1>
+    <p class="meta" id="meta"></p>
+    <div class="goal"><small>今日の目的</small><p id="goal"></p></div>
+    <section class="card"><h2>今日やったこと</h2><p class="pre" id="did"></p></section>
+    <section class="card" id="goodBox"><h2>よかったところ</h2><ul class="list good" id="good"></ul></section>
+    <section class="card" id="fixBox"><h2>直すところ</h2><ul class="list fix" id="fix"></ul></section>
+    <section class="card" id="nowBox"><h2>今の状態</h2><p class="pre" id="now"></p></section>
+    <section class="card" id="styleBox"><h2>合っていた教わり方</h2><div class="tags" id="style"></div></section>
+    <section class="card"><h2>これからのおすすめ</h2><span class="next" id="next"></span></section>
+    <a class="cta" href="https://line.me/R/ti/p/@615wxhsg">LINEで次の予約をする</a>
+    <p class="note">このカルテは、次に予約したトレーナーにも見せます（見せたくないときは、予約のときにLINEで言ってください）。このURLはほかの人に送らないでください。</p>
+  </div>
+</main>
+<script>
+const ENTRY_URL='https://script.google.com/macros/s/AKfycbzma8SHdkOO8xZ-6Za8zozEBcQzE42RE7rAChRe-K2cgAnzJU0w8fIk9jRD9hCq11iU/exec';
+const c=(new URLSearchParams(location.search).get('c')||'').replace(/[^0-9a-f]/g,'').slice(0,64);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function fail(m){$('loading').hidden=true;$('err').textContent=m;$('err').hidden=false;}
+(async()=>{
+  if(!c)return fail('URLが正しくありません。LINEに届いたURLから開いてください。');
+  try{
+    const r=await (await fetch(ENTRY_URL+'?c='+encodeURIComponent(c))).json();
+    if(!r.ok)return fail(r.error||'開けませんでした');
+    const k=r.karte;
+    $('meta').textContent=[k.date,'担当：'+k.trainer].filter(Boolean).join('／');
+    $('goal').textContent=k.goal;
+    $('did').textContent=k.did;
+    $('good').innerHTML=k.good.map(s=>'<li>'+esc(s)+'</li>').join('');$('goodBox').hidden=!k.good.length;
+    $('fix').innerHTML=k.fix.map(s=>'<li>'+esc(s)+'</li>').join('');$('fixBox').hidden=!k.fix.length;
+    const now=[k.body&&('体：'+k.body),k.level&&('トレーニング：'+k.level)].filter(Boolean).join('\n');
+    $('now').textContent=now;$('nowBox').hidden=!now;
+    const st=[['説明',k.setsumei],['強さ',k.tsuyosa],['会話',k.kaiwa]].filter(x=>x[1]);
+    $('style').innerHTML=st.map(x=>'<span><b>'+x[0]+'</b>'+esc(x[1])+'</span>').join('');$('styleBox').hidden=!st.length;
+    $('next').textContent=k.next;
+    $('loading').hidden=true;$('view').hidden=false;
+  }catch(e){fail('読みこめませんでした。通信を確かめて、開き直してください。');}
+})();
+</script>
+</body>
+</html>

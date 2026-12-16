@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カルテを書く（トレーナー用）｜ONETIMETG</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--bg-sub:#F3F2EE;--ink:#0A0A0A;--ink-sub:#5C5C5C;--ink-mute:#9A9A9A;--line-soft:#E2E2E2;--accent:#D8F53A;--err:#C62828}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-sub);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.header{background:var(--bg);border-bottom:1px solid var(--line-soft)}
+.header .in{max-width:720px;margin:0 auto;height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:17px}
+.tag{font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;font-weight:900;line-height:1.4}
+.meta{color:var(--ink-sub);font-size:13px;margin-top:4px}
+.lead{font-size:13px;color:var(--ink-sub);margin-top:10px}
+.card{background:var(--bg);border-radius:14px;padding:20px 18px;margin-top:14px;box-shadow:0 1px 0 var(--line-soft)}
+.q{padding:14px 0;border-top:1px solid var(--line-soft)}
+.q:first-child{border-top:0;padding-top:0}
+.q>label,.q>.qt{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;text-align:center;line-height:22px;margin-right:6px;vertical-align:1px}
+.req{display:inline-block;font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.opt{display:inline-block;font-size:10px;background:var(--line-soft);color:var(--ink-sub);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.help{font-size:12px;color:var(--ink-sub);margin-bottom:8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line-soft);border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.three input{margin-bottom:6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line-soft);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;background:#fff}
+.choices input{accent-color:var(--ink)}
+.choices label:has(input:checked){border-color:var(--ink);background:#FAFFE0}
+.sub3{display:grid;grid-template-columns:3.5em 1fr;gap:8px;align-items:center;margin-top:8px}
+.sub3 b{font-size:13px;color:var(--ink-sub)}
+.hint{background:var(--bg-sub);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:8px}
+.hint.red{background:#FFE3E3}
+.err{display:none;color:var(--err);font-size:12px;font-weight:700;margin-top:6px}
+.q.bad .err{display:block}
+.q.bad input[type=text],.q.bad textarea{border-color:var(--err)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;background:var(--ink);color:#fff;margin-top:20px}
+.btn:disabled{opacity:.5;cursor:wait}
+.formerr,.msg{display:none;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;margin-top:14px}
+.formerr{background:#FFE9E9;color:var(--err)}
+.msg{background:#F0F7D4}
+.memo{background:#FFE3E3;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.loading{color:var(--ink-sub);margin-top:30px;text-align:center}
+.back{display:inline-block;font-size:13px;color:var(--ink-sub);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="header"><div class="in"><span class="logo">ONETIMETG</span><span class="tag">トレーナー用</span></div></header>
+<main>
+  <p class="loading" id="loading">読みこんでいます…</p>
+  <p class="formerr" id="fatal"></p>
+  <div id="view" hidden>
+    <h1>カルテを書く</h1>
+    <p class="meta" id="who"></p>
+    <p class="lead">やったことの記録です。だいたいでOK。運営が読んでから、お客さんのLINEに届きます（「次のトレーナーへ」はお客さんには見せません）。</p>
+    <div class="memo" id="memo" hidden></div>
+    <p class="msg" id="locked"></p>
+
+    <form id="f" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <section class="card">
+        <div class="q"><label for="body"><span class="num">2</span>体の今の状態<span class="opt">任意</span></label>
+          <div class="hint" id="checkHint" hidden></div>
+          <p class="help">確認シートの答え＋当日に聞いたこと（例：右ひざに少し違和感、寝不足）</p>
+          <textarea id="body" name="body" maxlength="400"></textarea></div>
+        <div class="q"><label for="level"><span class="num">3</span>トレーニングの今の状態<span class="opt">任意</span></label>
+          <p class="help">経験とレベル（例：ジムは自己流で半年。スクワットのしゃがみが浅い）</p>
+          <textarea id="level" name="level" maxlength="400"></textarea></div>
+        <div class="q" data-need="goal"><label for="goal"><span class="num">4</span>今日の目的<span class="req">必須</span></label>
+          <p class="help">当日話し合って決めたこと（1行）</p>
+          <input type="text" id="goal" name="goal" maxlength="100"><p class="err">書いてください</p></div>
+        <div class="q" data-need="did"><label for="did"><span class="num">5</span>今日やったこと<span class="req">必須</span></label>
+          <p class="help">だいたいでOK。種目と、分かれば重さ・回数（例：スクワット 40kg×10回×3）</p>
+          <textarea id="did" name="did" maxlength="800"></textarea><p class="err">書いてください</p></div>
+      </section>
+
+      <section class="card">
+        <div class="q three"><span class="qt"><span class="num">6</span>よかったところ<span class="opt">3つまで</span></span>
+          <input type="text" name="good" maxlength="100" placeholder="1つ目"><input type="text" name="good" maxlength="100" placeholder="2つ目"><input type="text" name="good" maxlength="100" placeholder="3つ目"></div>
+        <div class="q three"><span class="qt"><span class="num">7</span>直すところ<span class="opt">3つまで</span></span>
+          <input type="text" name="fix" maxlength="100" placeholder="1つ目"><input type="text" name="fix" maxlength="100" placeholder="2つ目"><input type="text" name="fix" maxlength="100" placeholder="3つ目"></div>
+      </section>
+
+      <section class="card">
+        <div class="q"><span class="qt"><span class="num">8</span>教わり方<span class="opt">合っていたもの</span></span>
+          <p class="help">当日聞いて、合っていたものを選んでください</p>
+          <div class="sub3"><b>説明</b><div class="choices" data-name="setsumei"></div></div>
+          <div class="sub3"><b>強さ</b><div class="choices" data-name="tsuyosa"></div></div>
+          <div class="sub3"><b>会話</b><div class="choices" data-name="kaiwa"></div></div></div>
+        <div class="q"><label for="toNext"><span class="num">9</span>次のトレーナーへ<span class="opt">任意</span></label>
+          <p class="help">気をつけてほしいこと／次にやるといいこと（お客さんには見せません）</p>
+          <textarea id="toNext" name="toNext" maxlength="400"></textarea></div>
+        <div class="q" data-need="next"><span class="qt"><span class="num">10</span>これからのおすすめ<span class="req">1つ</span></span>
+          <div class="choices" data-name="next"></div><p class="err">1つ選んでください</p></div>
+      </section>
+
+      <p class="formerr" id="formerr" role="alert"></p>
+      <p class="msg" id="done"></p>
+      <button type="button" class="btn" id="send">カルテを送る</button>
+    </form>
+    <a class="back" id="back" href="#">← お客さんの情報にもどる</a>
+  </div>
+</main>
+<script>
+const ENTRY_URL='https://script.google.com/macros/s/AKfycbzma8SHdkOO8xZ-6Za8zozEBcQzE42RE7rAChRe-K2cgAnzJU0w8fIk9jRD9hCq11iU/exec';
+const CH={setsumei:['くわしく','ポイントだけ','やって見せる'],tsuyosa:['やさしめ','ふつう','きびしめ'],kaiwa:['少なめ','ほどほど','多め'],next:['1人で大丈夫','もう1回見てもらうと良い','ほかの得意分野も合いそう']};
+const k=(new URLSearchParams(location.search).get('k')||'').replace(/[^0-9a-f]/g,'').slice(0,64);
+const DRAFT='onetimetg-karte-'+k.slice(0,12);
+const $=id=>document.getElementById(id);
+const f=$('f');
+document.querySelectorAll('.choices[data-name]').forEach(box=>{const n=box.dataset.name;box.innerHTML=CH[n].map(v=>`<label><input type="radio" name="${n}" value="${v}">${v}</label>`).join('');});
+$('back').href='client.html?k='+k;
+const val=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+const pick=n=>{const el=f.querySelector('[name="'+n+'"]:checked');return el?el.value:'';};
+const list=n=>[...f.querySelectorAll('[name="'+n+'"]')].map(x=>x.value.trim()).filter(Boolean);
+function data(){return{type:'karte',k,website:val('website'),body:val('body'),level:val('level'),goal:val('goal'),did:val('did'),good:list('good'),fix:list('fix'),setsumei:pick('setsumei'),tsuyosa:pick('tsuyosa'),kaiwa:pick('kaiwa'),toNext:val('toNext'),next:pick('next')};}
+function fill(d){
+  ['body','level','goal','did','toNext'].forEach(n=>{if(d[n])f.elements[n].value=d[n];});
+  ['good','fix'].forEach(n=>{const ins=f.querySelectorAll('[name="'+n+'"]');(d[n]||[]).forEach((v,i)=>{if(ins[i])ins[i].value=v;});});
+  ['setsumei','tsuyosa','kaiwa','next'].forEach(n=>{const el=f.querySelector('[name="'+n+'"][value="'+d[n]+'"]');if(el)el.checked=true;});
+}
+function fail(m){$('loading').hidden=true;$('fatal').textContent=m;$('fatal').style.display='block';}
+f.addEventListener('input',()=>{try{localStorage.setItem(DRAFT,JSON.stringify(data()));}catch(e){}});
+f.addEventListener('change',()=>{try{localStorage.setItem(DRAFT,JSON.stringify(data()));}catch(e){}});
+async function load(){
+  if(!k)return fail('URLが正しくありません。LINEに届いたURLから開いてください。');
+  try{
+    const r=await (await fetch(ENTRY_URL+'?k='+encodeURIComponent(k))).json();
+    if(!r.ok)return fail(r.error||'開けませんでした');
+    const b=r.booking||{};
+    $('who').textContent=(b.name||'お客さん')+' さん／'+[b.date,b.menu].filter(Boolean).join('／');
+    const c=r.check;
+    if(c){
+      const yes=c.items.filter(x=>x.a==='はい').map(x=>x.q+(x.extra?'（'+x.extra+'）':''));
+      $('checkHint').innerHTML=yes.length?'<b>確認シートで「はい」：</b><br>'+yes.map(s=>'・'+s.replace(/[&<>]/g,'')).join('<br>'):'確認シート：体のことで気になる点はなし';
+      if(c.flag&&c.flag.indexOf('要確認')===0)$('checkHint').classList.add('red');
+      $('checkHint').hidden=false;
+    }
+    const kt=r.karte;
+    let draft=null;try{draft=JSON.parse(localStorage.getItem(DRAFT)||'null');}catch(e){}
+    if(kt){
+      fill(kt);
+      if(kt.memo){$('memo').innerHTML='<b>運営から直してほしいところ</b><br>'+kt.memo.replace(/[&<>]/g,'');$('memo').hidden=false;}
+      if(['運営チェック待ち','直してもらう'].indexOf(kt.status)<0){
+        $('locked').textContent='このカルテは「'+kt.status+'」です。直したいときは運営に言ってください。';$('locked').style.display='block';
+        [...f.elements].forEach(el=>el.disabled=true);$('send').hidden=true;
+      }else $('send').textContent='直して送る';
+    }else if(draft)fill(draft);
+    $('loading').hidden=true;$('view').hidden=false;
+  }catch(e){fail('読みこめませんでした。通信を確かめて、開き直してください。');}
+}
+$('send').onclick=async()=>{
+  const err=$('formerr');err.style.display='none';
+  let bad=[];
+  [['goal',!!val('goal')],['did',!!val('did')],['next',!!pick('next')]].forEach(([n,ok])=>{const q=f.querySelector('[data-need="'+n+'"]');q.classList.toggle('bad',!ok);if(!ok)bad.push(q);});
+  if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const btn=$('send');btn.disabled=true;const label=btn.textContent;btn.textContent='送っています…';
+  try{
+    const r=await (await fetch(ENTRY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data())})).json();
+    if(!r.ok)throw new Error(r.error||'');
+    try{localStorage.removeItem(DRAFT);}catch(e){}
+    $('done').textContent=(r.updated?'直したカルテを送りました':'カルテを送りました')+'（'+r.code+'）。運営が読んでから、お客さんに届きます。おつかれさまでした！';
+    $('done').style.display='block';btn.textContent='直して送る';btn.disabled=false;
+  }catch(e){
+    err.textContent=e.message||'うまく送れませんでした。通信を確かめて、もう一度押してください。';err.style.display='block';
+    btn.disabled=false;btn.textContent=label;
+  }
+};
+load();
+</script>
+</body>
+</html>
